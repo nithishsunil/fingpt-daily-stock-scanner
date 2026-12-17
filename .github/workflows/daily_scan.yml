@@ -28,6 +28,9 @@ jobs:
           ENABLE_FINBERT: "1"
           SENTIMENT_MODEL_ID: "ProsusAI/finbert"
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          LLM_API_URL: ${{ secrets.LLM_API_URL }}
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+          LLM_MODEL: ${{ secrets.LLM_MODEL }}
           ACCOUNT_SIZE: "25000"
           RISK_PER_TRADE_PCT: "0.01"
         run: python daily_fingpt_scanner.py
