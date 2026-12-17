@@ -1,3 +1,4 @@
+@'
 name: Daily FinGPT Stock Scanner
 
 on:
@@ -24,3 +25,4 @@ jobs:
         with:
           name: daily-fingpt-scan
           path: reports/
+'@ | Set-Content -Path ".github\workflows\daily_scan.yml" -Encoding UTF8
