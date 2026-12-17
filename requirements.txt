@@ -3,5 +3,3 @@ pandas
 numpy
 torch
 transformers
-peft
-accelerate

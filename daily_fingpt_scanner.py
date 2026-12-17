@@ -6,24 +6,21 @@ from typing import Dict, List
 
 import numpy as np
 import pandas as pd
-import torch
 import yfinance as yf
-from peft import PeftModel
-from transformers import AutoModelForCausalLM, AutoTokenizer
 
 # ---------------- CONFIGURATION ----------------
 UNIVERSE = [
     "AAPL", "MSFT", "NVDA", "AMZN", "GOOGL", "META", "TSLA",
     "AMD", "AVGO", "JPM", "BAC", "XOM", "UNH", "COST", "NFLX",
 ]
-MIN_PRICE = 5.0
-MIN_AVG_VOL = 500_000
-TOP_N = 5
-ACCOUNT_SIZE = 25_000.0
-RISK_PER_TRADE_PCT = 0.01  # 1% max risk per trade
+MIN_PRICE = float(os.getenv("MIN_PRICE", "5.0"))
+MIN_AVG_VOL = int(os.getenv("MIN_AVG_VOL", "500000"))
+TOP_N = int(os.getenv("TOP_N", "5"))
+ACCOUNT_SIZE = float(os.getenv("ACCOUNT_SIZE", "25000"))
+RISK_PER_TRADE_PCT = float(os.getenv("RISK_PER_TRADE_PCT", "0.01"))
 
-BASE_MODEL_ID = os.getenv("FINGPT_BASE_MODEL", "NousResearch/Llama-2-7b-hf")
-LORA_ADAPTER_ID = os.getenv("FINGPT_LORA_ADAPTER", "FinGPT/fingpt-sentiment_llama2-7b_lora")
+ENABLE_FINBERT = os.getenv("ENABLE_FINBERT", "1") == "1"
+SENTIMENT_MODEL_ID = os.getenv("SENTIMENT_MODEL_ID", "ProsusAI/finbert")
 
 
 # ---------------- TECHNICAL INDICATORS ----------------
@@ -84,71 +81,98 @@ def fetch_headlines(ticker: str, max_items: int = 5) -> List[str]:
     return headlines
 
 
-# ---------------- FINGPT SENTIMENT ENGINE ----------------
-class FinGPTSentiment:
-    def __init__(self, base_id: str, adapter_id: str):
-        self.tokenizer = AutoTokenizer.from_pretrained(base_id)
-        if self.tokenizer.pad_token is None:
-            self.tokenizer.pad_token = self.tokenizer.eos_token
+# ---------------- SENTIMENT SCORER ----------------
+class SentimentScorer:
+    def __init__(self):
+        self.pipe = None
+        self.engine_name = "fast-keyword"
 
-        dtype = torch.float16 if torch.cuda.is_available() else torch.float32
-        base = AutoModelForCausalLM.from_pretrained(
-            base_id,
-            torch_dtype=dtype,
-            device_map="auto" if torch.cuda.is_available() else None,
+        if ENABLE_FINBERT:
+            try:
+                import torch
+                from transformers import pipeline
+
+                device = 0 if torch.cuda.is_available() else -1
+                self.pipe = pipeline(
+                    "sentiment-analysis",
+                    model=SENTIMENT_MODEL_ID,
+                    tokenizer=SENTIMENT_MODEL_ID,
+                    device=device,
+                    truncation=True,
+                    max_length=512,
+                )
+                self.engine_name = f"finbert ({SENTIMENT_MODEL_ID})"
+            except Exception as exc:
+                print(f"Warning: FinBERT unavailable ({exc}). Falling back to keyword scorer.")
+                self.pipe = None
+
+    def _classify_headline_lightweight(self, headline: str) -> str:
+        text = headline.lower()
+        pos_words = (
+            "beat", "beats", "surge", "surges", "upgrade", "bullish",
+            "record", "growth", "profit", "outperform",
         )
-        self.model = PeftModel.from_pretrained(base, adapter_id)
-        self.model.eval()
+        neg_words = (
+            "miss", "misses", "drop", "drops", "plunge", "downgrade",
+            "bearish", "lawsuit", "probe", "cut", "loss",
+        )
+        p_hits = sum(w in text for w in pos_words)
+        n_hits = sum(w in text for w in neg_words)
+        if p_hits > n_hits:
+            return "positive"
+        if n_hits > p_hits:
+            return "negative"
+        return "neutral"
+
+    def _classify_headlines_finbert(self, headlines: List[str]) -> List[str]:
+        results = self.pipe(headlines)
+        labels = []
+        for item in results:
+            lbl = str(item.get("label", "neutral")).lower()
+            labels.append(lbl if lbl in {"positive", "negative", "neutral"} else "neutral")
+        return labels
 
     def score_headlines(self, headlines: List[str]) -> Dict[str, object]:
         if not headlines:
-            return {"raw_score": 0.0, "labels": [], "summary": "No recent headlines."}
+            return {
+                "raw_score": 0.0,
+                "labels": [],
+                "summary": "No recent headlines.",
+                "engine": "none",
+            }
 
         score_map = {"positive": 1.0, "neutral": 0.0, "negative": -1.0}
-        labels = []
-        total = 0.0
+        if self.pipe is not None:
+            labels = self._classify_headlines_finbert(headlines)
+        else:
+            labels = [self._classify_headline_lightweight(h) for h in headlines]
 
-        for h in headlines:
-            prompt = (
-                "Instruction: What is the sentiment of this news? "
-                "Please choose an answer from {negative/neutral/positive}.\n"
-                f"Input: {h}\nAnswer: "
-            )
-            inputs = self.tokenizer(prompt, return_tensors="pt", truncation=True, max_length=512)
-            if torch.cuda.is_available():
-                inputs = {k: v.to(self.model.device) for k, v in inputs.items()}
-
-            with torch.no_grad():
-                out = self.model.generate(
-                    **inputs,
-                    max_new_tokens=6,
-                    do_sample=False,
-                    pad_token_id=self.tokenizer.pad_token_id,
-                )
-            text = self.tokenizer.decode(out[0], skip_special_tokens=True)
-            ans = text.split("Answer:")[-1].strip().lower().split()[0].strip(".,")
-            label = ans if ans in score_map else "neutral"
-            labels.append(label)
-            total += score_map[label]
-
-        avg_score = total / len(headlines)  # -1.0 to +1.0
-        pos, neg, neu = labels.count("positive"), labels.count("negative"), labels.count("neutral")
+        avg_score = sum(score_map[lbl] for lbl in labels) / len(labels)
+        pos = labels.count("positive")
+        neu = labels.count("neutral")
+        neg = labels.count("negative")
         return {
             "raw_score": round(avg_score, 2),
             "labels": labels,
             "summary": f"{pos} Positive / {neu} Neutral / {neg} Negative",
+            "engine": self.engine_name,
         }
 
 
 # ---------------- SCORING & RISK RULES ----------------
-def build_trade_plan(ticker: str, tech: Dict[str, float], sent: Dict[str, object], headlines: List[str]) -> Dict[str, object]:
+def build_trade_plan(
+    ticker: str,
+    tech: Dict[str, float],
+    sent: Dict[str, object],
+    headlines: List[str],
+) -> Dict[str, object]:
     reasons = []
     score = 0.0
 
-    # 1. FinGPT Sentiment (30 pts)
+    # 1. Sentiment (30 pts)
     sent_pts = ((float(sent["raw_score"]) + 1.0) / 2.0) * 30.0
     score += sent_pts
-    reasons.append(f"FinGPT Sentiment: {sent['summary']} ({sent_pts:.1f}/30)")
+    reasons.append(f"Sentiment ({sent['engine']}): {sent['summary']} ({sent_pts:.1f}/30)")
 
     # 2. Trend & EMA Structure (35 pts)
     trend_pts = 0.0
@@ -185,7 +209,8 @@ def build_trade_plan(ticker: str, tech: Dict[str, float], sent: Dict[str, object
 
     # Risk Rules (ATR-based long plan)
     entry = tech["price"]
-    risk_per_share = max(0.01, round(1.5 * tech["atr14"], 2))
+    atr_val = tech["atr14"] if tech["atr14"] > 0 else max(0.25, round(entry * 0.02, 2))
+    risk_per_share = max(0.01, round(1.5 * atr_val, 2))
     stop = round(entry - risk_per_share, 2)
     target1 = round(entry + (2.0 * risk_per_share), 2)
     target2 = round(entry + (3.0 * risk_per_share), 2)
@@ -216,7 +241,7 @@ def save_reports(picks: List[Dict[str, object]], out_dir: str = "reports") -> No
     json_path = Path(out_dir) / f"scan_{date_str}.json"
     json_path.write_text(json.dumps(picks, indent=2), encoding="utf-8")
 
-    lines = [f"# Daily FinGPT Stock Scan — {date_str}\n"]
+    lines = [f"# Daily Stock Scan — {date_str}\n"]
     for i, p in enumerate(picks, 1):
         lines.append(
             f"## {i}. {p['ticker']} — {p['bias']} (Score: {p['confidence_score']}/100)\n"
@@ -243,7 +268,7 @@ def run_daily_scan() -> None:
             continue
         candidates.append((ticker, tech, fetch_headlines(ticker)))
 
-    scorer = FinGPTSentiment(BASE_MODEL_ID, LORA_ADAPTER_ID)
+    scorer = SentimentScorer()
     plans = [
         build_trade_plan(t, tech, scorer.score_headlines(hl), hl)
         for t, tech, hl in candidates
