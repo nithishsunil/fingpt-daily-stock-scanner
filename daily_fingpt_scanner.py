@@ -1,6 +1,7 @@
 import datetime
 import json
 import os
+import urllib.request
 from pathlib import Path
 from typing import Dict, List
 
@@ -21,6 +22,10 @@ RISK_PER_TRADE_PCT = float(os.getenv("RISK_PER_TRADE_PCT", "0.01"))
 
 ENABLE_FINBERT = os.getenv("ENABLE_FINBERT", "1") == "1"
 SENTIMENT_MODEL_ID = os.getenv("SENTIMENT_MODEL_ID", "ProsusAI/finbert")
+
+LLM_API_URL = os.getenv("LLM_API_URL", "")
+LLM_API_KEY = os.getenv("LLM_API_KEY", "")
+LLM_MODEL = os.getenv("LLM_MODEL", "gpt-4o-mini")
 
 
 # ---------------- TECHNICAL INDICATORS ----------------
@@ -231,9 +236,79 @@ def build_trade_plan(
         "sentiment": sent["summary"],
         "headlines": headlines[:3],
         "reasons": reasons,
+        "ai_research": "",
     }
 
 
+# ---------------- AI RESEARCH SYNTHESIS ----------------
+def generate_ai_research(pick: Dict[str, object]) -> str:
+    """Generate a concise written research note for a top pick."""
+    tech = pick["technicals"]
+    headlines_list = pick.get("headlines") or []
+
+    if not LLM_API_URL or not LLM_API_KEY:
+        trend_note = (
+            "above both 20-EMA and 50-EMA"
+            if tech["price"] > tech["ema20"] and tech["ema20"] > tech["ema50"]
+            else "above 20-EMA but still below 50-EMA"
+            if tech["price"] > tech["ema20"]
+            else "below key moving averages"
+        )
+        hl_text = "; ".join(headlines_list) if headlines_list else "No recent headlines."
+        return (
+            f"Catalyst & News: {pick['sentiment']} across recent headlines ({hl_text}). "
+            f"Technical Setup: Price is {trend_note} with RSI at {tech['rsi14']}, "
+            f"MACD {'above' if tech['macd'] > tech['macd_signal'] else 'below'} signal, and "
+            f"relative volume at {tech['rel_vol']}x. "
+            f"Risk Plan: Stop at ${pick['stop_loss']} (1.5x ATR ${tech['atr14']}), "
+            f"targeting ${pick['target_1']} (T1) and ${pick['target_2']} (T2)."
+        )
+
+    prompt = (
+        f"Write a concise 3-bullet research note (Catalyst/News, Technical Setup, Key Risk) "
+        f"for {pick['ticker']} ({pick['bias']}, score {pick['confidence_score']}/100). "
+        f"Entry ${pick['entry']}, Stop ${pick['stop_loss']}, T1 ${pick['target_1']}, T2 ${pick['target_2']}, "
+        f"EMA20 ${tech['ema20']}, EMA50 ${tech['ema50']}, RSI {tech['rsi14']}, "
+        f"RelVol {tech['rel_vol']}x, ATR ${tech['atr14']}, Sentiment: {pick['sentiment']}. "
+        f"Headlines: {'; '.join(headlines_list)}"
+    )
+
+    payload = json.dumps({
+        "model": LLM_MODEL,
+        "messages": [
+            {
+                "role": "system",
+                "content": "You are a concise, objective equity research assistant. Keep it factual and brief.",
+            },
+            {"role": "user", "content": prompt},
+        ],
+        "temperature": 0.2,
+        "max_tokens": 220,
+    }).encode("utf-8")
+
+    req = urllib.request.Request(
+        LLM_API_URL,
+        data=payload,
+        headers={
+            "Content-Type": "application/json",
+            "Authorization": f"Bearer {LLM_API_KEY}",
+        },
+        method="POST",
+    )
+
+    try:
+        with urllib.request.urlopen(req, timeout=20) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+            return data["choices"][0]["message"]["content"].strip()
+    except Exception as exc:
+        return (
+            f"AI research fallback (API error: {exc}). "
+            f"Summary: {pick['sentiment']} | RSI {tech['rsi14']} | RelVol {tech['rel_vol']}x | "
+            f"Reasons: {'; '.join(pick['reasons'])}"
+        )
+
+
+# ---------------- REPORTING ----------------
 def save_reports(picks: List[Dict[str, object]], out_dir: str = "reports") -> None:
     Path(out_dir).mkdir(parents=True, exist_ok=True)
     date_str = datetime.date.today().isoformat()
@@ -243,6 +318,7 @@ def save_reports(picks: List[Dict[str, object]], out_dir: str = "reports") -> No
 
     lines = [f"# Daily Stock Scan — {date_str}\n"]
     for i, p in enumerate(picks, 1):
+        headlines_md = "\n".join(f"  - {h}" for h in (p.get("headlines") or [])) or "  - None"
         lines.append(
             f"## {i}. {p['ticker']} — {p['bias']} (Score: {p['confidence_score']}/100)\n"
             f"- **Entry:** ${p['entry']} | **Stop:** ${p['stop_loss']} | "
@@ -251,6 +327,8 @@ def save_reports(picks: List[Dict[str, object]], out_dir: str = "reports") -> No
             f"- **Sentiment:** {p['sentiment']} | **RSI:** {p['technicals']['rsi14']} | "
             f"**RelVol:** {p['technicals']['rel_vol']}x | **ATR:** ${p['technicals']['atr14']}\n"
             f"- **Reasons:** " + "; ".join(p["reasons"]) + "\n"
+            f"- **AI Research:** {p['ai_research']}\n"
+            f"- **Recent Headlines:**\n{headlines_md}\n"
         )
     md_path = Path(out_dir) / f"scan_{date_str}.md"
     md_path.write_text("\n".join(lines), encoding="utf-8")
@@ -275,6 +353,9 @@ def run_daily_scan() -> None:
     ]
     plans.sort(key=lambda x: x["confidence_score"], reverse=True)
     top_picks = plans[:TOP_N]
+
+    for pick in top_picks:
+        pick["ai_research"] = generate_ai_research(pick)
 
     save_reports(top_picks)
     for p in top_picks:
