@@ -1,0 +1,26 @@
+name: Daily FinGPT Stock Scanner
+
+on:
+  schedule:
+    # 15:00 UTC = 7:00 AM PST (winter); use 14:00 UTC during PDT (summer)
+    - cron: "0 15 * * 1-5"
+  workflow_dispatch:
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+          cache: "pip"
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Run daily scanner
+        run: python daily_fingpt_scanner.py
+      - name: Upload scan report
+        uses: actions/upload-artifact@v4
+        with:
+          name: daily-fingpt-scan
+          path: reports/

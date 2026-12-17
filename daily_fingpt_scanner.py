@@ -1,0 +1,263 @@
+import datetime
+import json
+import os
+from pathlib import Path
+from typing import Dict, List
+
+import numpy as np
+import pandas as pd
+import torch
+import yfinance as yf
+from peft import PeftModel
+from transformers import AutoModelForCausalLM, AutoTokenizer
+
+# ---------------- CONFIGURATION ----------------
+UNIVERSE = [
+    "AAPL", "MSFT", "NVDA", "AMZN", "GOOGL", "META", "TSLA",
+    "AMD", "AVGO", "JPM", "BAC", "XOM", "UNH", "COST", "NFLX",
+]
+MIN_PRICE = 5.0
+MIN_AVG_VOL = 500_000
+TOP_N = 5
+ACCOUNT_SIZE = 25_000.0
+RISK_PER_TRADE_PCT = 0.01  # 1% max risk per trade
+
+BASE_MODEL_ID = os.getenv("FINGPT_BASE_MODEL", "NousResearch/Llama-2-7b-hf")
+LORA_ADAPTER_ID = os.getenv("FINGPT_LORA_ADAPTER", "FinGPT/fingpt-sentiment_llama2-7b_lora")
+
+
+# ---------------- TECHNICAL INDICATORS ----------------
+def compute_technicals(df: pd.DataFrame) -> Dict[str, float]:
+    close = df["Close"].squeeze()
+    high = df["High"].squeeze()
+    low = df["Low"].squeeze()
+    vol = df["Volume"].squeeze()
+
+    ema20 = close.ewm(span=20, adjust=False).mean()
+    ema50 = close.ewm(span=50, adjust=False).mean()
+
+    # RSI-14
+    delta = close.diff()
+    gain = delta.clip(lower=0).ewm(alpha=1 / 14, adjust=False).mean()
+    loss = (-delta.clip(upper=0)).ewm(alpha=1 / 14, adjust=False).mean()
+    rs = gain / loss.replace(0, np.nan)
+    rsi14 = 100 - (100 / (1 + rs))
+
+    # MACD (12, 26, 9)
+    ema12 = close.ewm(span=12, adjust=False).mean()
+    ema26 = close.ewm(span=26, adjust=False).mean()
+    macd = ema12 - ema26
+    signal = macd.ewm(span=9, adjust=False).mean()
+
+    # ATR-14
+    tr = pd.concat(
+        [high - low, (high - close.shift(1)).abs(), (low - close.shift(1)).abs()],
+        axis=1,
+    ).max(axis=1)
+    atr14 = tr.rolling(14).mean()
+
+    avg_vol20 = vol.iloc[-21:-1].mean()
+    last_vol = float(vol.iloc[-1])
+    rel_vol = last_vol / float(avg_vol20) if avg_vol20 > 0 else 0.0
+
+    return {
+        "price": round(float(close.iloc[-1]), 2),
+        "prev_close": round(float(close.iloc[-2]), 2),
+        "ema20": round(float(ema20.iloc[-1]), 2),
+        "ema50": round(float(ema50.iloc[-1]), 2),
+        "rsi14": round(float(rsi14.iloc[-1]), 2),
+        "macd": round(float(macd.iloc[-1]), 3),
+        "macd_signal": round(float(signal.iloc[-1]), 3),
+        "atr14": round(float(atr14.iloc[-1]), 2),
+        "avg_vol20": int(avg_vol20),
+        "rel_vol": round(rel_vol, 2),
+    }
+
+
+def fetch_headlines(ticker: str, max_items: int = 5) -> List[str]:
+    items = yf.Ticker(ticker).news or []
+    headlines = []
+    for item in items[:max_items]:
+        title = item.get("title") or item.get("content", {}).get("title")
+        if title:
+            headlines.append(title)
+    return headlines
+
+
+# ---------------- FINGPT SENTIMENT ENGINE ----------------
+class FinGPTSentiment:
+    def __init__(self, base_id: str, adapter_id: str):
+        self.tokenizer = AutoTokenizer.from_pretrained(base_id)
+        if self.tokenizer.pad_token is None:
+            self.tokenizer.pad_token = self.tokenizer.eos_token
+
+        dtype = torch.float16 if torch.cuda.is_available() else torch.float32
+        base = AutoModelForCausalLM.from_pretrained(
+            base_id,
+            torch_dtype=dtype,
+            device_map="auto" if torch.cuda.is_available() else None,
+        )
+        self.model = PeftModel.from_pretrained(base, adapter_id)
+        self.model.eval()
+
+    def score_headlines(self, headlines: List[str]) -> Dict[str, object]:
+        if not headlines:
+            return {"raw_score": 0.0, "labels": [], "summary": "No recent headlines."}
+
+        score_map = {"positive": 1.0, "neutral": 0.0, "negative": -1.0}
+        labels = []
+        total = 0.0
+
+        for h in headlines:
+            prompt = (
+                "Instruction: What is the sentiment of this news? "
+                "Please choose an answer from {negative/neutral/positive}.\n"
+                f"Input: {h}\nAnswer: "
+            )
+            inputs = self.tokenizer(prompt, return_tensors="pt", truncation=True, max_length=512)
+            if torch.cuda.is_available():
+                inputs = {k: v.to(self.model.device) for k, v in inputs.items()}
+
+            with torch.no_grad():
+                out = self.model.generate(
+                    **inputs,
+                    max_new_tokens=6,
+                    do_sample=False,
+                    pad_token_id=self.tokenizer.pad_token_id,
+                )
+            text = self.tokenizer.decode(out[0], skip_special_tokens=True)
+            ans = text.split("Answer:")[-1].strip().lower().split()[0].strip(".,")
+            label = ans if ans in score_map else "neutral"
+            labels.append(label)
+            total += score_map[label]
+
+        avg_score = total / len(headlines)  # -1.0 to +1.0
+        pos, neg, neu = labels.count("positive"), labels.count("negative"), labels.count("neutral")
+        return {
+            "raw_score": round(avg_score, 2),
+            "labels": labels,
+            "summary": f"{pos} Positive / {neu} Neutral / {neg} Negative",
+        }
+
+
+# ---------------- SCORING & RISK RULES ----------------
+def build_trade_plan(ticker: str, tech: Dict[str, float], sent: Dict[str, object], headlines: List[str]) -> Dict[str, object]:
+    reasons = []
+    score = 0.0
+
+    # 1. FinGPT Sentiment (30 pts)
+    sent_pts = ((float(sent["raw_score"]) + 1.0) / 2.0) * 30.0
+    score += sent_pts
+    reasons.append(f"FinGPT Sentiment: {sent['summary']} ({sent_pts:.1f}/30)")
+
+    # 2. Trend & EMA Structure (35 pts)
+    trend_pts = 0.0
+    if tech["price"] > tech["ema20"]:
+        trend_pts += 12.0
+        reasons.append("Price above 20 EMA")
+    if tech["ema20"] > tech["ema50"]:
+        trend_pts += 12.0
+        reasons.append("20 EMA > 50 EMA (bullish trend)")
+    if tech["macd"] > tech["macd_signal"]:
+        trend_pts += 11.0
+        reasons.append("MACD above Signal line")
+    score += trend_pts
+
+    # 3. Momentum / RSI (20 pts)
+    rsi = tech["rsi14"]
+    if 45 <= rsi <= 68:
+        rsi_pts = 20.0
+        reasons.append(f"Constructive RSI ({rsi})")
+    elif 35 <= rsi < 45 or 68 < rsi <= 75:
+        rsi_pts = 10.0
+        reasons.append(f"Neutral/Extended RSI ({rsi})")
+    else:
+        rsi_pts = 4.0
+        reasons.append(f"Extreme RSI caution ({rsi})")
+    score += rsi_pts
+
+    # 4. Volume Confirmation (15 pts)
+    rel_vol = tech["rel_vol"]
+    vol_pts = min(15.0, max(0.0, (rel_vol / 1.5) * 15.0))
+    score += vol_pts
+    if rel_vol >= 1.2:
+        reasons.append(f"Elevated relative volume ({rel_vol}x)")
+
+    # Risk Rules (ATR-based long plan)
+    entry = tech["price"]
+    risk_per_share = max(0.01, round(1.5 * tech["atr14"], 2))
+    stop = round(entry - risk_per_share, 2)
+    target1 = round(entry + (2.0 * risk_per_share), 2)
+    target2 = round(entry + (3.0 * risk_per_share), 2)
+    max_risk_dollars = ACCOUNT_SIZE * RISK_PER_TRADE_PCT
+    shares = int(max_risk_dollars // risk_per_share)
+
+    return {
+        "ticker": ticker,
+        "confidence_score": round(score, 1),
+        "bias": "LONG" if score >= 60 else "WATCH",
+        "entry": entry,
+        "stop_loss": stop,
+        "target_1": target1,
+        "target_2": target2,
+        "risk_reward": "1:2 / 1:3",
+        "suggested_shares": shares,
+        "technicals": tech,
+        "sentiment": sent["summary"],
+        "headlines": headlines[:3],
+        "reasons": reasons,
+    }
+
+
+def save_reports(picks: List[Dict[str, object]], out_dir: str = "reports") -> None:
+    Path(out_dir).mkdir(parents=True, exist_ok=True)
+    date_str = datetime.date.today().isoformat()
+
+    json_path = Path(out_dir) / f"scan_{date_str}.json"
+    json_path.write_text(json.dumps(picks, indent=2), encoding="utf-8")
+
+    lines = [f"# Daily FinGPT Stock Scan — {date_str}\n"]
+    for i, p in enumerate(picks, 1):
+        lines.append(
+            f"## {i}. {p['ticker']} — {p['bias']} (Score: {p['confidence_score']}/100)\n"
+            f"- **Entry:** ${p['entry']} | **Stop:** ${p['stop_loss']} | "
+            f"**Targets:** ${p['target_1']} (T1) / ${p['target_2']} (T2) | "
+            f"**R:R:** {p['risk_reward']} | **Size:** {p['suggested_shares']} sh\n"
+            f"- **Sentiment:** {p['sentiment']} | **RSI:** {p['technicals']['rsi14']} | "
+            f"**RelVol:** {p['technicals']['rel_vol']}x | **ATR:** ${p['technicals']['atr14']}\n"
+            f"- **Reasons:** " + "; ".join(p["reasons"]) + "\n"
+        )
+    md_path = Path(out_dir) / f"scan_{date_str}.md"
+    md_path.write_text("\n".join(lines), encoding="utf-8")
+    print(f"Saved reports: {md_path} and {json_path}")
+
+
+def run_daily_scan() -> None:
+    candidates = []
+    for ticker in UNIVERSE:
+        df = yf.download(ticker, period="3mo", interval="1d", progress=False, auto_adjust=True)
+        if df is None or len(df) < 55:
+            continue
+        tech = compute_technicals(df)
+        if tech["price"] < MIN_PRICE or tech["avg_vol20"] < MIN_AVG_VOL:
+            continue
+        candidates.append((ticker, tech, fetch_headlines(ticker)))
+
+    scorer = FinGPTSentiment(BASE_MODEL_ID, LORA_ADAPTER_ID)
+    plans = [
+        build_trade_plan(t, tech, scorer.score_headlines(hl), hl)
+        for t, tech, hl in candidates
+    ]
+    plans.sort(key=lambda x: x["confidence_score"], reverse=True)
+    top_picks = plans[:TOP_N]
+
+    save_reports(top_picks)
+    for p in top_picks:
+        print(
+            f"[{p['bias']}] {p['ticker']} | Score: {p['confidence_score']} | "
+            f"Entry: ${p['entry']} | Stop: ${p['stop_loss']} | T1: ${p['target_1']} | T2: ${p['target_2']}"
+        )
+
+
+if __name__ == "__main__":
+    run_daily_scan()
