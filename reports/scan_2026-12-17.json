@@ -35,7 +35,7 @@
       "Constructive RSI (67.31)",
       "Elevated relative volume (1.23x)"
     ],
-    "ai_research": "[LLM HTTP 404 fallback] Catalyst & News: 1 Positive / 3 Neutral / 1 Negative across recent headlines (Nvidia stock jumps nearly 12% on cloud business model report as AI trade rally reignites; Could Nvidia be 'dead money' for a while?; Musk disputes SpaceX chip report as Broadcom says 5 customers drive half its sales). Technical Setup: Price is above both 20-EMA and 50-EMA with RSI at 67.31, MACD above signal, and relative volume at 1.23x. Risk Plan: Stop at $361.06 (1.5x ATR $18.66), targeting $445.03 (T1) and $473.02 (T2)."
+    "ai_research": "Catalyst & News: 1 Positive / 3 Neutral / 1 Negative across recent headlines (Nvidia stock jumps nearly 12% on cloud business model report as AI trade rally reignites; Could Nvidia be 'dead money' for a while?; Musk disputes SpaceX chip report as Broadcom says 5 customers drive half its sales). Technical Setup: Price is above both 20-EMA and 50-EMA with RSI at 67.31, MACD above signal, and relative volume at 1.23x. Risk Plan: Stop at $361.06 (1.5x ATR $18.66), targeting $445.03 (T1) and $473.02 (T2)."
   },
   {
     "ticker": "META",
@@ -72,7 +72,7 @@
       "MACD above Signal line",
       "Constructive RSI (65.06)"
     ],
-    "ai_research": "[LLM HTTP 404 fallback] Catalyst & News: 0 Positive / 5 Neutral / 0 Negative across recent headlines (Meta's Alexandr Wang 'spices' things up with Dune-inspired Muse Video 2 launch; Apollo's $44B SpaceX deal and the 'anti-AI trade': Reed Rayman; Opinion: Nvidia Has \u201cthe Best Chip in the World\u201d at 9.6x Forward Earnings, per David Katz. Time to Buy?). Technical Setup: Price is above both 20-EMA and 50-EMA with RSI at 65.06, MACD above signal, and relative volume at 1.1x. Risk Plan: Stop at $664.44 (1.5x ATR $26.24), targeting $782.52 (T1) and $821.88 (T2)."
+    "ai_research": "Catalyst & News: 0 Positive / 5 Neutral / 0 Negative across recent headlines (Meta's Alexandr Wang 'spices' things up with Dune-inspired Muse Video 2 launch; Apollo's $44B SpaceX deal and the 'anti-AI trade': Reed Rayman; Opinion: Nvidia Has \u201cthe Best Chip in the World\u201d at 9.6x Forward Earnings, per David Katz. Time to Buy?). Technical Setup: Price is above both 20-EMA and 50-EMA with RSI at 65.06, MACD above signal, and relative volume at 1.1x. Risk Plan: Stop at $664.44 (1.5x ATR $26.24), targeting $782.52 (T1) and $821.88 (T2)."
   },
   {
     "ticker": "NFLX",
@@ -108,7 +108,7 @@
       "MACD above Signal line",
       "Constructive RSI (49.66)"
     ],
-    "ai_research": "[LLM HTTP 404 fallback] Catalyst & News: 1 Positive / 4 Neutral / 0 Negative across recent headlines (Netflix confirms deal for World Cup US broadcasting rights; What Would A Netflix-NBCU Combination Look Like?; Barron\u2019s Says Netflix\u2019s 55% Plunge Is a Buying Opportunity. Is It Right?). Technical Setup: Price is above 20-EMA but still below 50-EMA with RSI at 49.66, MACD above signal, and relative volume at 1.05x. Risk Plan: Stop at $57.54 (1.5x ATR $1.96), targeting $66.36 (T1) and $69.3 (T2)."
+    "ai_research": "Catalyst & News: 1 Positive / 4 Neutral / 0 Negative across recent headlines (Netflix confirms deal for World Cup US broadcasting rights; What Would A Netflix-NBCU Combination Look Like?; Barron\u2019s Says Netflix\u2019s 55% Plunge Is a Buying Opportunity. Is It Right?). Technical Setup: Price is above 20-EMA but still below 50-EMA with RSI at 49.66, MACD above signal, and relative volume at 1.05x. Risk Plan: Stop at $57.54 (1.5x ATR $1.96), targeting $66.36 (T1) and $69.3 (T2)."
   },
   {
     "ticker": "AMD",
@@ -144,41 +144,41 @@
       "MACD above Signal line",
       "Constructive RSI (57.74)"
     ],
-    "ai_research": "[LLM HTTP 404 fallback] Catalyst & News: 1 Positive / 3 Neutral / 1 Negative across recent headlines (Could Nvidia be 'dead money' for a while?; Lutnick: Nvidia and AMD can't be let 'off the hook' over chip exports; OpenAI \u201cOwes About $750 Billion\u201d in Computing Contracts, per Kara Swisher. Oracle Holders Are First in Line). Technical Setup: Price is above 20-EMA but still below 50-EMA with RSI at 57.74, MACD above signal, and relative volume at 0.9x. Risk Plan: Stop at $459.21 (1.5x ATR $31.98), targeting $603.12 (T1) and $651.09 (T2)."
+    "ai_research": "Catalyst & News: 1 Positive / 3 Neutral / 1 Negative across recent headlines (Could Nvidia be 'dead money' for a while?; Lutnick: Nvidia and AMD can't be let 'off the hook' over chip exports; OpenAI \u201cOwes About $750 Billion\u201d in Computing Contracts, per Kara Swisher. Oracle Holders Are First in Line). Technical Setup: Price is above 20-EMA but still below 50-EMA with RSI at 57.74, MACD above signal, and relative volume at 0.9x. Risk Plan: Stop at $459.21 (1.5x ATR $31.98), targeting $603.12 (T1) and $651.09 (T2)."
   },
   {
-    "ticker": "AMZN",
-    "confidence_score": 55.0,
+    "ticker": "GOOGL",
+    "confidence_score": 53.4,
     "bias": "WATCH",
-    "entry": 259.43,
-    "stop_loss": 248.48,
-    "target_1": 281.33,
-    "target_2": 292.28,
+    "entry": 279.92,
+    "stop_loss": 265.67,
+    "target_1": 308.42,
+    "target_2": 322.67,
     "risk_reward": "1:2 / 1:3",
-    "suggested_shares": 22,
+    "suggested_shares": 17,
     "technicals": {
-      "price": 259.43,
-      "prev_close": 250.29,
-      "ema20": 255.4,
-      "ema50": 255.71,
-      "rsi14": 53.83,
-      "macd": -0.853,
-      "macd_signal": -0.652,
-      "atr14": 7.3,
-      "avg_vol20": 43230095,
-      "rel_vol": 1.1
+      "price": 279.92,
+      "prev_close": 266.0,
+      "ema20": 279.63,
+      "ema50": 295.59,
+      "rsi14": 48.19,
+      "macd": -7.074,
+      "macd_signal": -7.057,
+      "atr14": 9.5,
+      "avg_vol20": 37496915,
+      "rel_vol": 0.94
     },
     "sentiment": "1 Positive / 2 Neutral / 2 Negative",
     "headlines": [
-      "NYC passes Mamdani-backed bill that Amazon said will make it move delivery operations out of the city",
-      "NYC's Amazon bill could do more harm than good, fmr. Instacart president explains",
-      "Amazon doubles down on threat to move delivery operations out of NYC if Mamdani-backed bill passes"
+      "Amazon\u2019s Mix of Enterprise, Frontier Models and Custom Chips Is \u201cUnderappreciated by the Market,\u201d per Eric Sheridan. Time to Buy?",
+      "Stock Market Today, Dec. 17: Apple Rises Amid Micron Deal as Tech Stocks Rebound",
+      "FTC, DOJ tighten antitrust oversight on reverse acquihire transactions"
     ],
     "reasons": [
       "Sentiment (finbert (ProsusAI/finbert)): 1 Positive / 2 Neutral / 2 Negative (12.0/30)",
       "Price above 20 EMA",
-      "Constructive RSI (53.83)"
+      "Constructive RSI (48.19)"
     ],
-    "ai_research": "[LLM HTTP 404 fallback] Catalyst & News: 1 Positive / 2 Neutral / 2 Negative across recent headlines (NYC passes Mamdani-backed bill that Amazon said will make it move delivery operations out of the city; NYC's Amazon bill could do more harm than good, fmr. Instacart president explains; Amazon doubles down on threat to move delivery operations out of NYC if Mamdani-backed bill passes). Technical Setup: Price is above 20-EMA but still below 50-EMA with RSI at 53.83, MACD below signal, and relative volume at 1.1x. Risk Plan: Stop at $248.48 (1.5x ATR $7.3), targeting $281.33 (T1) and $292.28 (T2)."
+    "ai_research": "Catalyst & News: 1 Positive / 2 Neutral / 2 Negative across recent headlines (Amazon\u2019s Mix of Enterprise, Frontier Models and Custom Chips Is \u201cUnderappreciated by the Market,\u201d per Eric Sheridan. Time to Buy?; Stock Market Today, Dec. 17: Apple Rises Amid Micron Deal as Tech Stocks Rebound; FTC, DOJ tighten antitrust oversight on reverse acquihire transactions). Technical Setup: Price is above 20-EMA but still below 50-EMA with RSI at 48.19, MACD below signal, and relative volume at 0.94x. Risk Plan: Stop at $265.67 (1.5x ATR $9.5), targeting $308.42 (T1) and $322.67 (T2)."
   }
 ]
