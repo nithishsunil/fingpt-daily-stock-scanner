@@ -1,6 +1,8 @@
 import datetime
+import html as html_lib
 import json
 import os
+import urllib.error
 import urllib.request
 from pathlib import Path
 from typing import Dict, List
@@ -241,29 +243,35 @@ def build_trade_plan(
 
 
 # ---------------- AI RESEARCH SYNTHESIS ----------------
-def generate_ai_research(pick: Dict[str, object]) -> str:
-    """Generate a concise written research note for a top pick."""
+def _fallback_research_note(pick: Dict[str, object], note_prefix: str = "") -> str:
     tech = pick["technicals"]
     headlines_list = pick.get("headlines") or []
+    trend_note = (
+        "above both 20-EMA and 50-EMA"
+        if tech["price"] > tech["ema20"] and tech["ema20"] > tech["ema50"]
+        else "above 20-EMA but still below 50-EMA"
+        if tech["price"] > tech["ema20"]
+        else "below key moving averages"
+    )
+    hl_text = "; ".join(headlines_list) if headlines_list else "No recent headlines."
+    prefix = f"{note_prefix} " if note_prefix else ""
+    return (
+        f"{prefix}Catalyst & News: {pick['sentiment']} across recent headlines ({hl_text}). "
+        f"Technical Setup: Price is {trend_note} with RSI at {tech['rsi14']}, "
+        f"MACD {'above' if tech['macd'] > tech['macd_signal'] else 'below'} signal, and "
+        f"relative volume at {tech['rel_vol']}x. "
+        f"Risk Plan: Stop at ${pick['stop_loss']} (1.5x ATR ${tech['atr14']}), "
+        f"targeting ${pick['target_1']} (T1) and ${pick['target_2']} (T2)."
+    )
 
+
+def generate_ai_research(pick: Dict[str, object]) -> str:
+    """Generate a concise written research note for a top pick."""
     if not LLM_API_URL or not LLM_API_KEY:
-        trend_note = (
-            "above both 20-EMA and 50-EMA"
-            if tech["price"] > tech["ema20"] and tech["ema20"] > tech["ema50"]
-            else "above 20-EMA but still below 50-EMA"
-            if tech["price"] > tech["ema20"]
-            else "below key moving averages"
-        )
-        hl_text = "; ".join(headlines_list) if headlines_list else "No recent headlines."
-        return (
-            f"Catalyst & News: {pick['sentiment']} across recent headlines ({hl_text}). "
-            f"Technical Setup: Price is {trend_note} with RSI at {tech['rsi14']}, "
-            f"MACD {'above' if tech['macd'] > tech['macd_signal'] else 'below'} signal, and "
-            f"relative volume at {tech['rel_vol']}x. "
-            f"Risk Plan: Stop at ${pick['stop_loss']} (1.5x ATR ${tech['atr14']}), "
-            f"targeting ${pick['target_1']} (T1) and ${pick['target_2']} (T2)."
-        )
+        return _fallback_research_note(pick)
 
+    tech = pick["technicals"]
+    headlines_list = pick.get("headlines") or []
     prompt = (
         f"Write a concise 3-bullet research note (Catalyst/News, Technical Setup, Key Risk) "
         f"for {pick['ticker']} ({pick['bias']}, score {pick['confidence_score']}/100). "
@@ -292,6 +300,7 @@ def generate_ai_research(pick: Dict[str, object]) -> str:
         headers={
             "Content-Type": "application/json",
             "Authorization": f"Bearer {LLM_API_KEY}",
+            "User-Agent": "fingpt-daily-stock-scanner/1.0",
         },
         method="POST",
     )
@@ -299,16 +308,127 @@ def generate_ai_research(pick: Dict[str, object]) -> str:
     try:
         with urllib.request.urlopen(req, timeout=20) as resp:
             data = json.loads(resp.read().decode("utf-8"))
-            return data["choices"][0]["message"]["content"].strip()
+            content = (
+                data.get("choices", [{}])[0]
+                .get("message", {})
+                .get("content", "")
+                .strip()
+            )
+            return content or _fallback_research_note(pick, "[Empty LLM response; structured note]")
+    except urllib.error.HTTPError as exc:
+        return _fallback_research_note(pick, f"[LLM HTTP {exc.code} fallback]")
     except Exception as exc:
-        return (
-            f"AI research fallback (API error: {exc}). "
-            f"Summary: {pick['sentiment']} | RSI {tech['rsi14']} | RelVol {tech['rel_vol']}x | "
-            f"Reasons: {'; '.join(pick['reasons'])}"
+        return _fallback_research_note(pick, f"[LLM error ({exc}); structured note]")
+
+
+# ---------------- REPORTING (JSON, MD, HTML) ----------------
+def save_html_report(picks: List[Dict[str, object]], out_dir: str = "reports") -> Path:
+    Path(out_dir).mkdir(parents=True, exist_ok=True)
+    date_str = datetime.date.today().isoformat()
+    html_path = Path(out_dir) / f"scan_{date_str}.html"
+
+    cards = []
+    for i, p in enumerate(picks, 1):
+        tech = p["technicals"]
+        badge_cls = "long" if p["bias"] == "LONG" else "watch"
+        headlines_html = "".join(
+            f"<li>{html_lib.escape(str(h))}</li>" for h in (p.get("headlines") or [])
+        ) or "<li>No recent headlines.</li>"
+        reasons_html = "".join(
+            f"<li>{html_lib.escape(str(r))}</li>" for r in (p.get("reasons") or [])
         )
 
+        cards.append(
+            f"""
+            <article class="card">
+              <div class="card-header">
+                <div>
+                  <span class="rank">#{i}</span>
+                  <h2>{html_lib.escape(str(p['ticker']))}</h2>
+                  <span class="badge {badge_cls}">{html_lib.escape(str(p['bias']))}</span>
+                </div>
+                <div class="score">Score: <strong>{p['confidence_score']}</strong>/100</div>
+              </div>
 
-# ---------------- REPORTING ----------------
+              <div class="levels">
+                <div><span>Entry</span><strong>${p['entry']}</strong></div>
+                <div><span>Stop</span><strong>${p['stop_loss']}</strong></div>
+                <div><span>Target 1 (1:2)</span><strong>${p['target_1']}</strong></div>
+                <div><span>Target 2 (1:3)</span><strong>${p['target_2']}</strong></div>
+                <div><span>Size</span><strong>{p['suggested_shares']} sh</strong></div>
+              </div>
+
+              <div class="metrics">
+                <span><strong>Sentiment:</strong> {html_lib.escape(str(p['sentiment']))}</span>
+                <span><strong>RSI-14:</strong> {tech['rsi14']}</span>
+                <span><strong>RelVol:</strong> {tech['rel_vol']}x</span>
+                <span><strong>ATR-14:</strong> ${tech['atr14']}</span>
+                <span><strong>EMA20 / EMA50:</strong> ${tech['ema20']} / ${tech['ema50']}</span>
+              </div>
+
+              <div class="section">
+                <h3>AI Research</h3>
+                <p>{html_lib.escape(str(p.get('ai_research', '')))}</p>
+              </div>
+
+              <div class="section">
+                <h3>Signal Breakdown</h3>
+                <ul>{reasons_html}</ul>
+              </div>
+
+              <div class="section">
+                <h3>Recent Headlines</h3>
+                <ul>{headlines_html}</ul>
+              </div>
+            </article>
+            """
+        )
+
+    page = f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Daily Stock Scan — {html_lib.escape(date_str)}</title>
+  <style>
+    body {{ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #0f172a; color: #e2e8f0; margin: 0; padding: 24px; }}
+    .container {{ max-width: 960px; margin: 0 auto; }}
+    h1 {{ margin: 0 0 6px; font-size: 1.75rem; }}
+    .sub {{ color: #94a3b8; margin-bottom: 24px; font-size: 0.9rem; }}
+    .card {{ background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 20px; margin-bottom: 18px; }}
+    .card-header {{ display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }}
+    .card-header > div:first-child {{ display: flex; align-items: center; gap: 10px; }}
+    .card-header h2 {{ margin: 0; font-size: 1.3rem; }}
+    .rank {{ color: #94a3b8; font-weight: 600; }}
+    .badge {{ padding: 3px 10px; border-radius: 999px; font-size: 0.75rem; font-weight: 700; }}
+    .badge.long {{ background: #14532d; color: #86efac; }}
+    .badge.watch {{ background: #713f12; color: #fde047; }}
+    .score {{ font-size: 1rem; color: #cbd5e1; }}
+    .levels {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 10px; background: #0f172a; padding: 12px; border-radius: 8px; margin-bottom: 14px; }}
+    .levels div span {{ display: block; font-size: 0.75rem; color: #94a3b8; }}
+    .levels div strong {{ font-size: 1rem; color: #f8fafc; }}
+    .metrics {{ display: flex; flex-wrap: wrap; gap: 14px; font-size: 0.85rem; color: #cbd5e1; margin-bottom: 14px; }}
+    .section {{ margin-top: 12px; }}
+    .section h3 {{ margin: 0 0 6px; font-size: 0.95rem; color: #93c5fd; }}
+    .section p, .section ul {{ margin: 0; font-size: 0.9rem; line-height: 1.45; }}
+    .section ul {{ padding-left: 18px; }}
+    .disclaimer {{ margin-top: 24px; font-size: 0.8rem; color: #94a3b8; }}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Daily Stock Scan — {html_lib.escape(date_str)}</h1>
+    <div class="sub">Account: ${ACCOUNT_SIZE:,.0f} | Max Risk/Trade: {RISK_PER_TRADE_PCT*100:.1f}% (${ACCOUNT_SIZE*RISK_PER_TRADE_PCT:,.0f}) | Stop: 1.5x ATR | Targets: 1:2 / 1:3</div>
+    {''.join(cards)}
+    <p class="disclaimer">Disclaimer: Automated scans, technical indicators, sentiment scores, and AI-generated notes are for research and informational purposes only, not financial advice.</p>
+  </div>
+</body>
+</html>
+"""
+    html_path.write_text(page, encoding="utf-8")
+    return html_path
+
+
 def save_reports(picks: List[Dict[str, object]], out_dir: str = "reports") -> None:
     Path(out_dir).mkdir(parents=True, exist_ok=True)
     date_str = datetime.date.today().isoformat()
@@ -332,7 +452,9 @@ def save_reports(picks: List[Dict[str, object]], out_dir: str = "reports") -> No
         )
     md_path = Path(out_dir) / f"scan_{date_str}.md"
     md_path.write_text("\n".join(lines), encoding="utf-8")
-    print(f"Saved reports: {md_path} and {json_path}")
+
+    html_path = save_html_report(picks, out_dir)
+    print(f"Saved reports: {md_path}, {json_path}, and {html_path}")
 
 
 def run_daily_scan() -> None:
