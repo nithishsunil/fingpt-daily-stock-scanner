@@ -3,6 +3,7 @@ import html as html_lib
 import json
 import os
 import urllib.error
+import urllib.parse
 import urllib.request
 from pathlib import Path
 from typing import Dict, List
@@ -27,7 +28,14 @@ SENTIMENT_MODEL_ID = os.getenv("SENTIMENT_MODEL_ID", "ProsusAI/finbert")
 
 LLM_API_URL = os.getenv("LLM_API_URL", "")
 LLM_API_KEY = os.getenv("LLM_API_KEY", "")
-LLM_MODEL = os.getenv("LLM_MODEL", "gpt-4o-mini")
+LLM_MODEL = os.getenv("LLM_MODEL", "auto")
+
+PREFERRED_LLM_CANDIDATES = [
+    "openrouter/free",
+    "llama-3.3-70b-versatile",
+    "llama-3.1-8b-instant",
+    "gpt-4o-mini",
+]
 
 
 # ---------------- TECHNICAL INDICATORS ----------------
@@ -242,7 +250,68 @@ def build_trade_plan(
     }
 
 
-# ---------------- AI RESEARCH SYNTHESIS ----------------
+# ---------------- DYNAMIC MODEL RESOLVER & AI RESEARCH ----------------
+def _derive_models_url(chat_completions_url: str) -> str:
+    parsed = urllib.parse.urlparse(chat_completions_url.strip())
+    path = parsed.path
+    if path.endswith("/chat/completions"):
+        path = path[: -len("/chat/completions")] + "/models"
+    elif not path.endswith("/models"):
+        path = path.rstrip("/") + "/models"
+    return urllib.parse.urlunparse(parsed._replace(path=path, query="", fragment=""))
+
+
+def resolve_model_candidates(api_url: str, api_key: str, configured_model: str) -> List[str]:
+    """Build an ordered list of candidate chat models when LLM_MODEL is 'auto' or empty."""
+    cleaned = (configured_model or "").strip()
+    if cleaned and cleaned.lower() != "auto":
+        return [cleaned] + [m for m in PREFERRED_LLM_CANDIDATES if m != cleaned]
+
+    candidates: List[str] = []
+    models_url = _derive_models_url(api_url)
+    req = urllib.request.Request(
+        models_url,
+        headers={
+            "Authorization": f"Bearer {api_key}",
+            "User-Agent": "fingpt-daily-stock-scanner/1.0",
+        },
+        method="GET",
+    )
+
+    try:
+        with urllib.request.urlopen(req, timeout=15) as resp:
+            payload = json.loads(resp.read().decode("utf-8"))
+            raw_items = payload.get("data") or payload.get("models") or []
+            available_ids = [
+                str(item.get("id") or item.get("name"))
+                for item in raw_items
+                if isinstance(item, dict) and (item.get("id") or item.get("name"))
+            ]
+
+            for pref in PREFERRED_LLM_CANDIDATES:
+                if pref in available_ids and pref not in candidates:
+                    candidates.append(pref)
+
+            skip_tokens = (
+                "embed", "rerank", "whisper", "tts",
+                "audio", "transcribe", "image", "moderation",
+            )
+            for mid in available_ids:
+                low = mid.lower()
+                if not any(tok in low for tok in skip_tokens) and mid not in candidates:
+                    candidates.append(mid)
+                    if len(candidates) >= 6:
+                        break
+    except Exception:
+        pass
+
+    for pref in PREFERRED_LLM_CANDIDATES:
+        if pref not in candidates:
+            candidates.append(pref)
+
+    return candidates
+
+
 def _fallback_research_note(pick: Dict[str, object], note_prefix: str = "") -> str:
     tech = pick["technicals"]
     headlines_list = pick.get("headlines") or []
@@ -265,11 +334,15 @@ def _fallback_research_note(pick: Dict[str, object], note_prefix: str = "") -> s
     )
 
 
-def generate_ai_research(pick: Dict[str, object]) -> str:
-    """Generate a concise written research note for a top pick."""
+def generate_ai_research(
+    pick: Dict[str, object],
+    model_candidates: List[str] | None = None,
+) -> str:
+    """Generate a concise written research note for a top pick using dynamic candidates."""
     if not LLM_API_URL or not LLM_API_KEY:
         return _fallback_research_note(pick)
 
+    candidates = model_candidates or resolve_model_candidates(LLM_API_URL, LLM_API_KEY, LLM_MODEL)
     tech = pick["technicals"]
     headlines_list = pick.get("headlines") or []
     prompt = (
@@ -281,44 +354,50 @@ def generate_ai_research(pick: Dict[str, object]) -> str:
         f"Headlines: {'; '.join(headlines_list)}"
     )
 
-    payload = json.dumps({
-        "model": LLM_MODEL,
-        "messages": [
-            {
-                "role": "system",
-                "content": "You are a concise, objective equity research assistant. Keep it factual and brief.",
+    last_error = ""
+    for model_id in candidates[:4]:
+        payload = json.dumps({
+            "model": model_id,
+            "messages": [
+                {
+                    "role": "system",
+                    "content": "You are a concise, objective equity research assistant. Keep it factual and brief.",
+                },
+                {"role": "user", "content": prompt},
+            ],
+            "temperature": 0.2,
+            "max_tokens": 220,
+        }).encode("utf-8")
+
+        req = urllib.request.Request(
+            LLM_API_URL,
+            data=payload,
+            headers={
+                "Content-Type": "application/json",
+                "Authorization": f"Bearer {LLM_API_KEY}",
+                "User-Agent": "fingpt-daily-stock-scanner/1.0",
             },
-            {"role": "user", "content": prompt},
-        ],
-        "temperature": 0.2,
-        "max_tokens": 220,
-    }).encode("utf-8")
+            method="POST",
+        )
 
-    req = urllib.request.Request(
-        LLM_API_URL,
-        data=payload,
-        headers={
-            "Content-Type": "application/json",
-            "Authorization": f"Bearer {LLM_API_KEY}",
-            "User-Agent": "fingpt-daily-stock-scanner/1.0",
-        },
-        method="POST",
-    )
+        try:
+            with urllib.request.urlopen(req, timeout=20) as resp:
+                data = json.loads(resp.read().decode("utf-8"))
+                content = (
+                    data.get("choices", [{}])[0]
+                    .get("message", {})
+                    .get("content", "")
+                    .strip()
+                )
+                if content:
+                    return f"[{model_id}] {content}"
+                last_error = f"{model_id}: empty response"
+        except urllib.error.HTTPError as exc:
+            last_error = f"{model_id}: HTTP {exc.code}"
+        except Exception as exc:
+            last_error = f"{model_id}: {exc}"
 
-    try:
-        with urllib.request.urlopen(req, timeout=20) as resp:
-            data = json.loads(resp.read().decode("utf-8"))
-            content = (
-                data.get("choices", [{}])[0]
-                .get("message", {})
-                .get("content", "")
-                .strip()
-            )
-            return content or _fallback_research_note(pick, "[Empty LLM response; structured note]")
-    except urllib.error.HTTPError as exc:
-        return _fallback_research_note(pick, f"[LLM HTTP {exc.code} fallback]")
-    except Exception as exc:
-        return _fallback_research_note(pick, f"[LLM error ({exc}); structured note]")
+    return _fallback_research_note(pick, f"[LLM fallback ({last_error})]")
 
 
 # ---------------- REPORTING (JSON, MD, HTML) ----------------
@@ -476,8 +555,13 @@ def run_daily_scan() -> None:
     plans.sort(key=lambda x: x["confidence_score"], reverse=True)
     top_picks = plans[:TOP_N]
 
+    model_candidates = (
+        resolve_model_candidates(LLM_API_URL, LLM_API_KEY, LLM_MODEL)
+        if (LLM_API_URL and LLM_API_KEY)
+        else []
+    )
     for pick in top_picks:
-        pick["ai_research"] = generate_ai_research(pick)
+        pick["ai_research"] = generate_ai_research(pick, model_candidates=model_candidates)
 
     save_reports(top_picks)
     for p in top_picks:
