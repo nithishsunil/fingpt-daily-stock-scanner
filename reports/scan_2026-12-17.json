@@ -1,42 +1,5 @@
 [
   {
-    "ticker": "META",
-    "confidence_score": 84.0,
-    "bias": "LONG",
-    "entry": 703.8,
-    "stop_loss": 664.42,
-    "target_1": 782.56,
-    "target_2": 821.94,
-    "risk_reward": "1:2 / 1:3",
-    "suggested_shares": 6,
-    "technicals": {
-      "price": 703.8,
-      "prev_close": 677.91,
-      "ema20": 651.77,
-      "ema50": 651.36,
-      "rsi14": 65.06,
-      "macd": 12.046,
-      "macd_signal": 4.418,
-      "atr14": 26.25,
-      "avg_vol20": 15349105,
-      "rel_vol": 1.1
-    },
-    "sentiment": "1 Positive / 4 Neutral / 0 Negative",
-    "headlines": [
-      "Meta's Alexandr Wang 'spices' things up with Dune-inspired Muse Video 2 launch",
-      "Apollo's $44B SpaceX deal and the 'anti-AI trade': Reed Rayman",
-      "Return on Invested Capital \u201cMoves to the Forefront\u201d in 2027, per Eric Sheridan. Meta and Microsoft Have to Show It"
-    ],
-    "reasons": [
-      "Sentiment (finbert (ProsusAI/finbert)): 1 Positive / 4 Neutral / 0 Negative (18.0/30)",
-      "Price above 20 EMA",
-      "20 EMA > 50 EMA (bullish trend)",
-      "MACD above Signal line",
-      "Constructive RSI (65.06)"
-    ],
-    "ai_research": "Catalyst & News: 1 Positive / 4 Neutral / 0 Negative across recent headlines (Meta's Alexandr Wang 'spices' things up with Dune-inspired Muse Video 2 launch; Apollo's $44B SpaceX deal and the 'anti-AI trade': Reed Rayman; Return on Invested Capital \u201cMoves to the Forefront\u201d in 2027, per Eric Sheridan. Meta and Microsoft Have to Show It). Technical Setup: Price is above both 20-EMA and 50-EMA with RSI at 65.06, MACD above signal, and relative volume at 1.1x. Risk Plan: Stop at $664.42 (1.5x ATR $26.25), targeting $782.56 (T1) and $821.94 (T2)."
-  },
-  {
     "ticker": "AVGO",
     "confidence_score": 82.3,
     "bias": "LONG",
@@ -72,7 +35,44 @@
       "Constructive RSI (67.31)",
       "Elevated relative volume (1.23x)"
     ],
-    "ai_research": "Catalyst & News: 1 Positive / 3 Neutral / 1 Negative across recent headlines (Nvidia stock jumps nearly 12% on cloud business model report as AI trade rally reignites; Could Nvidia be 'dead money' for a while?; Musk disputes SpaceX chip report as Broadcom says 5 customers drive half its sales). Technical Setup: Price is above both 20-EMA and 50-EMA with RSI at 67.31, MACD above signal, and relative volume at 1.23x. Risk Plan: Stop at $361.06 (1.5x ATR $18.66), targeting $445.03 (T1) and $473.02 (T2)."
+    "ai_research": "AI research fallback (API error: HTTP Error 403: Forbidden). Summary: 1 Positive / 3 Neutral / 1 Negative | RSI 67.31 | RelVol 1.23x | Reasons: Sentiment (finbert (ProsusAI/finbert)): 1 Positive / 3 Neutral / 1 Negative (15.0/30); Price above 20 EMA; 20 EMA > 50 EMA (bullish trend); MACD above Signal line; Constructive RSI (67.31); Elevated relative volume (1.23x)"
+  },
+  {
+    "ticker": "META",
+    "confidence_score": 81.0,
+    "bias": "LONG",
+    "entry": 703.8,
+    "stop_loss": 664.42,
+    "target_1": 782.56,
+    "target_2": 821.94,
+    "risk_reward": "1:2 / 1:3",
+    "suggested_shares": 6,
+    "technicals": {
+      "price": 703.8,
+      "prev_close": 677.91,
+      "ema20": 651.77,
+      "ema50": 651.36,
+      "rsi14": 65.06,
+      "macd": 12.046,
+      "macd_signal": 4.418,
+      "atr14": 26.25,
+      "avg_vol20": 15349105,
+      "rel_vol": 1.1
+    },
+    "sentiment": "0 Positive / 5 Neutral / 0 Negative",
+    "headlines": [
+      "Meta's Alexandr Wang 'spices' things up with Dune-inspired Muse Video 2 launch",
+      "Apollo's $44B SpaceX deal and the 'anti-AI trade': Reed Rayman",
+      "Opinion: Nvidia Has \u201cthe Best Chip in the World\u201d at 9.6x Forward Earnings, per David Katz. Time to Buy?"
+    ],
+    "reasons": [
+      "Sentiment (finbert (ProsusAI/finbert)): 0 Positive / 5 Neutral / 0 Negative (15.0/30)",
+      "Price above 20 EMA",
+      "20 EMA > 50 EMA (bullish trend)",
+      "MACD above Signal line",
+      "Constructive RSI (65.06)"
+    ],
+    "ai_research": "AI research fallback (API error: HTTP Error 403: Forbidden). Summary: 0 Positive / 5 Neutral / 0 Negative | RSI 65.06 | RelVol 1.1x | Reasons: Sentiment (finbert (ProsusAI/finbert)): 0 Positive / 5 Neutral / 0 Negative (15.0/30); Price above 20 EMA; 20 EMA > 50 EMA (bullish trend); MACD above Signal line; Constructive RSI (65.06)"
   },
   {
     "ticker": "NFLX",
@@ -108,11 +108,11 @@
       "MACD above Signal line",
       "Constructive RSI (49.66)"
     ],
-    "ai_research": "Catalyst & News: 1 Positive / 4 Neutral / 0 Negative across recent headlines (Netflix confirms deal for World Cup US broadcasting rights; What Would A Netflix-NBCU Combination Look Like?; Barron\u2019s Says Netflix\u2019s 55% Plunge Is a Buying Opportunity. Is It Right?). Technical Setup: Price is above 20-EMA but still below 50-EMA with RSI at 49.66, MACD above signal, and relative volume at 1.05x. Risk Plan: Stop at $57.54 (1.5x ATR $1.96), targeting $66.36 (T1) and $69.3 (T2)."
+    "ai_research": "AI research fallback (API error: HTTP Error 403: Forbidden). Summary: 1 Positive / 4 Neutral / 0 Negative | RSI 49.66 | RelVol 1.05x | Reasons: Sentiment (finbert (ProsusAI/finbert)): 1 Positive / 4 Neutral / 0 Negative (18.0/30); Price above 20 EMA; MACD above Signal line; Constructive RSI (49.66)"
   },
   {
     "ticker": "AMD",
-    "confidence_score": 70.0,
+    "confidence_score": 67.0,
     "bias": "LONG",
     "entry": 507.18,
     "stop_loss": 459.21,
@@ -132,23 +132,23 @@
       "avg_vol20": 34427205,
       "rel_vol": 0.9
     },
-    "sentiment": "2 Positive / 2 Neutral / 1 Negative",
+    "sentiment": "1 Positive / 3 Neutral / 1 Negative",
     "headlines": [
       "Could Nvidia be 'dead money' for a while?",
       "Lutnick: Nvidia and AMD can't be let 'off the hook' over chip exports",
-      "Cloudflare CEO Thomas Seifert Just Delivered Great News for Intel, AMD, and Arm"
+      "Opinion: Nvidia Has \u201cthe Best Chip in the World\u201d at 9.6x Forward Earnings, per David Katz. Time to Buy?"
     ],
     "reasons": [
-      "Sentiment (finbert (ProsusAI/finbert)): 2 Positive / 2 Neutral / 1 Negative (18.0/30)",
+      "Sentiment (finbert (ProsusAI/finbert)): 1 Positive / 3 Neutral / 1 Negative (15.0/30)",
       "Price above 20 EMA",
       "MACD above Signal line",
       "Constructive RSI (57.74)"
     ],
-    "ai_research": "Catalyst & News: 2 Positive / 2 Neutral / 1 Negative across recent headlines (Could Nvidia be 'dead money' for a while?; Lutnick: Nvidia and AMD can't be let 'off the hook' over chip exports; Cloudflare CEO Thomas Seifert Just Delivered Great News for Intel, AMD, and Arm). Technical Setup: Price is above 20-EMA but still below 50-EMA with RSI at 57.74, MACD above signal, and relative volume at 0.9x. Risk Plan: Stop at $459.21 (1.5x ATR $31.98), targeting $603.12 (T1) and $651.09 (T2)."
+    "ai_research": "AI research fallback (API error: HTTP Error 403: Forbidden). Summary: 1 Positive / 3 Neutral / 1 Negative | RSI 57.74 | RelVol 0.9x | Reasons: Sentiment (finbert (ProsusAI/finbert)): 1 Positive / 3 Neutral / 1 Negative (15.0/30); Price above 20 EMA; MACD above Signal line; Constructive RSI (57.74)"
   },
   {
     "ticker": "AMZN",
-    "confidence_score": 58.0,
+    "confidence_score": 55.0,
     "bias": "WATCH",
     "entry": 259.43,
     "stop_loss": 248.48,
@@ -168,17 +168,17 @@
       "avg_vol20": 43230095,
       "rel_vol": 1.1
     },
-    "sentiment": "1 Positive / 3 Neutral / 1 Negative",
+    "sentiment": "1 Positive / 2 Neutral / 2 Negative",
     "headlines": [
       "NYC passes Mamdani-backed bill that Amazon said will make it move delivery operations out of the city",
       "NYC's Amazon bill could do more harm than good, fmr. Instacart president explains",
       "Amazon doubles down on threat to move delivery operations out of NYC if Mamdani-backed bill passes"
     ],
     "reasons": [
-      "Sentiment (finbert (ProsusAI/finbert)): 1 Positive / 3 Neutral / 1 Negative (15.0/30)",
+      "Sentiment (finbert (ProsusAI/finbert)): 1 Positive / 2 Neutral / 2 Negative (12.0/30)",
       "Price above 20 EMA",
       "Constructive RSI (53.83)"
     ],
-    "ai_research": "Catalyst & News: 1 Positive / 3 Neutral / 1 Negative across recent headlines (NYC passes Mamdani-backed bill that Amazon said will make it move delivery operations out of the city; NYC's Amazon bill could do more harm than good, fmr. Instacart president explains; Amazon doubles down on threat to move delivery operations out of NYC if Mamdani-backed bill passes). Technical Setup: Price is above 20-EMA but still below 50-EMA with RSI at 53.83, MACD below signal, and relative volume at 1.1x. Risk Plan: Stop at $248.48 (1.5x ATR $7.3), targeting $281.33 (T1) and $292.28 (T2)."
+    "ai_research": "AI research fallback (API error: HTTP Error 403: Forbidden). Summary: 1 Positive / 2 Neutral / 2 Negative | RSI 53.83 | RelVol 1.1x | Reasons: Sentiment (finbert (ProsusAI/finbert)): 1 Positive / 2 Neutral / 2 Negative (12.0/30); Price above 20 EMA; Constructive RSI (53.83)"
   }
 ]
