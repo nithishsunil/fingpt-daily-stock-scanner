@@ -1,4 +1,3 @@
-@'
 __pycache__/
 *.py[cod]
 *$py.class
@@ -6,4 +5,3 @@ __pycache__/
 .venv/
 venv/
 *.log
-'@ | Set-Content -Path ".gitignore" -Encoding UTF8
