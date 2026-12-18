@@ -2,8 +2,10 @@
 
 on:
   schedule:
-    # 15:00 UTC = 7:00 AM PST (winter); change to 14:00 UTC during PDT (summer)
+    # 7:00 AM PST (winter, UTC-8) = 15:00 UTC
     - cron: "0 15 * * 1-5"
+    # 7:00 AM PDT (summer, UTC-7) = 14:00 UTC — uncomment in March, comment out 15:00 UTC
+    # - cron: "0 14 * * 1-5"
   workflow_dispatch:
 
 permissions:
