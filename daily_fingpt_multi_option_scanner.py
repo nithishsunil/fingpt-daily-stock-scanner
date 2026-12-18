@@ -32,6 +32,7 @@ MAX_DEBIT_PCT = float(os.getenv("MAX_DEBIT_PCT", "0.50"))
 
 EQUITY_REPORT_DIR = os.getenv("EQUITY_REPORT_DIR", "reports_equity")
 OPTIONS_REPORT_DIR = os.getenv("OPTIONS_REPORT_DIR", "reports_options")
+COMBINED_REPORT_DIR = os.getenv("COMBINED_REPORT_DIR", "reports")
 
 ENABLE_FINBERT = os.getenv("ENABLE_FINBERT", "1") == "1"
 SENTIMENT_MODEL_ID = os.getenv("SENTIMENT_MODEL_ID", "ProsusAI/finbert")
@@ -57,50 +58,79 @@ def _num(val, default: float = 0.0) -> float:
         return default
 
 
+def _series_1d(df: pd.DataFrame, col: str) -> pd.Series:
+    obj = df[col]
+    if isinstance(obj, pd.DataFrame):
+        obj = obj.iloc[:, 0]
+    return pd.to_numeric(obj, errors="coerce")
+
+
 # ---------------- TECHNICAL INDICATORS ----------------
 def compute_technicals(df: pd.DataFrame) -> Dict[str, float]:
-    close = df["Close"].squeeze()
-    high = df["High"].squeeze()
-    low = df["Low"].squeeze()
-    vol = df["Volume"].squeeze()
+    close = _series_1d(df, "Close")
+    high = _series_1d(df, "High")
+    low = _series_1d(df, "Low")
+    vol = _series_1d(df, "Volume")
 
-    ema20 = close.ewm(span=20, adjust=False).mean()
-    ema50 = close.ewm(span=50, adjust=False).mean()
+    aligned = pd.DataFrame(
+        {"Close": close, "High": high, "Low": low, "Volume": vol}
+    ).dropna(subset=["Close", "High", "Low"])
+    if len(aligned) < 2:
+        raise ValueError("Insufficient valid OHLC rows")
 
-    delta = close.diff()
+    c = aligned["Close"]
+    h = aligned["High"]
+    l = aligned["Low"]
+    v = aligned["Volume"].fillna(0.0)
+
+    ema20 = c.ewm(span=20, adjust=False).mean()
+    ema50 = c.ewm(span=50, adjust=False).mean()
+
+    delta = c.diff()
     gain = delta.clip(lower=0).ewm(alpha=1 / 14, adjust=False).mean()
     loss = (-delta.clip(upper=0)).ewm(alpha=1 / 14, adjust=False).mean()
     rs = gain / loss.replace(0, np.nan)
     rsi14 = 100 - (100 / (1 + rs))
 
-    ema12 = close.ewm(span=12, adjust=False).mean()
-    ema26 = close.ewm(span=26, adjust=False).mean()
+    ema12 = c.ewm(span=12, adjust=False).mean()
+    ema26 = c.ewm(span=26, adjust=False).mean()
     macd = ema12 - ema26
     signal = macd.ewm(span=9, adjust=False).mean()
 
     tr = pd.concat(
-        [high - low, (high - close.shift(1)).abs(), (low - close.shift(1)).abs()],
+        [h - l, (h - c.shift(1)).abs(), (l - c.shift(1)).abs()],
         axis=1,
     ).max(axis=1)
-    atr14 = tr.rolling(14).mean()
+    atr14 = tr.rolling(min(14, len(tr))).mean()
 
-    avg_vol20 = vol.iloc[-21:-1].mean()
-    last_vol = float(vol.iloc[-1])
-    rel_vol = last_vol / float(avg_vol20) if avg_vol20 > 0 else 0.0
-    rv20 = float(close.pct_change().tail(20).std() * math.sqrt(252))
+    vol_hist = v.iloc[-21:-1] if len(v) > 21 else v.iloc[:-1]
+    avg_vol20 = float(vol_hist.mean()) if len(vol_hist) > 0 else 0.0
+    last_vol = float(v.iloc[-1])
+    rel_vol = (last_vol / avg_vol20) if avg_vol20 > 0 else 0.0
+    rv20 = float(c.pct_change().dropna().tail(20).std() * math.sqrt(252)) if len(c) > 2 else 0.0
+
+    price_val = float(c.iloc[-1])
+    prev_val = float(c.iloc[-2]) if len(c) >= 2 else price_val
+    ema20_val = float(ema20.iloc[-1])
+    ema50_val = float(ema50.iloc[-1])
+    rsi_val = float(rsi14.iloc[-1]) if pd.notna(rsi14.iloc[-1]) else 50.0
+    macd_val = float(macd.iloc[-1]) if pd.notna(macd.iloc[-1]) else 0.0
+    sig_val = float(signal.iloc[-1]) if pd.notna(signal.iloc[-1]) else 0.0
+    raw_atr = float(atr14.iloc[-1]) if pd.notna(atr14.iloc[-1]) else 0.0
+    atr_val = raw_atr if raw_atr > 0 else max(0.25, round(price_val * 0.02, 2))
 
     return {
-        "price": round(float(close.iloc[-1]), 2),
-        "prev_close": round(float(close.iloc[-2]), 2),
-        "ema20": round(float(ema20.iloc[-1]), 2),
-        "ema50": round(float(ema50.iloc[-1]), 2),
-        "rsi14": round(float(rsi14.iloc[-1]), 2),
-        "macd": round(float(macd.iloc[-1]), 3),
-        "macd_signal": round(float(signal.iloc[-1]), 3),
-        "atr14": round(float(atr14.iloc[-1]), 2),
+        "price": round(price_val, 2),
+        "prev_close": round(prev_val, 2),
+        "ema20": round(ema20_val, 2),
+        "ema50": round(ema50_val, 2),
+        "rsi14": round(rsi_val, 2),
+        "macd": round(macd_val, 3),
+        "macd_signal": round(sig_val, 3),
+        "atr14": round(atr_val, 2),
         "avg_vol20": int(avg_vol20),
         "rel_vol": round(rel_vol, 2),
-        "rv20": round(rv20, 4),
+        "rv20": round(rv20 if math.isfinite(rv20) else 0.0, 4),
     }
 
 
@@ -172,6 +202,7 @@ class SentimentScorer:
                 "labels": [],
                 "summary": "No recent headlines.",
                 "engine": "none",
+                "code": "NONE",
             }
 
         score_map = {"positive": 1.0, "neutral": 0.0, "negative": -1.0}
@@ -184,11 +215,18 @@ class SentimentScorer:
         pos = labels.count("positive")
         neu = labels.count("neutral")
         neg = labels.count("negative")
+        if avg_score >= 0.25:
+            news_code = "BULLISH"
+        elif avg_score <= -0.25:
+            news_code = "BEARISH"
+        else:
+            news_code = "MIXED"
         return {
             "raw_score": round(avg_score, 2),
             "labels": labels,
             "summary": f"{pos} Positive / {neu} Neutral / {neg} Negative",
             "engine": self.engine_name,
+            "code": news_code,
         }
 
 
@@ -263,11 +301,13 @@ def build_trade_plan(
 
     if bull_score >= bear_score:
         chosen_dir = "bull"
+        side = "BULL"
         score = bull_score
         reasons = bull_reasons
         bias = "LONG" if score >= 60 else "WATCH"
     else:
         chosen_dir = "bear"
+        side = "BEAR"
         score = bear_score
         reasons = bear_reasons
         bias = "SHORT" if score >= 60 else "WATCH"
@@ -276,19 +316,25 @@ def build_trade_plan(
     entry = tech["price"]
     atr_val = tech["atr14"] if tech["atr14"] > 0 else max(0.25, round(entry * 0.02, 2))
     risk_per_share = max(0.01, round(1.5 * atr_val, 2))
+    trigger = round(entry + sign * (0.25 * atr_val), 2)
     stop = round(entry - sign * risk_per_share, 2)
     target1 = round(entry + sign * (2.0 * risk_per_share), 2)
     target2 = round(entry + sign * (3.0 * risk_per_share), 2)
     max_risk_dollars = ACCOUNT_SIZE * RISK_PER_TRADE_PCT
     shares = int(max_risk_dollars // risk_per_share)
+    conviction = max(1, min(10, int(round(score / 10.0))))
 
     return {
         "ticker": ticker,
         "direction": chosen_dir,
+        "side": side,
         "confidence_score": score,
+        "conviction": conviction,
         "bull_score": bull_score,
         "bear_score": bear_score,
         "bias": bias,
+        "price": entry,
+        "trigger": trigger,
         "entry": entry,
         "stop_loss": stop,
         "target_1": target1,
@@ -297,6 +343,7 @@ def build_trade_plan(
         "suggested_shares": shares,
         "technicals": tech,
         "sentiment": sent["summary"],
+        "news_code": sent.get("code", "MIXED"),
         "headlines": headlines[:3],
         "reasons": reasons,
         "ai_research": "",
@@ -395,7 +442,7 @@ def build_option_plan(pick: Dict[str, object], budget: float) -> Tuple[Optional[
                 "max_loss": round(single_cost * qty),
                 "max_profit": max_profit,
                 "iv_rv": iv_rv,
-                "exit": f"opt <=${long_mid * 0.5:.2f} or stock stop ${stock_sl:.2f} / target ${stock_tp:.2f}",
+                "exit": f"opt <=${long_mid * 0.5:.2f} or stock stop ${stock_sl:.2f} / target${stock_tp:.2f}",
             }, "READY"
 
     if iv_rv > 2.0:
@@ -445,7 +492,7 @@ def build_option_plan(pick: Dict[str, object], budget: float) -> Tuple[Optional[
             "iv_rv": iv_rv,
             "exit": (
                 f"spread >=${debit + 0.6 * (real_width - debit):.2f} or <=${debit * 0.5:.2f}; "
-                f"stock stop ${stock_sl:.2f} or target ${capped_tp:.2f}"
+                f"stock stop ${stock_sl:.2f} or target${capped_tp:.2f}"
             ),
         }, "READY"
 
@@ -554,7 +601,7 @@ def generate_ai_research(
     prompt = (
         f"Write a concise 3-bullet research note (Catalyst/News, Technical Setup, Key Risk) "
         f"for {pick['ticker']} ({pick['bias']}, score {pick['confidence_score']}/100). "
-        f"Entry ${pick['entry']}, Stop ${pick['stop_loss']}, T1 ${pick['target_1']}, T2 ${pick['target_2']}, "
+        f"Price ${pick['price']}, Trigger ${pick['trigger']}, Stop ${pick['stop_loss']}, T1 ${pick['target_1']}, T2 ${pick['target_2']}, "
         f"EMA20 ${tech['ema20']}, EMA50 ${tech['ema50']}, RSI {tech['rsi14']}, "
         f"RelVol {tech['rel_vol']}x, ATR ${tech['atr14']}, Sentiment: {pick['sentiment']}, "
         f"Option Plan: {opt_summary}. "
@@ -607,297 +654,203 @@ def generate_ai_research(
     return _fallback_research_note(pick, f"[LLM fallback ({last_error})]")
 
 
-# ---------------- REPORTING (JSON, MD, HTML) ----------------
-def _badge_class(bias: str) -> str:
-    low = bias.lower()
-    if low == "long":
-        return "long"
-    if low == "short":
-        return "short"
-    return "watch"
+# ---------------- REPORTING (JSON, MD, COMBINED TABLE HTML) ----------------
+def _format_run_timestamp() -> str:
+    now_utc = datetime.datetime.now(datetime.timezone.utc)
+    et_offset = datetime.timezone(datetime.timedelta(hours=-5))
+    pt_offset = datetime.timezone(datetime.timedelta(hours=-8))
+    now_et = now_utc.astimezone(et_offset)
+    now_pt = now_utc.astimezone(pt_offset)
+    return f"Run {now_et.strftime('%Y-%m-%d %H:%M:%S')} ET ({now_pt.strftime('%H:%M:%S')} PT)"
 
 
-def _write_html(title: str, subtitle: str, cards_html: str, out_path: Path) -> None:
-    page = """<!DOCTYPE html>
+def _short_reason(pick: Dict[str, object]) -> str:
+    headlines = pick.get("headlines") or []
+    if headlines:
+        return str(headlines[0])
+    reasons = pick.get("reasons") or []
+    return "; ".join(str(r) for r in reasons[:2])
+
+
+def _option_cell_text(pick: Dict[str, object]) -> str:
+    opt = pick.get("option_trade")
+    if isinstance(opt, dict):
+        return (
+            f"{opt.get('strategy')}: {opt.get('entry')} "
+            f"(exp {opt.get('expiry')}, x{opt.get('qty')}, max loss ${opt.get('max_loss')})"
+        )
+    status = str(pick.get("option_status") or "NONE")
+    return f"no option trade: {status}"
+
+
+def save_combined_html_report(
+    picks: List[Dict[str, object]],
+    out_dir: str = COMBINED_REPORT_DIR,
+    universe_count: int = len(UNIVERSE),
+    shortlisted_count: int = 0,
+) -> Path:
+    Path(out_dir).mkdir(parents=True, exist_ok=True)
+    date_str = datetime.date.today().isoformat()
+    run_label = _format_run_timestamp()
+
+    ready_options = [
+        p["option_trade"] for p in picks if isinstance(p.get("option_trade"), dict)
+    ]
+    engine_tag = f"finbert:{SENTIMENT_MODEL_ID}" if ENABLE_FINBERT else "keyword"
+
+    pills = [
+        f"risk/trade ${ACCOUNT_SIZE * RISK_PER_TRADE_PCT:.0f}, budget/opt ${OPTION_BUDGET:.0f}",
+        f"news engine: {html_lib.escape(engine_tag)}",
+        f"scanned {universe_count}, shortlisted {shortlisted_count}",
+        f"min OI {MIN_OI}, max B/A {MAX_BA_PCT * 100:.0f}%",
+    ]
+    pills_html = "".join(f'<span class="pill">{p}</span>' for p in pills)
+
+    rows_html_list = []
+    for p in picks:
+        ticker_esc = html_lib.escape(str(p["ticker"]))
+        side_str = str(p.get("side") or ("BULL" if p.get("direction") == "bull" else "BEAR"))
+        side_cls = "side-bull" if side_str == "BULL" else "side-bear"
+        price_val = _num(p.get("price", p.get("entry")))
+        trig_val = _num(p.get("trigger", p.get("entry")))
+        stop_val = _num(p.get("stop_loss"))
+        targ_val = _num(p.get("target_1"))
+        score_val = _num(p.get("confidence_score"))
+        news_esc = html_lib.escape(str(p.get("news_code") or "MIXED"))
+        conv_val = int(_num(p.get("conviction"), 5))
+        reason_esc = html_lib.escape(_short_reason(p))
+        opt_text = _option_cell_text(p)
+        opt_cls = "opt-ready" if isinstance(p.get("option_trade"), dict) else "opt-none"
+        opt_esc = html_lib.escape(opt_text)
+
+        rows_html_list.append(
+            "<tr>"
+            f'<td class="mono bold">{ticker_esc}</td>'
+            f'<td><span class="{side_cls}">{html_lib.escape(side_str)}</span></td>'
+            f'<td class="num">{price_val:.2f}</td>'
+            f'<td class="num">{trig_val:.2f}</td>'
+            f'<td class="num">{stop_val:.2f}</td>'
+            f'<td class="num">{targ_val:.2f}</td>'
+            f'<td class="num bold">{score_val:.1f}</td>'
+            f'<td><span class="news-tag">{news_esc}</span></td>'
+            f'<td class="num">{conv_val}</td>'
+            f'<td class="reason-col">{reason_esc}</td>'
+            f'<td class="{opt_cls}">{opt_esc}</td>'
+            "</tr>"
+        )
+
+    if ready_options:
+        opt_items = []
+        for o in ready_options:
+            opt_items.append(
+                "<li><strong>"
+                + html_lib.escape(str(o.get("ticker", "")))
+                + "</strong> — "
+                + html_lib.escape(str(o.get("strategy", "")))
+                + " | Entry: <code>"
+                + html_lib.escape(str(o.get("entry", "")))
+                + "</code> | Exp: <code>"
+                + html_lib.escape(str(o.get("expiry", "")))
+                + f"</code> | Qty: <strong>{o.get('qty')}</strong> | Max Loss: <strong>${o.get('max_loss')}</strong> | Max Profit: <strong>${o.get('max_profit')}</strong></li>"
+            )
+        options_section_html = "<ul>" + "".join(opt_items) + "</ul>"
+    else:
+        options_section_html = '<p class="empty-note">None built.</p>'
+
+    rows_joined = "\n".join(rows_html_list)
+    title_esc = html_lib.escape(f"Scanner report {date_str}")
+    run_esc = html_lib.escape(run_label)
+
+    html_doc = """<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>__TITLE__</title>
   <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #0f172a; color: #e2e8f0; margin: 0; padding: 24px; }
-    .container { max-width: 960px; margin: 0 auto; }
-    h1 { margin: 0 0 6px; font-size: 1.75rem; }
-    .sub { color: #94a3b8; margin-bottom: 24px; font-size: 0.9rem; }
-    .card { background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 20px; margin-bottom: 18px; }
-    .card-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
-    .card-header > div:first-child { display: flex; align-items: center; gap: 10px; }
-    .card-header h2 { margin: 0; font-size: 1.3rem; }
-    .rank { color: #94a3b8; font-weight: 600; }
-    .badge { padding: 3px 10px; border-radius: 999px; font-size: 0.75rem; font-weight: 700; }
-    .badge.long { background: #14532d; color: #86efac; }
-    .badge.short { background: #7f1d1d; color: #fca5a5; }
-    .badge.watch { background: #713f12; color: #fde047; }
-    .score { font-size: 0.95rem; color: #cbd5e1; }
-    .levels { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 10px; background: #0f172a; padding: 12px; border-radius: 8px; margin-bottom: 14px; }
-    .levels div span { display: block; font-size: 0.75rem; color: #94a3b8; }
-    .levels div strong { font-size: 1rem; color: #f8fafc; }
-    .metrics { display: flex; flex-wrap: wrap; gap: 14px; font-size: 0.85rem; color: #cbd5e1; margin-bottom: 14px; }
-    .section { margin-top: 12px; }
-    .section h3 { margin: 0 0 6px; font-size: 0.95rem; color: #93c5fd; }
-    .section p, .section ul { margin: 0; font-size: 0.9rem; line-height: 1.45; }
-    .section ul { padding-left: 18px; }
-    .disclaimer { margin-top: 24px; font-size: 0.8rem; color: #94a3b8; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 24px; background: #f1f5f9; color: #0f172a; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    .wrap { max-width: 1280px; margin: 0 auto; }
+    h1 { margin: 0 0 4px; font-size: 1.55rem; font-weight: 700; color: #0f172a; }
+    .tz-note { margin: 0 0 18px; font-size: 0.78rem; color: #64748b; }
+    .panel { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 18px 20px; margin-bottom: 18px; box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04); }
+    .run-title { margin: 0 0 10px; font-size: 1.05rem; font-weight: 700; color: #0f172a; }
+    .pills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+    .pill { background: #f8fafc; border: 1px solid #e2e8f0; color: #475569; border-radius: 999px; padding: 3px 9px; font-size: 0.73rem; }
+    h2.sec { margin: 0 0 10px; font-size: 0.95rem; font-weight: 700; color: #0f172a; }
+    .tbl-wrap { overflow-x: auto; border-radius: 6px; border: 1px solid #e2e8f0; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.82rem; background: #ffffff; }
+    thead th { background: #0f172a; color: #f8fafc; font-weight: 600; text-align: left; padding: 9px 10px; white-space: nowrap; }
+    tbody td { padding: 9px 10px; border-top: 1px solid #e2e8f0; vertical-align: top; color: #1e293b; }
+    tbody tr:hover { background: #f8fafc; }
+    .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.8rem; }
+    .bold { font-weight: 700; }
+    .side-bull { color: #15803d; font-weight: 700; font-size: 0.76rem; }
+    .side-bear { color: #b91c1c; font-weight: 700; font-size: 0.76rem; }
+    .news-tag { background: #f1f5f9; border: 1px solid #cbd5e1; color: #334155; border-radius: 4px; padding: 2px 6px; font-size: 0.7rem; font-weight: 600; white-space: nowrap; }
+    .reason-col { min-width: 240px; line-height: 1.38; color: #334155; }
+    .opt-none { color: #c2410c; font-style: italic; font-size: 0.78rem; }
+    .opt-ready { color: #15803d; font-weight: 600; font-size: 0.78rem; }
+    .opt-box { margin-top: 16px; }
+    .empty-note { margin: 0; font-size: 0.84rem; color: #64748b; }
+    .opt-box ul { margin: 0; padding-left: 18px; font-size: 0.84rem; line-height: 1.5; }
+    .footer-note { margin-top: 14px; font-size: 0.76rem; color: #64748b; }
   </style>
 </head>
 <body>
-  <div class="container">
+  <div class="wrap">
     <h1>__TITLE__</h1>
-    <div class="sub">__SUBTITLE__</div>
-    __CARDS__
-    <p class="disclaimer">Disclaimer: Automated scans, multi-direction scores, option plans, and AI research notes are for research and informational purposes only and are not financial advice.</p>
+    <p class="tz-note">Times: New York (ET) with Pacific (PT) in brackets. Combined stock &amp; option execution report.</p>
+    <section class="panel">
+      <div class="run-title">__RUN_LABEL__</div>
+      <div class="pills">__PILLS__</div>
+      <h2 class="sec">Stock picks (__PICKS_COUNT__)</h2>
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ticker</th>
+              <th>side</th>
+              <th class="num">price</th>
+              <th class="num">trigger</th>
+              <th class="num">stop</th>
+              <th class="num">target</th>
+              <th class="num">score</th>
+              <th>news</th>
+              <th class="num">conv</th>
+              <th>reason</th>
+              <th>option trade</th>
+            </tr>
+          </thead>
+          <tbody>
+__ROWS__
+          </tbody>
+        </table>
+      </div>
+      <div class="opt-box">
+        <h2 class="sec">Option trades (__OPTS_COUNT__)</h2>
+        __OPTIONS_SECTION__
+      </div>
+    </section>
+    <p class="footer-note">Disclaimer: Automated scans, multi-direction scores, option plans, and AI research notes are for research and informational purposes only and are not financial or investment advice.</p>
   </div>
 </body>
 </html>"""
-    page = page.replace("__TITLE__", html_lib.escape(title)).replace("__SUBTITLE__", html_lib.escape(subtitle)).replace("__CARDS__", cards_html)
-    out_path.write_text(page, encoding="utf-8")
 
-
-def save_equity_report(picks: List[Dict[str, object]], out_dir: str = EQUITY_REPORT_DIR) -> Tuple[Path, Path, Path]:
-    Path(out_dir).mkdir(parents=True, exist_ok=True)
-    date_str = datetime.date.today().isoformat()
-
-    equity_records = [
-        {k: v for k, v in p.items() if k not in ("option_trade", "option_status")}
-        for p in picks
-    ]
-    json_path = Path(out_dir) / f"equity_scan_{date_str}.json"
-    json_path.write_text(json.dumps(equity_records, indent=2), encoding="utf-8")
-
-    md_lines = [f"# FinGPT Multi-Direction Equity Report — {date_str}", ""]
-    cards = []
-    for i, p in enumerate(equity_records, 1):
-        tech = p["technicals"]
-        headlines_md = "\n".join(f"  - {h}" for h in (p.get("headlines") or [])) or "  - None"
-        md_lines.append(f"## {i}. {p['ticker']} — {p['bias']} (Score: {p['confidence_score']}/100 | Bull {p.get('bull_score')} / Bear {p.get('bear_score')})")
-        md_lines.append(f"- **Entry:** ${p['entry']} | **Stop:** ${p['stop_loss']} | **Targets:** ${p['target_1']} (T1) / ${p['target_2']} (T2) | **R:R:** {p['risk_reward']} | **Stock Size:** {p['suggested_shares']} sh")
-        md_lines.append(f"- **Sentiment:** {p['sentiment']} | **RSI:** {tech['rsi14']} | **RelVol:** {tech['rel_vol']}x | **ATR:** ${tech['atr14']}")
-        md_lines.append("- **Reasons:** " + "; ".join(p["reasons"]))
-        md_lines.append(f"- **AI Research:** {p['ai_research']}")
-        md_lines.append("- **Recent Headlines:**")
-        md_lines.append(headlines_md)
-        md_lines.append("")
-
-        headlines_html = "".join(
-            f'<li>{html_lib.escape(str(h))}</li>' for h in (p.get("headlines") or [])
-        ) or "<li>No recent headlines.</li>"
-        reasons_html = "".join(
-            f'<li>{html_lib.escape(str(r))}</li>' for r in (p.get("reasons") or [])
-        )
-        t_esc = html_lib.escape(str(p["ticker"]))
-        b_esc = html_lib.escape(str(p["bias"]))
-        b_cls = _badge_class(str(p["bias"]))
-        s_esc = html_lib.escape(str(p["sentiment"]))
-        ai_esc = html_lib.escape(str(p.get("ai_research", "")))
-        card = (
-            '<article class="card">'
-            '<div class="card-header"><div>'
-            f'<span class="rank">#{i}</span>'
-            f'<h2>{t_esc}</h2>'
-            f'<span class="badge {b_cls}">{b_esc}</span>'
-            '</div>'
-            f'<div class="score">Score: <strong>{p["confidence_score"]}</strong>/100 (Bull {p.get("bull_score")} / Bear {p.get("bear_score")})</div>'
-            '</div>'
-            '<div class="levels">'
-            f'<div><span>Entry</span><strong>${p["entry"]}</strong></div>'
-            f'<div><span>Stop</span><strong>${p["stop_loss"]}</strong></div>'
-            f'<div><span>Target 1</span><strong>${p["target_1"]}</strong></div>'
-            f'<div><span>Target 2</span><strong>${p["target_2"]}</strong></div>'
-            f'<div><span>Stock Size</span><strong>{p["suggested_shares"]} sh</strong></div>'
-            '</div>'
-            '<div class="metrics">'
-            f'<span><strong>Sentiment:</strong> {s_esc}</span>'
-            f'<span><strong>RSI-14:</strong> {tech["rsi14"]}</span>'
-            f'<span><strong>RelVol:</strong> {tech["rel_vol"]}x</span>'
-            f'<span><strong>ATR-14:</strong> ${tech["atr14"]}</span>'
-            f'<span><strong>EMA20 / EMA50:</strong> ${tech["ema20"]} / ${tech["ema50"]}</span>'
-            '</div>'
-            f'<div class="section"><h3>AI Research</h3><p>{ai_esc}</p></div>'
-            f'<div class="section"><h3>Signal Breakdown</h3><ul>{reasons_html}</ul></div>'
-            f'<div class="section"><h3>Recent Headlines</h3><ul>{headlines_html}</ul></div>'
-            '</article>'
-        )
-        cards.append(card)
-
-    md_path = Path(out_dir) / f"equity_scan_{date_str}.md"
-    md_path.write_text("\n".join(md_lines), encoding="utf-8")
-
-    html_path = Path(out_dir) / f"equity_scan_{date_str}.html"
-    _write_html(
-        title=f"FinGPT Multi-Direction Equity Report — {date_str}",
-        subtitle=(
-            f"Account: ${ACCOUNT_SIZE:,.0f} | Max Risk/Trade: {RISK_PER_TRADE_PCT*100:.1f}% "
-            f"(${ACCOUNT_SIZE*RISK_PER_TRADE_PCT:,.0f}) | Stop: 1.5x ATR | Targets: 2x / 3x Risk"
-        ),
-        cards_html="".join(cards) or "<p>No equity setups found.</p>",
-        out_path=html_path,
+    html_doc = (
+        html_doc.replace("__TITLE__", title_esc)
+        .replace("__RUN_LABEL__", run_esc)
+        .replace("__PILLS__", pills_html)
+        .replace("__ROWS__", rows_joined)
+        .replace("__OPTIONS_SECTION__", options_section_html)
+        .replace("__PICKS_COUNT__", str(len(picks)))
+        .replace("__OPTS_COUNT__", str(len(ready_options)))
     )
-    return json_path, md_path, html_path
+    out_path = Path(out_dir) / f"combined_scan_{date_str}.html"
+    out_path.write_text(html_doc, encoding="utf-8")
+    return out_path
 
 
-def save_options_report(picks: List[Dict[str, object]], out_dir: str = OPTIONS_REPORT_DIR) -> Tuple[Path, Path, Path]:
-    Path(out_dir).mkdir(parents=True, exist_ok=True)
-    date_str = datetime.date.today().isoformat()
-
-    option_records = []
-    for p in picks:
-        opt = p.get("option_trade")
-        option_records.append({
-            "ticker": p["ticker"],
-            "direction": p["direction"],
-            "bias": p["bias"],
-            "confidence_score": p["confidence_score"],
-            "stock_entry": p["entry"],
-            "stock_stop": p["stop_loss"],
-            "stock_target_1": p["target_1"],
-            "stock_target_2": p["target_2"],
-            "option_status": p.get("option_status"),
-            "option_trade": opt if isinstance(opt, dict) else None,
-        })
-
-    json_path = Path(out_dir) / f"options_execution_{date_str}.json"
-    json_path.write_text(json.dumps(option_records, indent=2), encoding="utf-8")
-
-    md_lines = [f"# FinGPT Option Execution Report — {date_str}", ""]
-    cards = []
-    for i, rec in enumerate(option_records, 1):
-        opt = rec.get("option_trade")
-        if isinstance(opt, dict):
-            st_esc = html_lib.escape(str(opt["strategy"]))
-            ex_esc = html_lib.escape(str(opt["expiry"]))
-            mp_esc = html_lib.escape(str(opt["max_profit"]))
-            en_esc = html_lib.escape(str(opt["entry"]))
-            xit_esc = html_lib.escape(str(opt["exit"]))
-            opt_md = (
-                f"**{opt['strategy']}** | Entry: `{opt['entry']}` | Exp: `{opt['expiry']}` | "
-                f"Qty: **{opt['qty']}** | Max Loss: **${opt['max_loss']}** | "
-                f"Max Profit: **{opt['max_profit']}** | IV/RV: **{opt['iv_rv']}x**\n"
-                f"- **Exit Rules:** {opt['exit']}"
-            )
-            opt_body = (
-                '<div class="levels">'
-                f'<div><span>Strategy</span><strong>{st_esc}</strong></div>'
-                f'<div><span>Expiry</span><strong>{ex_esc}</strong></div>'
-                f'<div><span>Qty</span><strong>{opt["qty"]}</strong></div>'
-                f'<div><span>Max Loss</span><strong>${opt["max_loss"]}</strong></div>'
-                f'<div><span>Max Profit</span><strong>{mp_esc}</strong></div>'
-                f'<div><span>IV / RV</span><strong>{opt["iv_rv"]}x</strong></div>'
-                '</div>'
-                '<div class="section"><h3>Order &amp; Exit Plan</h3>'
-                f'<p><strong>Entry:</strong> {en_esc}</p>'
-                f'<p><strong>Exit:</strong> {xit_esc}</p></div>'
-            )
-        else:
-            ost_esc = html_lib.escape(str(rec["option_status"]))
-            opt_md = f"No option trade built ({rec['option_status']})"
-            opt_body = (
-                '<div class="section"><h3>Option Execution Status</h3>'
-                f'<p>No option trade built ({ost_esc}). '
-                f'Underlying stock reference: Entry ${rec["stock_entry"]}, Stop ${rec["stock_stop"]}, '
-                f'T1 ${rec["stock_target_1"]} / T2 ${rec["stock_target_2"]}.</p></div>'
-            )
-
-        md_lines.append(f"## {i}. {rec['ticker']} — {rec['bias']} (Score: {rec['confidence_score']}/100)")
-        md_lines.append(f"- **Underlying Ref:** Entry ${rec['stock_entry']} | Stop ${rec['stock_stop']} | T1 ${rec['stock_target_1']} / T2 ${rec['stock_target_2']}")
-        md_lines.append(f"- **Option Trade:** {opt_md}")
-        md_lines.append("")
-
-        rt_esc = html_lib.escape(str(rec["ticker"]))
-        rb_esc = html_lib.escape(str(rec["bias"]))
-        rb_cls = _badge_class(str(rec["bias"]))
-        rost_esc = html_lib.escape(str(rec["option_status"]))
-        card = (
-            '<article class="card">'
-            '<div class="card-header"><div>'
-            f'<span class="rank">#{i}</span>'
-            f'<h2>{rt_esc}</h2>'
-            f'<span class="badge {rb_cls}">{rb_esc}</span>'
-            '</div>'
-            f'<div class="score">Score: <strong>{rec["confidence_score"]}</strong>/100 | Status: <strong>{rost_esc}</strong></div>'
-            '</div>'
-            f'{opt_body}'
-            '</article>'
-        )
-        cards.append(card)
-
-    md_path = Path(out_dir) / f"options_execution_{date_str}.md"
-    md_path.write_text("\n".join(md_lines), encoding="utf-8")
-
-    html_path = Path(out_dir) / f"options_execution_{date_str}.html"
-    _write_html(
-        title=f"FinGPT Option Execution Report — {date_str}",
-        subtitle=(
-            f"Option Budget/Pick: ${OPTION_BUDGET:,.0f} | DTE Window: 28–80d (Monthly Preferred) | "
-            f"Min OI: {MIN_OI} | Max B/A Spread: {MAX_BA_PCT*100:.0f}% | Max Debit: {MAX_DEBIT_PCT*100:.0f}% of Width"
-        ),
-        cards_html="".join(cards) or "<p>No option plans generated.</p>",
-        out_path=html_path,
-    )
-    return json_path, md_path, html_path
-
-
-def save_reports(picks: List[Dict[str, object]]) -> None:
-    eq_json, eq_md, eq_html = save_equity_report(picks, EQUITY_REPORT_DIR)
-    opt_json, opt_md, opt_html = save_options_report(picks, OPTIONS_REPORT_DIR)
-    print(f"Saved Equity reports: {eq_md}, {eq_json}, {eq_html}")
-    print(f"Saved Options reports: {opt_md}, {opt_json}, {opt_html}")
-
-
-def run_daily_scan() -> None:
-    candidates = []
-    for ticker in UNIVERSE:
-        df = yf.download(ticker, period="3mo", interval="1d", progress=False, auto_adjust=True)
-        if df is None or len(df) < 55:
-            continue
-        tech = compute_technicals(df)
-        if tech["price"] < MIN_PRICE or tech["avg_vol20"] < MIN_AVG_VOL:
-            continue
-        candidates.append((ticker, tech, fetch_headlines(ticker)))
-
-    scorer = SentimentScorer()
-    plans = [
-        build_trade_plan(t, tech, scorer.score_headlines(hl), hl)
-        for t, tech, hl in candidates
-    ]
-    plans.sort(key=lambda x: x["confidence_score"], reverse=True)
-    top_picks = plans[:TOP_N]
-
-    for pick in top_picks:
-        opt_plan, opt_status = build_option_plan(pick, OPTION_BUDGET)
-        pick["option_trade"] = opt_plan
-        pick["option_status"] = opt_status
-
-    model_candidates = (
-        resolve_model_candidates(LLM_API_URL, LLM_API_KEY, LLM_MODEL)
-        if (LLM_API_URL and LLM_API_KEY)
-        else []
-    )
-    for pick in top_picks:
-        pick["ai_research"] = generate_ai_research(pick, model_candidates=model_candidates)
-
-    save_reports(top_picks)
-    for p in top_picks:
-        opt_str = (
-            f"{p['option_trade']['strategy']} ({p['option_trade']['entry']})"
-            if isinstance(p.get("option_trade"), dict)
-            else f"NoOpt:{p.get('option_status')}"
-        )
-        print(
-            f"[{p['bias']}] {p['ticker']} | Score: {p['confidence_score']} | "
-            f"Entry: ${p['entry']} | Stop: ${p['stop_loss']} | T1: ${p['target_1']} | "
-            f"T2: ${p['target_2']} | {opt_str}"
-        )
-
-
-if __name__ == "__main__":
-    run_daily_scan()
+def save_equity_report(picks: List[Dict[str, object]], out_dir: str = EQUITY_REPORT_DIR) -> Tuple[Path, Path]:
+    Path(out_dir).mkdir(parents=True, exist
