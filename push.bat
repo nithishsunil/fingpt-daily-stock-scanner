@@ -18,9 +18,6 @@ if errorlevel 1 (
 git push
 if errorlevel 1 goto :error
 
-echo.
-echo Successfully added, committed, and pushed!
-pause
 exit /b 0
 
 :error
