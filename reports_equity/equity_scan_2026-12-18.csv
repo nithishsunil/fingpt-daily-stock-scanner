@@ -1,21 +1,30 @@
 rank,ticker,side,bias,confidence_score,conviction,bull_score,bear_score,price,trigger,stop_loss,target_1,target_2,suggested_shares,news_code,sentiment,sentiment_model,research_model_used,rsi14,rel_vol,atr14,ema20,ema50,headline_1,ai_research
-1,AAPL,BEAR,SHORT,82.9,8,41.9,82.9,337.21,335.52,347.35,316.93,306.79,24,MIXED,0 Positive / 4 Neutral / 1 Negative,ProsusAI/finbert,openai/gpt-oss-120b,45.05,0.99,6.76,341.5,343.34,Wall Street stocks rally rolls on,"[openai/gpt-oss-120b] - **Catalyst/News:** Apple faces heightened market pressure as broader Wall Street rally stalls; no company‑specific catalyst, but macro‑risk from tech‑sector rotation and upcoming earnings expectations keep downside bias.  
+1,AAPL,BEAR,SHORT,86.9,9,39.9,86.9,337.73,336.04,347.87,317.45,307.31,24,BEARISH,0 Positive / 3 Neutral / 2 Negative,ProsusAI/finbert,allam-2-7b,45.55,1.09,6.76,341.55,343.36,How you might qualify for Apple's iPhone settlement,"[allam-2-7b] Research Note for AAPL (SHORT):
 
-- **Technical Setup:** Price at $337.21 is below EMA20 ($341.5) and EMA50 ($343.34), with RSI at 45 indicating weakening momentum. Trigger at $335.52 aligns near recent support; stop loss at $347.35 (just above EMA50). Target levels: T1 $316.93, T2 $306.79. Relative volume neutral (0.99×) and ATR $6.76 suggest modest volatility.  
+1. Catalyst/News: Qualifying for Apple's iPhone settlement and MoffettNathanson flagging risks for Apple stock in 2027.
+2. Technical Setup: EMA20 at $341.55, EMA50 at $343.36, RSI at 45.55, and ATR at $6.76.
+3. Key Risk: High RelVol (1.09x) and Bearish sentiment (0 Positive / 3 Neutral / 2 Negative) indicate potential downside pressure on the stock."
+2,AMZN,BULL,LONG,77.6,8,77.6,32.6,266.24,268.07,255.23,288.26,299.27,22,MIXED,1 Positive / 3 Neutral / 1 Negative,ProsusAI/finbert,allam-2-7b,58.8,0.76,7.34,256.44,256.12,Is the stock market rally a trap for investors? Is the Nike turnaround an illusion?,"[allam-2-7b] Research Note for AMZN:
 
-- **Key Risk:** Unexpected positive earnings surprise or a macro‑driven risk‑off rally could lift Apple above EMA50, triggering the stop loss and invalidating the short thesis."
-2,AMZN,BULL,LONG,79.9,8,79.9,28.9,265.98,267.81,254.98,287.98,298.98,22,MIXED,1 Positive / 4 Neutral / 0 Negative,ProsusAI/finbert,openai/gpt-oss-120b,58.63,0.69,7.33,256.41,256.11,Is the stock market rally a trap for investors? Is the Nike turnaround an illusion?,"[openai/gpt-oss-120b] **AMZN – LONG (Score 79.9/100)**  
+1. Catalyst/News: Recent headlines discuss potential risks and challenges faced by the company, including market conditions, Nike's performance, and NYC's delivery regulations.
+2. Technical Setup: AMZN has a strong support at $255.23, with an EMA20 at $256.44 and EMA50 at $256.12. The RSI is at 58.8, indicating a neutral to slightly bullish sentiment.
+3. Key Risk: Sentiment analysis shows a mix of positive, neutral, and negative views, indicating mixed investor opinions. The Relative Volatility (0.76x) suggests moderate risk compared to the overall market."
+3,JPM,BEAR,SHORT,75.8,8,30.8,75.8,305.05,303.28,315.7,283.75,273.1,23,MIXED,1 Positive / 3 Neutral / 1 Negative,ProsusAI/finbert,allam-2-7b,41.89,0.58,7.1,310.41,322.27,The Triple Threat That Could Trip Up Stocks in 2027,"[allam-2-7b] Research Note for JPM (SHORT):
 
-- **Catalyst/News:** NYC’s new delivery‑zone legislation (Mamdani‑backed bill) forces Amazon to relocate delivery operations out of the city, potentially tightening logistics and creating pricing power in the short‑term. The policy shift is viewed as a structural tailwind for Amazon’s cost‑to‑serve model.  
+1. Catalyst/News: Recent headlines discuss potential risks for the stock market in 2027, mention a covered call strategy for JPMorgan stock, and speculate on Bank of America's potential performance.
+2. Technical Setup: EMA20 (310.41), EMA50 (322.27), and RSI (41.89) indicate a bearish trend, while ATR (7.1) and Stop Loss (315.7) highlight potential volatility.
+3. Key Risk: High Relative Volatility (0.58x) and Neutral to Negative sentiment among analysts suggest caution when considering a short position in JPM."
+4,META,BULL,LONG,75.0,8,75.0,24.0,713.96,720.39,675.38,791.12,829.7,6,MIXED,1 Positive / 3 Neutral / 1 Negative,ProsusAI/finbert,allam-2-7b,66.65,0.5,25.72,657.7,653.82,Meta Loses UK Court Fight Over 10% Revenue Penalty Rules,"[allam-2-7b] Research Note:
 
-- **Technical Setup:** Trading at $265.98, just above the 20‑day EMA ($256.41) and 50‑day EMA ($256.11). RSI at 58.6 indicates modest upside momentum. Trigger at $267.81, stop loss at $254.98. Targets: T1 $287.98, T2 $298.98. Relative volume low (0."
-3,META,BULL,LONG,77.6,8,77.6,20.6,714.87,721.3,676.29,792.03,830.61,6,MIXED,1 Positive / 4 Neutral / 0 Negative,ProsusAI/finbert,openai/gpt-oss-120b,66.79,0.46,25.72,657.78,653.85,Robinhood Wants AI Chatbots to Pick Up the Slack From Crypto,"[openai/gpt-oss-120b] - **Catalyst / News**: Meta (META) benefits from strong AI‑driven ad demand (Robinhood’s AI chatbot rollout) and bullish analyst coverage (RBC’s “Best Idea for 2027”). The company’s AI integration is expected to lift user engagement and ad pricing, supporting upside toward the $721.3 trigger and beyond.  
+1. Catalyst/News: META faces a UK court loss on a 10% revenue penalty, Robinhood seeks AI chatbots for crypto support, and Scott Galloway highlights AI benefits for consumers over shareholders.
+2. Technical Setup: Moving Averages (EMA20: $657.7, EMA50: $653.82), Relative Volatility (0.5x), and RSI (66.65) indicate a positive trend, while ATR ($25.72) suggests moderate volatility.
+3. Key Risk: Sentiment analysis reveals 1 positive, 3 neutral, and 1 negative viewpoint; potential regulatory changes and market volatility may impact the stock."
+5,MSFT,BEAR,SHORT,73.4,7,34.4,73.4,450.72,446.98,473.18,405.8,383.34,11,MIXED,2 Positive / 2 Neutral / 1 Negative,ProsusAI/finbert,allam-2-7b,42.97,0.64,14.97,460.44,484.62,"Microsoft’s $9.7B AI Partner Clears a Texas Power Hurdle, but It Still Needs to Find $6B","[allam-2-7b] Research Note:
 
-- **Technical Setup**: Price at $714.87 sits above EMA20 ($657.78) and EMA50 ($653.85) with RSI at 66.8, indicating bullish momentum. The next resistance aligns with the $721.3 trigger and the $792.0 T1 target; ATR $25.7 suggests a reasonable stop at $676.3 (≈1.5 × ATR below current price). Relative volume is low ("
-4,JPM,BEAR,SHORT,75.2,8,30.2,75.2,305.41,303.64,316.06,284.11,273.46,23,MIXED,1 Positive / 3 Neutral / 1 Negative,ProsusAI/finbert,openai/gpt-oss-120b,42.24,0.52,7.1,310.44,322.28,The Triple Threat That Could Trip Up Stocks in 2027,"[openai/gpt-oss-120b] **JPM – SHORT (Score 75.2/100)**  
-- **Catalyst/News:** Mixed sentiment (1 Positive, 3 Neutral, 1 Negative). Recent headlines flag “triple‑threat” macro risks for 2027 and question JPM’s growth versus peers, while a covered‑call article highlights dividend‑boosting tactics that could cap upside.  
-- **Technical Setup:** Price $305.41 sits below EMA20 ($310.44) and well under EMA50 ($322.28). RSI at 42.2 shows weakening momentum. Trigger at $303.64, stop‑loss at $316.06 (just above EMA20). Targets: T1 $284.11, T2 $273.46. Low relative volume (0.52×) and ATR $7"
-5,AVGO,BULL,LONG,71.9,7,71.9,26.9,390.3,394.86,362.92,445.06,472.44,9,MIXED,0 Positive / 4 Neutral / 1 Negative,ProsusAI/finbert,openai/gpt-oss-120b,67.58,0.49,18.25,343.95,339.68,The Biggest AI Opportunity of 2027 Might Not Be Where You Think,"[openai/gpt-oss-120b] **AVGO – Broadcom Inc. (Long) – Score: 71.9/100**  
-Current price: $390.30 Trigger: $394.86 Stop: $362.92 T1: $445.06 T2: $472.44  
-
-- **Catalyst / News** – AI‑related demand is accelerating: recent coverage highlights “the biggest AI opportunity of 2027” and the surge in AI‑driven call‑center solutions, both of which rely on high‑performance networking and custom silicon—core strengths of Broadcom. A circulating"
+1. Catalyst/News: Microsoft's $9.7B AI Partner Clears Texas Power Hurdle: The company's AI partnership has overcome a Texas regulatory hurdle, providing a positive development for the business.
+2. Technical Setup:
+   - Trigger price: $446.98
+   - Stop price: $473.18
+   - Target 1 (T1): $405.8
+   - Target 2 (T2): $383.34
+3. Key Risk: Microsoft's Need to Secure $6B Investment: Despite recent positive news, the company still faces challenges in securing the required $6B investment, which may impact its growth prospects."
