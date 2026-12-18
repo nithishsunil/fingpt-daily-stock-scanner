@@ -1,4 +1,4 @@
-﻿name: Daily Stock Scanner
+name: Daily Stock Scanner
 
 on:
   schedule:
@@ -25,25 +25,23 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
-      - name: Run scanners in parallel
+      - name: Run multi-option scanner
         env:
           ENABLE_FINBERT: "1"
           SENTIMENT_MODEL_ID: "ProsusAI/finbert"
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
-          LLM_API_URL: ${{ secrets.LLM_API_URL }}
+          HF_HUB_DISABLE_SYMLINKS_WARNING: "1"
+          LLM_API_URL: ${{ vars.LLM_API_URL }}
           LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
-          LLM_MODEL: ${{ secrets.LLM_MODEL }}
+          LLM_MODEL: ${{ vars.LLM_MODEL }}
+          DYNAMIC_MODEL_STRATEGY: "priority"
           ACCOUNT_SIZE: "25000"
           RISK_PER_TRADE_PCT: "0.01"
           ENABLE_OPTIONS: "1"
           EQUITY_REPORT_DIR: "reports_equity"
           OPTIONS_REPORT_DIR: "reports_options"
-        run: |
-          python daily_fingpt_scanner.py &
-          PID_BASE=$!
-          python daily_fingpt_multi_option_scanner.py &
-          PID_MULTI=$!
-          wait $PID_BASE $PID_MULTI
+          COMBINED_REPORT_DIR: "reports"
+        run: python daily_fingpt_multi_option_scanner.py
 
       - name: Commit daily scan reports
         run: |
