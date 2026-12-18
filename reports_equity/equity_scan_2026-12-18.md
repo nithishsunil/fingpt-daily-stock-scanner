@@ -1,51 +1,26 @@
 # FinGPT Multi-Direction Equity Report — 2026-12-18
 
-## 1. AAPL — SHORT (Score: 75.4/100 | Bull 30.4 / Bear 75.4)
-- **Entry:** $nan | **Stop:** $nan | **Targets:** $nan (T1) / $nan (T2) | **R:R:** 1:2 / 1:3 | **Stock Size:** 657 sh
-- **Sentiment:** 0 Positive / 4 Neutral / 1 Negative | **RSI:** 32.64 | **RelVol:** 1.44x | **ATR:** $nan
-- **Reasons:** Sentiment (finbert (ProsusAI/finbert)): 0 Positive / 4 Neutral / 1 Negative (18.0/30); 20 EMA < 50 EMA (bearish trend); MACD below Signal line; Constructive bear RSI (32.64); Elevated relative volume (1.44x)
-- **AI Research:** Bias SHORT (75.4/100). Catalyst & News: 0 Positive / 4 Neutral / 1 Negative across recent headlines (Apple stock could be in serious trouble in 2027 as these risks loom; What Micron Technology (MU) Said on Its Q1 Earnings Call; Micron Technology Q1 Earnings Call Highlights). Technicals: Price $nan vs EMA20 $343.34 / EMA50 $344.19, RSI 32.64, MACD -3.937/-1.451, RelVol 1.44x. Risk Plan: Stop $nan (1.5x ATR $nan), T1 $nan, T2 $nan. Option Plan: None (None, exp None, qty None, max loss $None).
-- **Recent Headlines:**
-  - Apple stock could be in serious trouble in 2027 as these risks loom
-  - What Micron Technology (MU) Said on Its Q1 Earnings Call
-  - Micron Technology Q1 Earnings Call Highlights
+## 1. JPM — SHORT (Score: 90.2/100 | Bull 27.2 / Bear 90.2)
+- **Price:** $300.9 | **Trigger:** $299.14 | **Stop:** $311.46 | **Target 1 / 2:** $279.78 / $269.22 | **Size:** 23 sh
+- **Sentiment:** 0 Positive / 2 Neutral / 3 Negative | **RSI:** 37.47 | **RelVol:** 1.12x | **ATR:** $7.04
+- **AI Research:** Bias SHORT (90.2/100). Catalyst & News: 0 Positive / 2 Neutral / 3 Negative across recent headlines (JPMorgan revamps S&P 500 target for 2027 in a rare flip; Why Anthropic Wants $17 Billion in Debt When It Has a $250 Billion Cash Stockpile; DOJ blasts JPMorgan, other banks in debanking report). Technicals: Price $300.9 vs EMA20 $310.97 / EMA50 $322.97, RSI 37.47, MACD -9.463/-7.725, RelVol 1.12x. Risk Plan: Stop $311.46 (1.5x ATR $7.04), T1 $279.78, T2 $269.22. Option Plan: Bear Put Spread (BTO 300P / STO 295P @ <=$2.10, exp 2027-01-15, qty 1, max loss $210).
 
-## 2. AMZN — SHORT (Score: 75.0/100 | Bull 40.0 / Bear 75.0)
-- **Entry:** $nan | **Stop:** $nan | **Targets:** $nan (T1) / $nan (T2) | **R:R:** 1:2 / 1:3 | **Stock Size:** 657 sh
-- **Sentiment:** 1 Positive / 1 Neutral / 3 Negative | **RSI:** 45.69 | **RelVol:** 1.1x | **ATR:** $nan
-- **Reasons:** Sentiment (finbert (ProsusAI/finbert)): 1 Positive / 1 Neutral / 3 Negative (21.0/30); 20 EMA < 50 EMA (bearish trend); MACD below Signal line; Constructive bear RSI (45.69)
-- **AI Research:** Bias SHORT (75.0/100). Catalyst & News: 1 Positive / 1 Neutral / 3 Negative across recent headlines (NYC passes Mamdani-backed bill that Amazon said will make it move delivery operations out of the city; NYC's Amazon bill could do more harm than good, fmr. Instacart president explains; Amazon doubles down on threat to move delivery operations out of NYC if Mamdani-backed bill passes). Technicals: Price $nan vs EMA20 $254.98 / EMA50 $255.56, RSI 45.69, MACD -1.393/-0.76, RelVol 1.1x. Risk Plan: Stop $nan (1.5x ATR $nan), T1 $nan, T2 $nan. Option Plan: None (None, exp None, qty None, max loss $None).
-- **Recent Headlines:**
-  - NYC passes Mamdani-backed bill that Amazon said will make it move delivery operations out of the city
-  - NYC's Amazon bill could do more harm than good, fmr. Instacart president explains
-  - Amazon doubles down on threat to move delivery operations out of NYC if Mamdani-backed bill passes
+## 2. AAPL — SHORT (Score: 87.6/100 | Bull 36.6 / Bear 87.6)
+- **Price:** $328.73 | **Trigger:** $327.13 | **Stop:** $338.33 | **Target 1 / 2:** $309.53 / $299.93 | **Size:** 26 sh
+- **Sentiment:** 0 Positive / 4 Neutral / 1 Negative | **RSI:** 35.43 | **RelVol:** 1.46x | **ATR:** $6.4
+- **AI Research:** Bias SHORT (87.6/100). Catalyst & News: 0 Positive / 4 Neutral / 1 Negative across recent headlines (Apple stock could be in serious trouble in 2027 as these risks loom; What Micron Technology (MU) Said on Its Q1 Earnings Call; Micron Technology Q1 Earnings Call Highlights). Technicals: Price $328.73 vs EMA20 $341.95 / EMA50 $343.59, RSI 35.43, MACD -4.567/-1.577, RelVol 1.46x. Risk Plan: Stop $338.33 (1.5x ATR $6.4), T1 $309.53, T2 $299.93. Option Plan: Bear Put Spread (BTO 330P / STO 325P @ <=$2.10, exp 2027-01-15, qty 1, max loss $210).
 
-## 3. GOOGL — SHORT (Score: 73.4/100 | Bull 28.4 / Bear 73.4)
-- **Entry:** $nan | **Stop:** $nan | **Targets:** $nan (T1) / $nan (T2) | **R:R:** 1:2 / 1:3 | **Stock Size:** 657 sh
-- **Sentiment:** 0 Positive / 3 Neutral / 2 Negative | **RSI:** 37.74 | **RelVol:** 0.94x | **ATR:** $nan
-- **Reasons:** Sentiment (finbert (ProsusAI/finbert)): 0 Positive / 3 Neutral / 2 Negative (21.0/30); 20 EMA < 50 EMA (bearish trend); MACD below Signal line; Constructive bear RSI (37.74)
-- **AI Research:** Bias SHORT (73.4/100). Catalyst & News: 0 Positive / 3 Neutral / 2 Negative across recent headlines (Top 5 Debt Free Stocks to Buy for 2027; Could Applied Digital Actually Climb 55%? Or Is Wells Fargo Totally Wrong?; Nasdaq Futures Ease After Micron Earnings Fail To Impress Following Strong AI Bounce — NVDA, MU, MRNA, GOOG In Focus). Technicals: Price $nan vs EMA20 $279.6 / EMA50 $296.23, RSI 37.74, MACD -8.065/-7.255, RelVol 0.94x. Risk Plan: Stop $nan (1.5x ATR $nan), T1 $nan, T2 $nan. Option Plan: None (None, exp None, qty None, max loss $None).
-- **Recent Headlines:**
-  - Top 5 Debt Free Stocks to Buy for 2027
-  - Could Applied Digital Actually Climb 55%? Or Is Wells Fargo Totally Wrong?
-  - Nasdaq Futures Ease After Micron Earnings Fail To Impress Following Strong AI Bounce — NVDA, MU, MRNA, GOOG In Focus
+## 3. AVGO — LONG (Score: 82.7/100 | Bull 82.7 / Bear 31.7)
+- **Price:** $389.05 | **Trigger:** $393.72 | **Stop:** $361.06 | **Target 1 / 2:** $445.03 / $473.02 | **Size:** 8 sh
+- **Sentiment:** 1 Positive / 3 Neutral / 1 Negative | **RSI:** 67.31 | **RelVol:** 1.27x | **ATR:** $18.66
+- **AI Research:** Bias LONG (82.7/100). Catalyst & News: 1 Positive / 3 Neutral / 1 Negative across recent headlines (Nvidia stock jumps nearly 12% on cloud business model report as AI trade rally reignites; Could Nvidia be 'dead money' for a while?; Musk disputes SpaceX chip report as Broadcom says 5 customers drive half its sales). Technicals: Price $389.05 vs EMA20 $339.07 / EMA50 $337.61, RSI 67.31, MACD 7.827/1.084, RelVol 1.27x. Risk Plan: Stop $361.06 (1.5x ATR $18.66), T1 $445.03, T2 $473.02. Option Plan: None (None, exp None, qty None, max loss $None).
 
-## 4. NVDA — SHORT (Score: 69.6/100 | Bull 30.6 / Bear 69.6)
-- **Entry:** $nan | **Stop:** $nan | **Targets:** $nan (T1) / $nan (T2) | **R:R:** 1:2 / 1:3 | **Stock Size:** 657 sh
-- **Sentiment:** 1 Positive / 3 Neutral / 1 Negative | **RSI:** 33.47 | **RelVol:** 1.16x | **ATR:** $nan
-- **Reasons:** Sentiment (finbert (ProsusAI/finbert)): 1 Positive / 3 Neutral / 1 Negative (15.0/30); 20 EMA < 50 EMA (bearish trend); MACD below Signal line; Constructive bear RSI (33.47)
-- **AI Research:** Bias SHORT (69.6/100). Catalyst & News: 1 Positive / 3 Neutral / 1 Negative across recent headlines (Cisco's Jeetu Patel explains Nvidia's plan to rent chips abroad; Tech Stocks Gain Footing, Micron Earnings, Howard Lutnick's Senate Hearing; The AI trade is back as funding fears ease). Technicals: Price $nan vs EMA20 $141.31 / EMA50 $167.54, RSI 33.47, MACD -15.244/-15.122, RelVol 1.16x. Risk Plan: Stop $nan (1.5x ATR $nan), T1 $nan, T2 $nan. Option Plan: None (None, exp None, qty None, max loss $None).
-- **Recent Headlines:**
-  - Cisco's Jeetu Patel explains Nvidia's plan to rent chips abroad
-  - Tech Stocks Gain Footing, Micron Earnings, Howard Lutnick's Senate Hearing
-  - The AI trade is back as funding fears ease
+## 4. XOM — SHORT (Score: 79.1/100 | Bull 28.1 / Bear 79.1)
+- **Price:** $150.13 | **Trigger:** $149.27 | **Stop:** $155.28 | **Target 1 / 2:** $139.83 / $134.68 | **Size:** 48 sh
+- **Sentiment:** 2 Positive / 1 Neutral / 2 Negative | **RSI:** 32.72 | **RelVol:** 0.91x | **ATR:** $3.43
+- **AI Research:** Bias SHORT (79.1/100). Catalyst & News: 2 Positive / 1 Neutral / 2 Negative across recent headlines (ExxonMobil, Partners Reach Final Investment Decision on $13.85 Billion Papua LNG Project; Exxon Mobil Holdings (XOM) Ascends But Remains Behind Market: Some Facts to Note; ExxonMobil Stocks Rise 1.9% After $13.85 Billion Papua LNG Gets Final Approval). Technicals: Price $150.13 vs EMA20 $157.68 / EMA50 $162.4, RSI 32.72, MACD -4.392/-3.24, RelVol 0.91x. Risk Plan: Stop $155.28 (1.5x ATR $3.43), T1 $139.83, T2 $134.68. Option Plan: Bear Put Spread (BTO 150P / STO 145P @ <=$1.85, exp 2027-01-15, qty 1, max loss $185).
 
-## 5. TSLA — SHORT (Score: 68.2/100 | Bull 39.2 / Bear 68.2)
-- **Entry:** $nan | **Stop:** $nan | **Targets:** $nan (T1) / $nan (T2) | **R:R:** 1:2 / 1:3 | **Stock Size:** 657 sh
-- **Sentiment:** 1 Positive / 2 Neutral / 2 Negative | **RSI:** 45.05 | **RelVol:** 0.72x | **ATR:** $nan
-- **Reasons:** Sentiment (finbert (ProsusAI/finbert)): 1 Positive / 2 Neutral / 2 Negative (18.0/30); 20 EMA < 50 EMA (bearish trend); MACD below Signal line; Constructive bear RSI (45.05)
-- **AI Research:** Bias SHORT (68.2/100). Catalyst & News: 1 Positive / 2 Neutral / 2 Negative across recent headlines (Tesla faces Robotaxi setback with crash in Round Rock, Texas; Tesla Stock Is Down 18% in 2026. Europe Could Help in 2027.; Elon Musk says owning a Tesla, or any car, will soon be optional). Technicals: Price $nan vs EMA20 $375.93 / EMA50 $378.32, RSI 45.05, MACD -6.619/-3.429, RelVol 0.72x. Risk Plan: Stop $nan (1.5x ATR $nan), T1 $nan, T2 $nan. Option Plan: None (None, exp None, qty None, max loss $None).
-- **Recent Headlines:**
-  - Tesla faces Robotaxi setback with crash in Round Rock, Texas
-  - Tesla Stock Is Down 18% in 2026. Europe Could Help in 2027.
-  - Elon Musk says owning a Tesla, or any car, will soon be optional
+## 5. BAC — SHORT (Score: 78.9/100 | Bull 39.9 / Bear 78.9)
+- **Price:** $46.11 | **Trigger:** $45.84 | **Stop:** $47.7 | **Target 1 / 2:** $42.93 / $41.34 | **Size:** 157 sh
+- **Sentiment:** 1 Positive / 4 Neutral / 0 Negative | **RSI:** 41.7 | **RelVol:** 1.19x | **ATR:** $1.06
+- **AI Research:** Bias SHORT (78.9/100). Catalyst & News: 1 Positive / 4 Neutral / 0 Negative across recent headlines (Here's who gets paid when Avengers: Doomsday hits theaters; Auto & Transport Roundup: Market Talk; Bank Of America Reportedly Adopts New DEI-Related Policy For Black Hires). Technicals: Price $46.11 vs EMA20 $46.7 / EMA50 $49.04, RSI 41.7, MACD -1.286/-1.226, RelVol 1.19x. Risk Plan: Stop $47.7 (1.5x ATR $1.06), T1 $42.93, T2 $41.34. Option Plan: Bear Put Spread (BTO 46P / STO 44P @ <=$0.71, exp 2027-01-15, qty 3, max loss $213).
