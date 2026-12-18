@@ -2,7 +2,7 @@ name: Daily Stock Scanner
 
 on:
   schedule:
-      cron: "19 09 * * 1-5"
+      cron: "11 09 * * 1-5"
       timezone: America/Los_Angeles
   workflow_dispatch: null
 
