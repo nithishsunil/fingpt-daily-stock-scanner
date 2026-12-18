@@ -1,3 +1,4 @@
+import csv
 import datetime
 import html as html_lib
 import json
@@ -152,6 +153,7 @@ class SentimentScorer:
     def __init__(self):
         self.pipe = None
         self.engine_name = "fast-keyword"
+        self.model_id = "fast-keyword"
 
         if ENABLE_FINBERT:
             try:
@@ -168,9 +170,12 @@ class SentimentScorer:
                     max_length=512,
                 )
                 self.engine_name = f"finbert ({SENTIMENT_MODEL_ID})"
+                self.model_id = SENTIMENT_MODEL_ID
             except Exception as exc:
                 print(f"Warning: FinBERT unavailable ({exc}). Falling back to keyword scorer.")
                 self.pipe = None
+                self.engine_name = "fast-keyword (fallback)"
+                self.model_id = "fast-keyword (fallback)"
 
     def _classify_headline_lightweight(self, headline: str) -> str:
         text = headline.lower()
@@ -205,6 +210,7 @@ class SentimentScorer:
                 "labels": [],
                 "summary": "No recent headlines.",
                 "engine": "none",
+                "model_id": "none",
                 "code": "NONE",
             }
 
@@ -229,6 +235,7 @@ class SentimentScorer:
             "labels": labels,
             "summary": f"{pos} Positive / {neu} Neutral / {neg} Negative",
             "engine": self.engine_name,
+            "model_id": self.model_id,
             "code": news_code,
         }
 
@@ -346,10 +353,13 @@ def build_trade_plan(
         "suggested_shares": shares,
         "technicals": tech,
         "sentiment": sent["summary"],
+        "sentiment_model": sent.get("model_id", "none"),
         "news_code": sent.get("code", "MIXED"),
         "headlines": headlines[:3],
         "reasons": reasons,
         "ai_research": "",
+        "research_model_used": "deterministic-fallback",
+        "research_models_attempted": [],
         "option_trade": None,
         "option_status": "Disabled" if not ENABLE_OPTIONS else "Pending",
     }
@@ -588,11 +598,12 @@ def _fallback_research_note(pick: Dict[str, object], note_prefix: str = "") -> s
 def generate_ai_research(
     pick: Dict[str, object],
     model_candidates: Optional[List[str]] = None,
-) -> str:
+) -> Tuple[str, str, List[str]]:
     if not LLM_API_URL or not LLM_API_KEY:
-        return _fallback_research_note(pick)
+        return _fallback_research_note(pick), "deterministic-fallback", []
 
     candidates = model_candidates or resolve_model_candidates(LLM_API_URL, LLM_API_KEY, LLM_MODEL)
+    attempted = candidates[:4]
     tech = pick["technicals"]
     headlines_list = pick.get("headlines") or []
     opt = pick.get("option_trade") or {}
@@ -612,7 +623,7 @@ def generate_ai_research(
     )
 
     last_error = ""
-    for model_id in candidates[:4]:
+    for model_id in attempted:
         payload = json.dumps({
             "model": model_id,
             "messages": [
@@ -647,17 +658,21 @@ def generate_ai_research(
                     .strip()
                 )
                 if content:
-                    return f"[{model_id}] {content}"
+                    return f"[{model_id}] {content}", model_id, attempted
                 last_error = f"{model_id}: empty response"
         except urllib.error.HTTPError as exc:
             last_error = f"{model_id}: HTTP {exc.code}"
         except Exception as exc:
             last_error = f"{model_id}: {exc}"
 
-    return _fallback_research_note(pick, f"[LLM fallback ({last_error})]")
+    return (
+        _fallback_research_note(pick, f"[LLM fallback ({last_error})]"),
+        f"deterministic-fallback ({last_error})",
+        attempted,
+    )
 
 
-# ---------------- REPORTING (JSON, MD, COMBINED TABLE HTML) ----------------
+# ---------------- REPORTING (JSON, CSV, COMBINED TABLE HTML) ----------------
 def _format_run_timestamp() -> str:
     now_utc = datetime.datetime.now(datetime.timezone.utc)
     et_offset = datetime.timezone(datetime.timedelta(hours=-5))
@@ -691,6 +706,8 @@ def save_combined_html_report(
     out_dir: str = COMBINED_REPORT_DIR,
     universe_count: int = len(UNIVERSE),
     shortlisted_count: int = 0,
+    sentiment_model_label: str = "none",
+    research_models_label: str = "deterministic-fallback",
 ) -> Path:
     target_dir = Path(out_dir).resolve()
     target_dir.mkdir(parents=True, exist_ok=True)
@@ -700,11 +717,11 @@ def save_combined_html_report(
     ready_options = [
         p["option_trade"] for p in picks if isinstance(p.get("option_trade"), dict)
     ]
-    engine_tag = f"finbert:{SENTIMENT_MODEL_ID}" if ENABLE_FINBERT else "keyword"
 
     pills = [
         f"risk/trade ${ACCOUNT_SIZE * RISK_PER_TRADE_PCT:.0f}, budget/opt ${OPTION_BUDGET:.0f}",
-        f"news engine: {html_lib.escape(engine_tag)}",
+        f"sentiment model: {html_lib.escape(sentiment_model_label)}",
+        f"research model: {html_lib.escape(research_models_label)}",
         f"scanned {universe_count}, shortlisted {shortlisted_count}",
         f"min OI {MIN_OI}, max B/A {MAX_BA_PCT * 100:.0f}%",
     ]
@@ -726,6 +743,7 @@ def save_combined_html_report(
         opt_text = _option_cell_text(p)
         opt_cls = "opt-ready" if isinstance(p.get("option_trade"), dict) else "opt-none"
         opt_esc = html_lib.escape(opt_text)
+        model_esc = html_lib.escape(str(p.get("research_model_used") or "deterministic-fallback"))
 
         rows_html_list.append(
             "<tr>"
@@ -738,7 +756,7 @@ def save_combined_html_report(
             f'<td class="num bold">{score_val:.1f}</td>'
             f'<td><span class="news-tag">{news_esc}</span></td>'
             f'<td class="num">{conv_val}</td>'
-            f'<td class="reason-col">{reason_esc}</td>'
+            f'<td class="reason-col">{reason_esc}<div class="model-sub">AI model: {model_esc}</div></td>'
             f'<td class="{opt_cls}">{opt_esc}</td>'
             "</tr>"
         )
@@ -794,6 +812,7 @@ def save_combined_html_report(
     .side-bear { color: #b91c1c; font-weight: 700; font-size: 0.76rem; }
     .news-tag { background: #f1f5f9; border: 1px solid #cbd5e1; color: #334155; border-radius: 4px; padding: 2px 6px; font-size: 0.7rem; font-weight: 600; white-space: nowrap; }
     .reason-col { min-width: 240px; line-height: 1.38; color: #334155; }
+    .model-sub { margin-top: 4px; font-size: 0.72rem; color: #64748b; }
     .opt-none { color: #c2410c; font-style: italic; font-size: 0.78rem; }
     .opt-ready { color: #15803d; font-weight: 600; font-size: 0.78rem; }
     .opt-box { margin-top: 16px; }
@@ -867,27 +886,68 @@ def save_equity_report(picks: List[Dict[str, object]], out_dir: str = EQUITY_REP
     json_path = target_dir / f"equity_scan_{date_str}.json"
     json_path.write_text(json.dumps(equity_records, indent=2), encoding="utf-8")
 
-    md_lines = [f"# FinGPT Multi-Direction Equity Report — {date_str}", ""]
-    for i, p in enumerate(equity_records, 1):
-        tech = p.get("technicals") or {}
-        md_lines.append(
-            f"## {i}. {p.get('ticker')} — {p.get('bias')} "
-            f"(Score: {p.get('confidence_score')}/100 | Bull {p.get('bull_score')} / Bear {p.get('bear_score')})"
-        )
-        md_lines.append(
-            f"- **Price:** ${p.get('price')} | **Trigger:** ${p.get('trigger')} | "
-            f"**Stop:** ${p.get('stop_loss')} | **Target 1 / 2:** ${p.get('target_1')} / ${p.get('target_2')} | "
-            f"**Size:** {p.get('suggested_shares')} sh"
-        )
-        md_lines.append(
-            f"- **Sentiment:** {p.get('sentiment')} | **RSI:** {tech.get('rsi14')} | "
-            f"**RelVol:** {tech.get('rel_vol')}x | **ATR:** ${tech.get('atr14')}"
-        )
-        md_lines.append(f"- **AI Research:** {p.get('ai_research')}")
-        md_lines.append("")
-    md_path = target_dir / f"equity_scan_{date_str}.md"
-    md_path.write_text("\n".join(md_lines), encoding="utf-8")
-    return json_path, md_path
+    csv_path = target_dir / f"equity_scan_{date_str}.csv"
+    fieldnames = [
+        "rank",
+        "ticker",
+        "side",
+        "bias",
+        "confidence_score",
+        "conviction",
+        "bull_score",
+        "bear_score",
+        "price",
+        "trigger",
+        "stop_loss",
+        "target_1",
+        "target_2",
+        "suggested_shares",
+        "news_code",
+        "sentiment",
+        "sentiment_model",
+        "research_model_used",
+        "rsi14",
+        "rel_vol",
+        "atr14",
+        "ema20",
+        "ema50",
+        "headline_1",
+        "ai_research",
+    ]
+    with csv_path.open("w", newline="", encoding="utf-8") as f:
+        writer = csv.DictWriter(f, fieldnames=fieldnames)
+        writer.writeheader()
+        for i, p in enumerate(equity_records, 1):
+            tech = p.get("technicals") or {}
+            headlines = p.get("headlines") or []
+            writer.writerow({
+                "rank": i,
+                "ticker": p.get("ticker", ""),
+                "side": p.get("side", ""),
+                "bias": p.get("bias", ""),
+                "confidence_score": p.get("confidence_score", ""),
+                "conviction": p.get("conviction", ""),
+                "bull_score": p.get("bull_score", ""),
+                "bear_score": p.get("bear_score", ""),
+                "price": p.get("price", ""),
+                "trigger": p.get("trigger", ""),
+                "stop_loss": p.get("stop_loss", ""),
+                "target_1": p.get("target_1", ""),
+                "target_2": p.get("target_2", ""),
+                "suggested_shares": p.get("suggested_shares", ""),
+                "news_code": p.get("news_code", ""),
+                "sentiment": p.get("sentiment", ""),
+                "sentiment_model": p.get("sentiment_model", ""),
+                "research_model_used": p.get("research_model_used", ""),
+                "rsi14": tech.get("rsi14", ""),
+                "rel_vol": tech.get("rel_vol", ""),
+                "atr14": tech.get("atr14", ""),
+                "ema20": tech.get("ema20", ""),
+                "ema50": tech.get("ema50", ""),
+                "headline_1": headlines[0] if headlines else "",
+                "ai_research": p.get("ai_research", ""),
+            })
+    return json_path, csv_path
 
 
 def save_options_report(picks: List[Dict[str, object]], out_dir: str = OPTIONS_REPORT_DIR) -> Tuple[Path, Path]:
@@ -907,49 +967,90 @@ def save_options_report(picks: List[Dict[str, object]], out_dir: str = OPTIONS_R
             "stop_loss": p.get("stop_loss"),
             "target_1": p.get("target_1"),
             "target_2": p.get("target_2"),
+            "sentiment_model": p.get("sentiment_model"),
+            "research_model_used": p.get("research_model_used"),
             "option_status": p.get("option_status") or "NO_OPTION",
             "option_trade": opt if isinstance(opt, dict) else None,
         })
     json_path = target_dir / f"options_execution_{date_str}.json"
     json_path.write_text(json.dumps(option_records, indent=2), encoding="utf-8")
 
-    md_lines = [f"# FinGPT Option Execution Report — {date_str}", ""]
-    for i, rec in enumerate(option_records, 1):
-        opt = rec.get("option_trade")
-        if isinstance(opt, dict):
-            opt_summary = (
-                f"{opt.get('strategy')} | {opt.get('entry')} | exp {opt.get('expiry')} | "
-                f"qty {opt.get('qty')} | max loss ${opt.get('max_loss')}"
-            )
-        else:
-            opt_summary = f"No option trade ({rec.get('option_status')})"
-        md_lines.append(
-            f"## {i}. {rec.get('ticker')} — {rec.get('side')} "
-            f"({rec.get('bias')}, Score {rec.get('confidence_score')})"
-        )
-        md_lines.append(f"- **Option Plan:** {opt_summary}")
-        md_lines.append("")
-    md_path = target_dir / f"options_execution_{date_str}.md"
-    md_path.write_text("\n".join(md_lines), encoding="utf-8")
-    return json_path, md_path
+    csv_path = target_dir / f"options_execution_{date_str}.csv"
+    fieldnames = [
+        "rank",
+        "ticker",
+        "side",
+        "bias",
+        "confidence_score",
+        "stock_price",
+        "trigger",
+        "stop_loss",
+        "target_1",
+        "target_2",
+        "sentiment_model",
+        "research_model_used",
+        "option_status",
+        "strategy",
+        "expiry",
+        "qty",
+        "option_entry",
+        "max_loss",
+        "max_profit",
+        "iv_rv",
+        "exit_rule",
+    ]
+    with csv_path.open("w", newline="", encoding="utf-8") as f:
+        writer = csv.DictWriter(f, fieldnames=fieldnames)
+        writer.writeheader()
+        for i, rec in enumerate(option_records, 1):
+            opt = rec.get("option_trade")
+            is_opt = isinstance(opt, dict)
+            writer.writerow({
+                "rank": i,
+                "ticker": rec.get("ticker", ""),
+                "side": rec.get("side", ""),
+                "bias": rec.get("bias", ""),
+                "confidence_score": rec.get("confidence_score", ""),
+                "stock_price": rec.get("price", ""),
+                "trigger": rec.get("trigger", ""),
+                "stop_loss": rec.get("stop_loss", ""),
+                "target_1": rec.get("target_1", ""),
+                "target_2": rec.get("target_2", ""),
+                "sentiment_model": rec.get("sentiment_model", ""),
+                "research_model_used": rec.get("research_model_used", ""),
+                "option_status": "READY" if is_opt else (rec.get("option_status") or "NO_OPTION"),
+                "strategy": opt.get("strategy", "") if is_opt else "",
+                "expiry": opt.get("expiry", "") if is_opt else "",
+                "qty": opt.get("qty", "") if is_opt else "",
+                "option_entry": opt.get("entry", "") if is_opt else "",
+                "max_loss": opt.get("max_loss", "") if is_opt else "",
+                "max_profit": opt.get("max_profit", "") if is_opt else "",
+                "iv_rv": opt.get("iv_rv", "") if is_opt else "",
+                "exit_rule": opt.get("exit", "") if is_opt else "",
+            })
+    return json_path, csv_path
 
 
 def save_reports(
     picks: List[Dict[str, object]],
     universe_count: int = len(UNIVERSE),
     shortlisted_count: int = 0,
+    sentiment_model_label: str = "none",
+    research_models_label: str = "deterministic-fallback",
 ) -> None:
-    eq_json, eq_md = save_equity_report(picks, EQUITY_REPORT_DIR)
-    opt_json, opt_md = save_options_report(picks, OPTIONS_REPORT_DIR)
+    eq_json, eq_csv = save_equity_report(picks, EQUITY_REPORT_DIR)
+    opt_json, opt_csv = save_options_report(picks, OPTIONS_REPORT_DIR)
     comb_html = save_combined_html_report(
         picks,
         out_dir=COMBINED_REPORT_DIR,
         universe_count=universe_count,
         shortlisted_count=shortlisted_count,
+        sentiment_model_label=sentiment_model_label,
+        research_models_label=research_models_label,
     )
     print(f"Saved Combined HTML report: {comb_html}")
-    print(f"Saved Equity reports: {eq_md}, {eq_json}")
-    print(f"Saved Options reports: {opt_md}, {opt_json}")
+    print(f"Saved Equity reports: {eq_csv}, {eq_json}")
+    print(f"Saved Options reports: {opt_csv}, {opt_json}")
 
 
 def run_daily_scan() -> None:
@@ -987,10 +1088,24 @@ def run_daily_scan() -> None:
         if (LLM_API_URL and LLM_API_KEY)
         else []
     )
+    used_models: List[str] = []
     for pick in top_picks:
-        pick["ai_research"] = generate_ai_research(pick, model_candidates=model_candidates)
+        note, model_used, attempted = generate_ai_research(pick, model_candidates=model_candidates)
+        pick["ai_research"] = note
+        pick["research_model_used"] = model_used
+        pick["research_models_attempted"] = attempted
+        if model_used not in used_models:
+            used_models.append(model_used)
 
-    save_reports(top_picks, universe_count=len(UNIVERSE), shortlisted_count=len(candidates))
+    research_models_label = ", ".join(used_models) if used_models else "deterministic-fallback"
+    save_reports(
+        top_picks,
+        universe_count=len(UNIVERSE),
+        shortlisted_count=len(candidates),
+        sentiment_model_label=scorer.model_id,
+        research_models_label=research_models_label,
+    )
+    print(f"AI Models Used -> Sentiment: {scorer.model_id} | Research: {research_models_label}")
     for p in top_picks:
         opt_str = (
             f"{p['option_trade']['strategy']} ({p['option_trade']['entry']})"
@@ -1000,7 +1115,7 @@ def run_daily_scan() -> None:
         print(
             f"[{p['side']}] {p['ticker']} | Score: {p['confidence_score']} | "
             f"Price: ${p['price']} | Trig: ${p['trigger']} | Stop: ${p['stop_loss']} | "
-            f"T1: ${p['target_1']} | {opt_str}"
+            f"T1: ${p['target_1']} | AI: {p['research_model_used']} | {opt_str}"
         )
 
 
