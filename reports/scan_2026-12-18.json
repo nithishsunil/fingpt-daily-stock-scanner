@@ -1,182 +1,185 @@
 [
   {
-    "ticker": "AVGO",
-    "confidence_score": 79.7,
+    "ticker": "AMZN",
+    "confidence_score": 76.3,
     "bias": "LONG",
-    "entry": 389.05,
-    "stop_loss": 361.06,
-    "target_1": 445.03,
-    "target_2": 473.02,
+    "entry": 263.19,
+    "stop_loss": 252.51,
+    "target_1": 284.55,
+    "target_2": 295.23,
     "risk_reward": "1:2 / 1:3",
-    "suggested_shares": 8,
+    "suggested_shares": 23,
     "technicals": {
-      "price": 389.05,
-      "prev_close": 360.68,
-      "ema20": 339.07,
-      "ema50": 337.61,
-      "rsi14": 67.31,
-      "macd": 7.827,
-      "macd_signal": 1.084,
-      "atr14": 18.66,
-      "avg_vol20": 33444480,
-      "rel_vol": 1.27
+      "price": 263.19,
+      "prev_close": 259.43,
+      "ema20": 256.15,
+      "ema50": 256.0,
+      "rsi14": 56.71,
+      "macd": -0.12,
+      "macd_signal": -0.546,
+      "atr14": 7.12,
+      "avg_vol20": 43540490,
+      "rel_vol": 0.33
     },
-    "sentiment": "1 Positive / 2 Neutral / 2 Negative",
+    "sentiment": "2 Positive / 2 Neutral / 1 Negative",
     "headlines": [
-      "Nvidia stock jumps nearly 12% on cloud business model report as AI trade rally reignites",
-      "Could Nvidia be 'dead money' for a while?",
-      "Musk disputes SpaceX chip report as Broadcom says 5 customers drive half its sales"
+      "Will NYC's new delivery rules drive up Amazon prices?",
+      "NYC passes Mamdani-backed bill that Amazon said will make it move delivery operations out of the city",
+      "Prediction: A $10,000 Investment in Amazon Made Now Will Be Worth This Much by the End of 2027"
     ],
     "reasons": [
-      "Sentiment (finbert (ProsusAI/finbert)): 1 Positive / 2 Neutral / 2 Negative (12.0/30)",
+      "Sentiment (finbert (ProsusAI/finbert)): 2 Positive / 2 Neutral / 1 Negative (18.0/30)",
       "Price above 20 EMA",
       "20 EMA > 50 EMA (bullish trend)",
       "MACD above Signal line",
-      "Constructive RSI (67.31)",
-      "Elevated relative volume (1.27x)"
+      "Constructive RSI (56.71)"
     ],
-    "ai_research": "Catalyst & News: 1 Positive / 2 Neutral / 2 Negative across recent headlines (Nvidia stock jumps nearly 12% on cloud business model report as AI trade rally reignites; Could Nvidia be 'dead money' for a while?; Musk disputes SpaceX chip report as Broadcom says 5 customers drive half its sales). Technical Setup: Price is above both 20-EMA and 50-EMA with RSI at 67.31, MACD above signal, and relative volume at 1.27x. Risk Plan: Stop at $361.06 (1.5x ATR $18.66), targeting $445.03 (T1) and $473.02 (T2)."
+    "ai_research": "Catalyst & News: 2 Positive / 2 Neutral / 1 Negative across recent headlines (Will NYC's new delivery rules drive up Amazon prices?; NYC passes Mamdani-backed bill that Amazon said will make it move delivery operations out of the city; Prediction: A $10,000 Investment in Amazon Made Now Will Be Worth This Much by the End of 2027). Technical Setup: Price is above both 20-EMA and 50-EMA with RSI at 56.71, MACD above signal, and relative volume at 0.33x. Risk Plan: Stop at $252.51 (1.5x ATR $7.12), targeting $284.55 (T1) and $295.23 (T2)."
   },
   {
-    "ticker": "NFLX",
-    "confidence_score": 68.6,
+    "ticker": "META",
+    "confidence_score": 72.5,
     "bias": "LONG",
-    "entry": 60.48,
-    "stop_loss": 57.54,
-    "target_1": 66.36,
-    "target_2": 69.3,
+    "entry": 714.35,
+    "stop_loss": 675.79,
+    "target_1": 791.47,
+    "target_2": 830.03,
     "risk_reward": "1:2 / 1:3",
-    "suggested_shares": 85,
+    "suggested_shares": 6,
     "technicals": {
-      "price": 60.48,
-      "prev_close": 59.6,
-      "ema20": 60.25,
-      "ema50": 62.67,
-      "rsi14": 49.66,
-      "macd": -0.796,
-      "macd_signal": -1.087,
-      "atr14": 1.96,
-      "avg_vol20": 40230095,
-      "rel_vol": 1.06
+      "price": 714.35,
+      "prev_close": 703.8,
+      "ema20": 657.73,
+      "ema50": 653.83,
+      "rsi14": 66.71,
+      "macd": 15.392,
+      "macd_signal": 6.613,
+      "atr14": 25.71,
+      "avg_vol20": 15676180,
+      "rel_vol": 0.25
     },
     "sentiment": "1 Positive / 3 Neutral / 1 Negative",
     "headlines": [
-      "Netflix confirms deal for World Cup US broadcasting rights",
-      "\u2018Does He Know You Pay for Cable TV?\u2019: Ross Gerber Slams Zohran Mamdani After NYC Mayor Pushes Back Against Netflix FIFA Deal",
-      "What Would A Netflix-NBCU Combination Look Like?"
+      "Meta\u2019s 2027 AI Plan Leaks in a Chris Cox Memo",
+      "Is MTUM's 22% Dip a Chance to Buy More?",
+      "Update: US Equity Futures Lower Pre-Bell as Tech Stock Rally Halts"
     ],
     "reasons": [
       "Sentiment (finbert (ProsusAI/finbert)): 1 Positive / 3 Neutral / 1 Negative (15.0/30)",
       "Price above 20 EMA",
+      "20 EMA > 50 EMA (bullish trend)",
       "MACD above Signal line",
-      "Constructive RSI (49.66)"
+      "Constructive RSI (66.71)"
     ],
-    "ai_research": "Catalyst & News: 1 Positive / 3 Neutral / 1 Negative across recent headlines (Netflix confirms deal for World Cup US broadcasting rights; \u2018Does He Know You Pay for Cable TV?\u2019: Ross Gerber Slams Zohran Mamdani After NYC Mayor Pushes Back Against Netflix FIFA Deal; What Would A Netflix-NBCU Combination Look Like?). Technical Setup: Price is above 20-EMA but still below 50-EMA with RSI at 49.66, MACD above signal, and relative volume at 1.06x. Risk Plan: Stop at $57.54 (1.5x ATR $1.96), targeting $66.36 (T1) and $69.3 (T2)."
+    "ai_research": "Catalyst & News: 1 Positive / 3 Neutral / 1 Negative across recent headlines (Meta\u2019s 2027 AI Plan Leaks in a Chris Cox Memo; Is MTUM's 22% Dip a Chance to Buy More?; Update: US Equity Futures Lower Pre-Bell as Tech Stock Rally Halts). Technical Setup: Price is above both 20-EMA and 50-EMA with RSI at 66.71, MACD above signal, and relative volume at 0.25x. Risk Plan: Stop at $675.79 (1.5x ATR $25.71), targeting $791.47 (T1) and $830.03 (T2)."
+  },
+  {
+    "ticker": "NFLX",
+    "confidence_score": 69.0,
+    "bias": "LONG",
+    "entry": 61.07,
+    "stop_loss": 58.25,
+    "target_1": 66.71,
+    "target_2": 69.53,
+    "risk_reward": "1:2 / 1:3",
+    "suggested_shares": 88,
+    "technicals": {
+      "price": 61.07,
+      "prev_close": 60.48,
+      "ema20": 60.33,
+      "ema50": 62.61,
+      "rsi14": 51.73,
+      "macd": -0.643,
+      "macd_signal": -0.998,
+      "atr14": 1.88,
+      "avg_vol20": 41014420,
+      "rel_vol": 0.2
+    },
+    "sentiment": "3 Positive / 2 Neutral / 0 Negative",
+    "headlines": [
+      "A Skydance Director Keeps Buying the Stock. Should Retirees Follow Him In?",
+      "Bill Ackman has a bold message for Microsoft stock investors",
+      "Netflix's World Cup Deal Could Reshape Subscription Model"
+    ],
+    "reasons": [
+      "Sentiment (finbert (ProsusAI/finbert)): 3 Positive / 2 Neutral / 0 Negative (24.0/30)",
+      "Price above 20 EMA",
+      "MACD above Signal line",
+      "Constructive RSI (51.73)"
+    ],
+    "ai_research": "Catalyst & News: 3 Positive / 2 Neutral / 0 Negative across recent headlines (A Skydance Director Keeps Buying the Stock. Should Retirees Follow Him In?; Bill Ackman has a bold message for Microsoft stock investors; Netflix's World Cup Deal Could Reshape Subscription Model). Technical Setup: Price is above 20-EMA but still below 50-EMA with RSI at 51.73, MACD above signal, and relative volume at 0.2x. Risk Plan: Stop at $58.25 (1.5x ATR $1.88), targeting $66.71 (T1) and $69.53 (T2)."
+  },
+  {
+    "ticker": "AVGO",
+    "confidence_score": 63.3,
+    "bias": "LONG",
+    "entry": 383.52,
+    "stop_loss": 356.46,
+    "target_1": 437.64,
+    "target_2": 464.7,
+    "risk_reward": "1:2 / 1:3",
+    "suggested_shares": 9,
+    "technicals": {
+      "price": 383.52,
+      "prev_close": 389.05,
+      "ema20": 343.3,
+      "ema50": 339.41,
+      "rsi14": 64.94,
+      "macd": 10.305,
+      "macd_signal": 2.928,
+      "atr14": 18.04,
+      "avg_vol20": 34263810,
+      "rel_vol": 0.23
+    },
+    "sentiment": "0 Positive / 2 Neutral / 3 Negative",
+    "headlines": [
+      "The 5 Days of Dividends, Day 5: The Ultimate 2027 Dividend Portfolio",
+      "\u2018A Win for Jensen and NVIDIA,\u2019 Says Dan Ives of the Lutnick Hearing. NVDA Has Jumped 8% in a Week, but Social Capital\u2019s Chamath Palihapitiya Warns of a \u2018Downward Spiral\u2019",
+      "Micron's disappointing guidance drags down Nvidia, Sandisk, and other chip stocks"
+    ],
+    "reasons": [
+      "Sentiment (finbert (ProsusAI/finbert)): 0 Positive / 2 Neutral / 3 Negative (6.0/30)",
+      "Price above 20 EMA",
+      "20 EMA > 50 EMA (bullish trend)",
+      "MACD above Signal line",
+      "Constructive RSI (64.94)"
+    ],
+    "ai_research": "Catalyst & News: 0 Positive / 2 Neutral / 3 Negative across recent headlines (The 5 Days of Dividends, Day 5: The Ultimate 2027 Dividend Portfolio; \u2018A Win for Jensen and NVIDIA,\u2019 Says Dan Ives of the Lutnick Hearing. NVDA Has Jumped 8% in a Week, but Social Capital\u2019s Chamath Palihapitiya Warns of a \u2018Downward Spiral\u2019; Micron's disappointing guidance drags down Nvidia, Sandisk, and other chip stocks). Technical Setup: Price is above both 20-EMA and 50-EMA with RSI at 64.94, MACD above signal, and relative volume at 0.23x. Risk Plan: Stop at $356.46 (1.5x ATR $18.04), targeting $437.64 (T1) and $464.7 (T2)."
   },
   {
     "ticker": "AMD",
-    "confidence_score": 61.1,
-    "bias": "LONG",
-    "entry": 507.18,
-    "stop_loss": 459.21,
-    "target_1": 603.12,
-    "target_2": 651.09,
+    "confidence_score": 54.2,
+    "bias": "WATCH",
+    "entry": 495.33,
+    "stop_loss": 447.03,
+    "target_1": 591.93,
+    "target_2": 640.23,
     "risk_reward": "1:2 / 1:3",
     "suggested_shares": 5,
     "technicals": {
-      "price": 507.18,
-      "prev_close": 454.45,
-      "ema20": 452.39,
-      "ema50": 486.89,
-      "rsi14": 57.74,
-      "macd": -13.677,
-      "macd_signal": -21.602,
-      "atr14": 31.98,
-      "avg_vol20": 34427205,
-      "rel_vol": 0.91
+      "price": 495.33,
+      "prev_close": 507.18,
+      "ema20": 456.48,
+      "ema50": 487.22,
+      "rsi14": 55.81,
+      "macd": -8.731,
+      "macd_signal": -19.028,
+      "atr14": 32.2,
+      "avg_vol20": 34285425,
+      "rel_vol": 0.22
     },
-    "sentiment": "1 Positive / 1 Neutral / 3 Negative",
+    "sentiment": "0 Positive / 3 Neutral / 2 Negative",
     "headlines": [
-      "Could Nvidia be 'dead money' for a while?",
-      "Lutnick: Nvidia and AMD can't be let 'off the hook' over chip exports",
-      "Advanced Micro Devices (AMD) Gets 20% Faster AI Math On Existing GPUs"
+      "Should You Buy AMD Stock After China Said the U.S. Is Willing to Export More Chips?",
+      "\u2018A Win for Jensen and NVIDIA,\u2019 Says Dan Ives of the Lutnick Hearing. NVDA Has Jumped 8% in a Week, but Social Capital\u2019s Chamath Palihapitiya Warns of a \u2018Downward Spiral\u2019",
+      "Micron's disappointing guidance drags down Nvidia, Sandisk, and other chip stocks"
     ],
     "reasons": [
-      "Sentiment (finbert (ProsusAI/finbert)): 1 Positive / 1 Neutral / 3 Negative (9.0/30)",
+      "Sentiment (finbert (ProsusAI/finbert)): 0 Positive / 3 Neutral / 2 Negative (9.0/30)",
       "Price above 20 EMA",
       "MACD above Signal line",
-      "Constructive RSI (57.74)"
+      "Constructive RSI (55.81)"
     ],
-    "ai_research": "Catalyst & News: 1 Positive / 1 Neutral / 3 Negative across recent headlines (Could Nvidia be 'dead money' for a while?; Lutnick: Nvidia and AMD can't be let 'off the hook' over chip exports; Advanced Micro Devices (AMD) Gets 20% Faster AI Math On Existing GPUs). Technical Setup: Price is above 20-EMA but still below 50-EMA with RSI at 57.74, MACD above signal, and relative volume at 0.91x. Risk Plan: Stop at $459.21 (1.5x ATR $31.98), targeting $603.12 (T1) and $651.09 (T2)."
-  },
-  {
-    "ticker": "META",
-    "confidence_score": 57.0,
-    "bias": "WATCH",
-    "entry": NaN,
-    "stop_loss": NaN,
-    "target_1": NaN,
-    "target_2": NaN,
-    "risk_reward": "1:2 / 1:3",
-    "suggested_shares": 657,
-    "technicals": {
-      "price": NaN,
-      "prev_close": 677.91,
-      "ema20": 646.3,
-      "ema50": 649.22,
-      "rsi14": 60.61,
-      "macd": 8.674,
-      "macd_signal": 3.744,
-      "atr14": NaN,
-      "avg_vol20": 15349105,
-      "rel_vol": 1.1
-    },
-    "sentiment": "0 Positive / 5 Neutral / 0 Negative",
-    "headlines": [
-      "Meta's Alexandr Wang 'spices' things up with Dune-inspired Muse Video 2 launch",
-      "Hedge Fund Manager Mark Yusko Calls Bitcoin \u201cScreaming Buy Zone\u201d",
-      "\u2018The SaaS Apocalypse Was Real\u2019: Joseph Carlson Dumps Salesforce, Intuit, Buys $186,000 Worth Of Meta"
-    ],
-    "reasons": [
-      "Sentiment (finbert (ProsusAI/finbert)): 0 Positive / 5 Neutral / 0 Negative (15.0/30)",
-      "MACD above Signal line",
-      "Constructive RSI (60.61)"
-    ],
-    "ai_research": "Catalyst & News: 0 Positive / 5 Neutral / 0 Negative across recent headlines (Meta's Alexandr Wang 'spices' things up with Dune-inspired Muse Video 2 launch; Hedge Fund Manager Mark Yusko Calls Bitcoin \u201cScreaming Buy Zone\u201d; \u2018The SaaS Apocalypse Was Real\u2019: Joseph Carlson Dumps Salesforce, Intuit, Buys $186,000 Worth Of Meta). Technical Setup: Price is below key moving averages with RSI at 60.61, MACD above signal, and relative volume at 1.1x. Risk Plan: Stop at $nan (1.5x ATR $nan), targeting $nan (T1) and $nan (T2)."
-  },
-  {
-    "ticker": "AMZN",
-    "confidence_score": 55.0,
-    "bias": "WATCH",
-    "entry": 259.43,
-    "stop_loss": 248.48,
-    "target_1": 281.33,
-    "target_2": 292.28,
-    "risk_reward": "1:2 / 1:3",
-    "suggested_shares": 22,
-    "technicals": {
-      "price": 259.43,
-      "prev_close": 250.29,
-      "ema20": 255.4,
-      "ema50": 255.71,
-      "rsi14": 53.83,
-      "macd": -0.853,
-      "macd_signal": -0.652,
-      "atr14": 7.3,
-      "avg_vol20": 43230095,
-      "rel_vol": 1.1
-    },
-    "sentiment": "1 Positive / 2 Neutral / 2 Negative",
-    "headlines": [
-      "NYC passes Mamdani-backed bill that Amazon said will make it move delivery operations out of the city",
-      "NYC's Amazon bill could do more harm than good, fmr. Instacart president explains",
-      "Amazon-directed Delivery Act OK\u2019d in NYC; rocky implementation road"
-    ],
-    "reasons": [
-      "Sentiment (finbert (ProsusAI/finbert)): 1 Positive / 2 Neutral / 2 Negative (12.0/30)",
-      "Price above 20 EMA",
-      "Constructive RSI (53.83)"
-    ],
-    "ai_research": "Catalyst & News: 1 Positive / 2 Neutral / 2 Negative across recent headlines (NYC passes Mamdani-backed bill that Amazon said will make it move delivery operations out of the city; NYC's Amazon bill could do more harm than good, fmr. Instacart president explains; Amazon-directed Delivery Act OK\u2019d in NYC; rocky implementation road). Technical Setup: Price is above 20-EMA but still below 50-EMA with RSI at 53.83, MACD below signal, and relative volume at 1.1x. Risk Plan: Stop at $248.48 (1.5x ATR $7.3), targeting $281.33 (T1) and $292.28 (T2)."
+    "ai_research": "Catalyst & News: 0 Positive / 3 Neutral / 2 Negative across recent headlines (Should You Buy AMD Stock After China Said the U.S. Is Willing to Export More Chips?; \u2018A Win for Jensen and NVIDIA,\u2019 Says Dan Ives of the Lutnick Hearing. NVDA Has Jumped 8% in a Week, but Social Capital\u2019s Chamath Palihapitiya Warns of a \u2018Downward Spiral\u2019; Micron's disappointing guidance drags down Nvidia, Sandisk, and other chip stocks). Technical Setup: Price is above 20-EMA but still below 50-EMA with RSI at 55.81, MACD above signal, and relative volume at 0.22x. Risk Plan: Stop at $447.03 (1.5x ATR $32.2), targeting $591.93 (T1) and $640.23 (T2)."
   }
 ]
