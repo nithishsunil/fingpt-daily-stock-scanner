@@ -684,40 +684,45 @@ def save_equity_report(picks: List[Dict[str, object]], out_dir: str = EQUITY_REP
         md_lines.append(f"- **Sentiment:** {p['sentiment']} | **RSI:** {tech['rsi14']} | **RelVol:** {tech['rel_vol']}x | **ATR:** ${tech['atr14']}")
         md_lines.append("- **Reasons:** " + "; ".join(p["reasons"]))
         md_lines.append(f"- **AI Research:** {p['ai_research']}")
-        md_lines.append("- **Recent Headlines:")
+        md_lines.append("- **Recent Headlines:**")
         md_lines.append(headlines_md)
         md_lines.append("")
 
         headlines_html = "".join(
             f'<li>{html_lib.escape(str(h))}</li>' for h in (p.get("headlines") or [])
-        ) or '<li>No recent headlines.</li>'
+        ) or "<li>No recent headlines.</li>"
         reasons_html = "".join(
             f'<li>{html_lib.escape(str(r))}</li>' for r in (p.get("reasons") or [])
         )
+        t_esc = html_lib.escape(str(p["ticker"]))
+        b_esc = html_lib.escape(str(p["bias"]))
+        b_cls = _badge_class(str(p["bias"]))
+        s_esc = html_lib.escape(str(p["sentiment"]))
+        ai_esc = html_lib.escape(str(p.get("ai_research", "")))
         card = (
             '<article class="card">'
             '<div class="card-header"><div>'
             f'<span class="rank">#{i}</span>'
-            f'<h2>{html_lib.escape(str(p['ticker']))}</h2>'
-            f'<span class="badge {_badge_class(str(p['bias']))}">{html_lib.escape(str(p['bias']))}</span>'
+            f'<h2>{t_esc}</h2>'
+            f'<span class="badge {b_cls}">{b_esc}</span>'
             '</div>'
-            f'<div class="score">Score: <strong>{p['confidence_score']}</strong>/100 (Bull {p.get('bull_score')} / Bear {p.get('bear_score')})</div>'
+            f'<div class="score">Score: <strong>{p["confidence_score"]}</strong>/100 (Bull {p.get("bull_score")} / Bear {p.get("bear_score")})</div>'
             '</div>'
             '<div class="levels">'
-            f'<div><span>Entry</span><strong>${p['entry']}</strong></div>'
-            f'<div><span>Stop</span><strong>${p['stop_loss']}</strong></div>'
-            f'<div><span>Target 1</span><strong>${p['target_1']}</strong></div>'
-            f'<div><span>Target 2</span><strong>${p['target_2']}</strong></div>'
-            f'<div><span>Stock Size</span><strong>{p['suggested_shares']} sh</strong></div>'
+            f'<div><span>Entry</span><strong>${p["entry"]}</strong></div>'
+            f'<div><span>Stop</span><strong>${p["stop_loss"]}</strong></div>'
+            f'<div><span>Target 1</span><strong>${p["target_1"]}</strong></div>'
+            f'<div><span>Target 2</span><strong>${p["target_2"]}</strong></div>'
+            f'<div><span>Stock Size</span><strong>{p["suggested_shares"]} sh</strong></div>'
             '</div>'
             '<div class="metrics">'
-            f'<span><strong>Sentiment:</strong> {html_lib.escape(str(p['sentiment']))}</span>'
-            f'<span><strong>RSI-14:</strong> {tech['rsi14']}</span>'
-            f'<span><strong>RelVol:</strong> {tech['rel_vol']}x</span>'
-            f'<span><strong>ATR-14:</strong> ${tech['atr14']}</span>'
-            f'<span><strong>EMA20 / EMA50:</strong> ${tech['ema20']} / ${tech['ema50']}</span>'
+            f'<span><strong>Sentiment:</strong> {s_esc}</span>'
+            f'<span><strong>RSI-14:</strong> {tech["rsi14"]}</span>'
+            f'<span><strong>RelVol:</strong> {tech["rel_vol"]}x</span>'
+            f'<span><strong>ATR-14:</strong> ${tech["atr14"]}</span>'
+            f'<span><strong>EMA20 / EMA50:</strong> ${tech["ema20"]} / ${tech["ema50"]}</span>'
             '</div>'
-            f'<div class="section"><h3>AI Research</h3><p>{html_lib.escape(str(p.get('ai_research', '')))}</p></div>'
+            f'<div class="section"><h3>AI Research</h3><p>{ai_esc}</p></div>'
             f'<div class="section"><h3>Signal Breakdown</h3><ul>{reasons_html}</ul></div>'
             f'<div class="section"><h3>Recent Headlines</h3><ul>{headlines_html}</ul></div>'
             '</article>'
@@ -768,6 +773,11 @@ def save_options_report(picks: List[Dict[str, object]], out_dir: str = OPTIONS_R
     for i, rec in enumerate(option_records, 1):
         opt = rec.get("option_trade")
         if isinstance(opt, dict):
+            st_esc = html_lib.escape(str(opt["strategy"]))
+            ex_esc = html_lib.escape(str(opt["expiry"]))
+            mp_esc = html_lib.escape(str(opt["max_profit"]))
+            en_esc = html_lib.escape(str(opt["entry"]))
+            xit_esc = html_lib.escape(str(opt["exit"]))
             opt_md = (
                 f"**{opt['strategy']}** | Entry: `{opt['entry']}` | Exp: `{opt['expiry']}` | "
                 f"Qty: **{opt['qty']}** | Max Loss: **${opt['max_loss']}** | "
@@ -776,24 +786,25 @@ def save_options_report(picks: List[Dict[str, object]], out_dir: str = OPTIONS_R
             )
             opt_body = (
                 '<div class="levels">'
-                f'<div><span>Strategy</span><strong>{html_lib.escape(str(opt['strategy']))}</strong></div>'
-                f'<div><span>Expiry</span><strong>{html_lib.escape(str(opt['expiry']))}</strong></div>'
-                f'<div><span>Qty</span><strong>{opt['qty']}</strong></div>'
-                f'<div><span>Max Loss</span><strong>${opt['max_loss']}</strong></div>'
-                f'<div><span>Max Profit</span><strong>{html_lib.escape(str(opt['max_profit']))}</strong></div>'
-                f'<div><span>IV / RV</span><strong>{opt['iv_rv']}x</strong></div>'
+                f'<div><span>Strategy</span><strong>{st_esc}</strong></div>'
+                f'<div><span>Expiry</span><strong>{ex_esc}</strong></div>'
+                f'<div><span>Qty</span><strong>{opt["qty"]}</strong></div>'
+                f'<div><span>Max Loss</span><strong>${opt["max_loss"]}</strong></div>'
+                f'<div><span>Max Profit</span><strong>{mp_esc}</strong></div>'
+                f'<div><span>IV / RV</span><strong>{opt["iv_rv"]}x</strong></div>'
                 '</div>'
                 '<div class="section"><h3>Order &amp; Exit Plan</h3>'
-                f'<p><strong>Entry:</strong> {html_lib.escape(str(opt['entry']))}</p>'
-                f'<p><strong>Exit:</strong> {html_lib.escape(str(opt['exit']))}</p></div>'
+                f'<p><strong>Entry:</strong> {en_esc}</p>'
+                f'<p><strong>Exit:</strong> {xit_esc}</p></div>'
             )
         else:
+            ost_esc = html_lib.escape(str(rec["option_status"]))
             opt_md = f"No option trade built ({rec['option_status']})"
             opt_body = (
                 '<div class="section"><h3>Option Execution Status</h3>'
-                f'<p>No option trade built ({html_lib.escape(str(rec['option_status']))}). '
-                f'Underlying stock reference: Entry ${rec['stock_entry']}, Stop ${rec['stock_stop']}, '
-                f'T1 ${rec['stock_target_1']} / T2 ${rec['stock_target_2']}.</p></div>'
+                f'<p>No option trade built ({ost_esc}). '
+                f'Underlying stock reference: Entry ${rec["stock_entry"]}, Stop ${rec["stock_stop"]}, '
+                f'T1 ${rec["stock_target_1"]} / T2 ${rec["stock_target_2"]}.</p></div>'
             )
 
         md_lines.append(f"## {i}. {rec['ticker']} — {rec['bias']} (Score: {rec['confidence_score']}/100)")
@@ -801,14 +812,18 @@ def save_options_report(picks: List[Dict[str, object]], out_dir: str = OPTIONS_R
         md_lines.append(f"- **Option Trade:** {opt_md}")
         md_lines.append("")
 
+        rt_esc = html_lib.escape(str(rec["ticker"]))
+        rb_esc = html_lib.escape(str(rec["bias"]))
+        rb_cls = _badge_class(str(rec["bias"]))
+        rost_esc = html_lib.escape(str(rec["option_status"]))
         card = (
             '<article class="card">'
             '<div class="card-header"><div>'
             f'<span class="rank">#{i}</span>'
-            f'<h2>{html_lib.escape(str(rec['ticker']))}</h2>'
-            f'<span class="badge {_badge_class(str(rec['bias']))}">{html_lib.escape(str(rec['bias']))}</span>'
+            f'<h2>{rt_esc}</h2>'
+            f'<span class="badge {rb_cls}">{rb_esc}</span>'
             '</div>'
-            f'<div class="score">Score: <strong>{rec['confidence_score']}</strong>/100 | Status: <strong>{html_lib.escape(str(rec['option_status']))}</strong></div>'
+            f'<div class="score">Score: <strong>{rec["confidence_score"]}</strong>/100 | Status: <strong>{rost_esc}</strong></div>'
             '</div>'
             f'{opt_body}'
             '</article>'
@@ -839,7 +854,6 @@ def save_reports(picks: List[Dict[str, object]]) -> None:
 
 
 def run_daily_scan() -> None:
-    # Stage 1 & 2: Universe history check + price/liquidity filter
     candidates = []
     for ticker in UNIVERSE:
         df = yf.download(ticker, period="3mo", interval="1d", progress=False, auto_adjust=True)
@@ -850,7 +864,6 @@ def run_daily_scan() -> None:
             continue
         candidates.append((ticker, tech, fetch_headlines(ticker)))
 
-    # Stage 3, 4 & 5: Headline sentiment, multi-direction scoring & top-N selection
     scorer = SentimentScorer()
     plans = [
         build_trade_plan(t, tech, scorer.score_headlines(hl), hl)
@@ -859,13 +872,11 @@ def run_daily_scan() -> None:
     plans.sort(key=lambda x: x["confidence_score"], reverse=True)
     top_picks = plans[:TOP_N]
 
-    # Option Execution planning (keeps stock pick even if option chain filters fail)
     for pick in top_picks:
         opt_plan, opt_status = build_option_plan(pick, OPTION_BUDGET)
         pick["option_trade"] = opt_plan
         pick["option_status"] = opt_status
 
-    # Stage 6a: AI research notes
     model_candidates = (
         resolve_model_candidates(LLM_API_URL, LLM_API_KEY, LLM_MODEL)
         if (LLM_API_URL and LLM_API_KEY)
@@ -874,11 +885,10 @@ def run_daily_scan() -> None:
     for pick in top_picks:
         pick["ai_research"] = generate_ai_research(pick, model_candidates=model_candidates)
 
-    # Stage 6b: Save two separate report sets (reports_equity/ and reports_options/)
     save_reports(top_picks)
     for p in top_picks:
         opt_str = (
-            f"{p['option_trade']['strategy']} ({p['option_trade']['entry']})"'
+            f"{p['option_trade']['strategy']} ({p['option_trade']['entry']})"
             if isinstance(p.get("option_trade"), dict)
             else f"NoOpt:{p.get('option_status')}"
         )
