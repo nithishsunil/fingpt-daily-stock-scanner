@@ -1,0 +1,62 @@
+[
+  {
+    "ticker": "AAPL",
+    "direction": "bear",
+    "bias": "SHORT",
+    "confidence_score": 75.4,
+    "stock_entry": NaN,
+    "stock_stop": NaN,
+    "stock_target_1": NaN,
+    "stock_target_2": NaN,
+    "option_status": "NO_LIVE_QUOTE",
+    "option_trade": null
+  },
+  {
+    "ticker": "AMZN",
+    "direction": "bear",
+    "bias": "SHORT",
+    "confidence_score": 75.0,
+    "stock_entry": NaN,
+    "stock_stop": NaN,
+    "stock_target_1": NaN,
+    "stock_target_2": NaN,
+    "option_status": "NO_LIVE_QUOTE",
+    "option_trade": null
+  },
+  {
+    "ticker": "GOOGL",
+    "direction": "bear",
+    "bias": "SHORT",
+    "confidence_score": 73.4,
+    "stock_entry": NaN,
+    "stock_stop": NaN,
+    "stock_target_1": NaN,
+    "stock_target_2": NaN,
+    "option_status": "NO_LIVE_QUOTE",
+    "option_trade": null
+  },
+  {
+    "ticker": "NVDA",
+    "direction": "bear",
+    "bias": "SHORT",
+    "confidence_score": 69.6,
+    "stock_entry": NaN,
+    "stock_stop": NaN,
+    "stock_target_1": NaN,
+    "stock_target_2": NaN,
+    "option_status": "NO_LIVE_QUOTE",
+    "option_trade": null
+  },
+  {
+    "ticker": "TSLA",
+    "direction": "bear",
+    "bias": "SHORT",
+    "confidence_score": 68.2,
+    "stock_entry": NaN,
+    "stock_stop": NaN,
+    "stock_target_1": NaN,
+    "stock_target_2": NaN,
+    "option_status": "NO_LIVE_QUOTE",
+    "option_trade": null
+  }
+]

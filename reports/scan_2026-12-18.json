@@ -1,0 +1,178 @@
+[
+  {
+    "ticker": "AVGO",
+    "confidence_score": 58.3,
+    "bias": "WATCH",
+    "entry": NaN,
+    "stop_loss": NaN,
+    "target_1": NaN,
+    "target_2": NaN,
+    "risk_reward": "1:2 / 1:3",
+    "suggested_shares": 657,
+    "technicals": {
+      "price": NaN,
+      "prev_close": 360.68,
+      "ema20": 333.81,
+      "ema50": 335.52,
+      "rsi14": 60.45,
+      "macd": 3.987,
+      "macd_signal": 0.316,
+      "atr14": NaN,
+      "avg_vol20": 33444480,
+      "rel_vol": 1.23
+    },
+    "sentiment": "1 Positive / 3 Neutral / 1 Negative",
+    "headlines": [
+      "Nvidia stock jumps nearly 12% on cloud business model report as AI trade rally reignites",
+      "Could Nvidia be 'dead money' for a while?",
+      "Musk disputes SpaceX chip report as Broadcom says 5 customers drive half its sales"
+    ],
+    "reasons": [
+      "Sentiment (finbert (ProsusAI/finbert)): 1 Positive / 3 Neutral / 1 Negative (15.0/30)",
+      "MACD above Signal line",
+      "Constructive RSI (60.45)",
+      "Elevated relative volume (1.23x)"
+    ],
+    "ai_research": "Catalyst & News: 1 Positive / 3 Neutral / 1 Negative across recent headlines (Nvidia stock jumps nearly 12% on cloud business model report as AI trade rally reignites; Could Nvidia be 'dead money' for a while?; Musk disputes SpaceX chip report as Broadcom says 5 customers drive half its sales). Technical Setup: Price is below key moving averages with RSI at 60.45, MACD above signal, and relative volume at 1.23x. Risk Plan: Stop at $nan (1.5x ATR $nan), targeting $nan (T1) and $nan (T2)."
+  },
+  {
+    "ticker": "META",
+    "confidence_score": 57.0,
+    "bias": "WATCH",
+    "entry": NaN,
+    "stop_loss": NaN,
+    "target_1": NaN,
+    "target_2": NaN,
+    "risk_reward": "1:2 / 1:3",
+    "suggested_shares": 657,
+    "technicals": {
+      "price": NaN,
+      "prev_close": 677.91,
+      "ema20": 646.3,
+      "ema50": 649.22,
+      "rsi14": 60.61,
+      "macd": 8.674,
+      "macd_signal": 3.744,
+      "atr14": NaN,
+      "avg_vol20": 15349105,
+      "rel_vol": 1.1
+    },
+    "sentiment": "0 Positive / 5 Neutral / 0 Negative",
+    "headlines": [
+      "Meta's Alexandr Wang 'spices' things up with Dune-inspired Muse Video 2 launch",
+      "Apollo's $44B SpaceX deal and the 'anti-AI trade': Reed Rayman",
+      "Opinion: Nvidia Has \u201cthe Best Chip in the World\u201d at 9.6x Forward Earnings, per David Katz. Time to Buy?"
+    ],
+    "reasons": [
+      "Sentiment (finbert (ProsusAI/finbert)): 0 Positive / 5 Neutral / 0 Negative (15.0/30)",
+      "MACD above Signal line",
+      "Constructive RSI (60.61)"
+    ],
+    "ai_research": "Catalyst & News: 0 Positive / 5 Neutral / 0 Negative across recent headlines (Meta's Alexandr Wang 'spices' things up with Dune-inspired Muse Video 2 launch; Apollo's $44B SpaceX deal and the 'anti-AI trade': Reed Rayman; Opinion: Nvidia Has \u201cthe Best Chip in the World\u201d at 9.6x Forward Earnings, per David Katz. Time to Buy?). Technical Setup: Price is below key moving averages with RSI at 60.61, MACD above signal, and relative volume at 1.1x. Risk Plan: Stop at $nan (1.5x ATR $nan), targeting $nan (T1) and $nan (T2)."
+  },
+  {
+    "ticker": "NFLX",
+    "confidence_score": 56.5,
+    "bias": "WATCH",
+    "entry": NaN,
+    "stop_loss": NaN,
+    "target_1": NaN,
+    "target_2": NaN,
+    "risk_reward": "1:2 / 1:3",
+    "suggested_shares": 657,
+    "technicals": {
+      "price": NaN,
+      "prev_close": 59.6,
+      "ema20": 60.23,
+      "ema50": 62.76,
+      "rsi14": 46.47,
+      "macd": -0.919,
+      "macd_signal": -1.112,
+      "atr14": NaN,
+      "avg_vol20": 40230095,
+      "rel_vol": 1.05
+    },
+    "sentiment": "1 Positive / 3 Neutral / 1 Negative",
+    "headlines": [
+      "Netflix confirms deal for World Cup US broadcasting rights",
+      "\u2018Does He Know You Pay for Cable TV?\u2019: Ross Gerber Slams Zohran Mamdani After NYC Mayor Pushes Back Against Netflix FIFA Deal",
+      "What Would A Netflix-NBCU Combination Look Like?"
+    ],
+    "reasons": [
+      "Sentiment (finbert (ProsusAI/finbert)): 1 Positive / 3 Neutral / 1 Negative (15.0/30)",
+      "MACD above Signal line",
+      "Constructive RSI (46.47)"
+    ],
+    "ai_research": "Catalyst & News: 1 Positive / 3 Neutral / 1 Negative across recent headlines (Netflix confirms deal for World Cup US broadcasting rights; \u2018Does He Know You Pay for Cable TV?\u2019: Ross Gerber Slams Zohran Mamdani After NYC Mayor Pushes Back Against Netflix FIFA Deal; What Would A Netflix-NBCU Combination Look Like?). Technical Setup: Price is below key moving averages with RSI at 46.47, MACD above signal, and relative volume at 1.05x. Risk Plan: Stop at $nan (1.5x ATR $nan), targeting $nan (T1) and $nan (T2)."
+  },
+  {
+    "ticker": "AMD",
+    "confidence_score": 49.0,
+    "bias": "WATCH",
+    "entry": NaN,
+    "stop_loss": NaN,
+    "target_1": NaN,
+    "target_2": NaN,
+    "risk_reward": "1:2 / 1:3",
+    "suggested_shares": 657,
+    "technicals": {
+      "price": NaN,
+      "prev_close": 454.45,
+      "ema20": 446.62,
+      "ema50": 486.06,
+      "rsi14": 50.69,
+      "macd": -20.996,
+      "macd_signal": -23.066,
+      "atr14": NaN,
+      "avg_vol20": 34427205,
+      "rel_vol": 0.9
+    },
+    "sentiment": "0 Positive / 3 Neutral / 2 Negative",
+    "headlines": [
+      "Could Nvidia be 'dead money' for a while?",
+      "Lutnick: Nvidia and AMD can't be let 'off the hook' over chip exports",
+      "Advanced Micro Devices (AMD) Owns No Fabs. That Is Why It Holds More Cash Than Debt"
+    ],
+    "reasons": [
+      "Sentiment (finbert (ProsusAI/finbert)): 0 Positive / 3 Neutral / 2 Negative (9.0/30)",
+      "MACD above Signal line",
+      "Constructive RSI (50.69)"
+    ],
+    "ai_research": "Catalyst & News: 0 Positive / 3 Neutral / 2 Negative across recent headlines (Could Nvidia be 'dead money' for a while?; Lutnick: Nvidia and AMD can't be let 'off the hook' over chip exports; Advanced Micro Devices (AMD) Owns No Fabs. That Is Why It Holds More Cash Than Debt). Technical Setup: Price is below key moving averages with RSI at 50.69, MACD above signal, and relative volume at 0.9x. Risk Plan: Stop at $nan (1.5x ATR $nan), targeting $nan (T1) and $nan (T2)."
+  },
+  {
+    "ticker": "COST",
+    "confidence_score": 44.7,
+    "bias": "WATCH",
+    "entry": NaN,
+    "stop_loss": NaN,
+    "target_1": NaN,
+    "target_2": NaN,
+    "risk_reward": "1:2 / 1:3",
+    "suggested_shares": 657,
+    "technicals": {
+      "price": NaN,
+      "prev_close": 1013.51,
+      "ema20": 1056.57,
+      "ema50": 1023.15,
+      "rsi14": 36.96,
+      "macd": 1.729,
+      "macd_signal": 12.432,
+      "atr14": NaN,
+      "avg_vol20": 2500040,
+      "rel_vol": 0.77
+    },
+    "sentiment": "0 Positive / 5 Neutral / 0 Negative",
+    "headlines": [
+      "3 Stocks I'd Buy Without Hesitation Even If the Market Crashes in 2027",
+      "Costco Just Reported Earnings. Is Now a Good Time to Buy the Stock?",
+      "Costco has a quiet plan that helps members"
+    ],
+    "reasons": [
+      "Sentiment (finbert (ProsusAI/finbert)): 0 Positive / 5 Neutral / 0 Negative (15.0/30)",
+      "20 EMA > 50 EMA (bullish trend)",
+      "Neutral/Extended RSI (36.96)"
+    ],
+    "ai_research": "Catalyst & News: 0 Positive / 5 Neutral / 0 Negative across recent headlines (3 Stocks I'd Buy Without Hesitation Even If the Market Crashes in 2027; Costco Just Reported Earnings. Is Now a Good Time to Buy the Stock?; Costco has a quiet plan that helps members). Technical Setup: Price is below key moving averages with RSI at 36.96, MACD below signal, and relative volume at 0.77x. Risk Plan: Stop at $nan (1.5x ATR $nan), targeting $nan (T1) and $nan (T2)."
+  }
+]
