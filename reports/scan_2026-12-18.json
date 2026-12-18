@@ -1,0 +1,182 @@
+[
+  {
+    "ticker": "AVGO",
+    "confidence_score": 79.7,
+    "bias": "LONG",
+    "entry": 389.05,
+    "stop_loss": 361.06,
+    "target_1": 445.03,
+    "target_2": 473.02,
+    "risk_reward": "1:2 / 1:3",
+    "suggested_shares": 8,
+    "technicals": {
+      "price": 389.05,
+      "prev_close": 360.68,
+      "ema20": 339.07,
+      "ema50": 337.61,
+      "rsi14": 67.31,
+      "macd": 7.827,
+      "macd_signal": 1.084,
+      "atr14": 18.66,
+      "avg_vol20": 33444480,
+      "rel_vol": 1.27
+    },
+    "sentiment": "1 Positive / 2 Neutral / 2 Negative",
+    "headlines": [
+      "Nvidia stock jumps nearly 12% on cloud business model report as AI trade rally reignites",
+      "Could Nvidia be 'dead money' for a while?",
+      "Musk disputes SpaceX chip report as Broadcom says 5 customers drive half its sales"
+    ],
+    "reasons": [
+      "Sentiment (finbert (ProsusAI/finbert)): 1 Positive / 2 Neutral / 2 Negative (12.0/30)",
+      "Price above 20 EMA",
+      "20 EMA > 50 EMA (bullish trend)",
+      "MACD above Signal line",
+      "Constructive RSI (67.31)",
+      "Elevated relative volume (1.27x)"
+    ],
+    "ai_research": "Catalyst & News: 1 Positive / 2 Neutral / 2 Negative across recent headlines (Nvidia stock jumps nearly 12% on cloud business model report as AI trade rally reignites; Could Nvidia be 'dead money' for a while?; Musk disputes SpaceX chip report as Broadcom says 5 customers drive half its sales). Technical Setup: Price is above both 20-EMA and 50-EMA with RSI at 67.31, MACD above signal, and relative volume at 1.27x. Risk Plan: Stop at $361.06 (1.5x ATR $18.66), targeting $445.03 (T1) and $473.02 (T2)."
+  },
+  {
+    "ticker": "NFLX",
+    "confidence_score": 68.6,
+    "bias": "LONG",
+    "entry": 60.48,
+    "stop_loss": 57.54,
+    "target_1": 66.36,
+    "target_2": 69.3,
+    "risk_reward": "1:2 / 1:3",
+    "suggested_shares": 85,
+    "technicals": {
+      "price": 60.48,
+      "prev_close": 59.6,
+      "ema20": 60.25,
+      "ema50": 62.67,
+      "rsi14": 49.66,
+      "macd": -0.796,
+      "macd_signal": -1.087,
+      "atr14": 1.96,
+      "avg_vol20": 40230095,
+      "rel_vol": 1.06
+    },
+    "sentiment": "1 Positive / 3 Neutral / 1 Negative",
+    "headlines": [
+      "Netflix confirms deal for World Cup US broadcasting rights",
+      "\u2018Does He Know You Pay for Cable TV?\u2019: Ross Gerber Slams Zohran Mamdani After NYC Mayor Pushes Back Against Netflix FIFA Deal",
+      "What Would A Netflix-NBCU Combination Look Like?"
+    ],
+    "reasons": [
+      "Sentiment (finbert (ProsusAI/finbert)): 1 Positive / 3 Neutral / 1 Negative (15.0/30)",
+      "Price above 20 EMA",
+      "MACD above Signal line",
+      "Constructive RSI (49.66)"
+    ],
+    "ai_research": "Catalyst & News: 1 Positive / 3 Neutral / 1 Negative across recent headlines (Netflix confirms deal for World Cup US broadcasting rights; \u2018Does He Know You Pay for Cable TV?\u2019: Ross Gerber Slams Zohran Mamdani After NYC Mayor Pushes Back Against Netflix FIFA Deal; What Would A Netflix-NBCU Combination Look Like?). Technical Setup: Price is above 20-EMA but still below 50-EMA with RSI at 49.66, MACD above signal, and relative volume at 1.06x. Risk Plan: Stop at $57.54 (1.5x ATR $1.96), targeting $66.36 (T1) and $69.3 (T2)."
+  },
+  {
+    "ticker": "AMD",
+    "confidence_score": 61.1,
+    "bias": "LONG",
+    "entry": 507.18,
+    "stop_loss": 459.21,
+    "target_1": 603.12,
+    "target_2": 651.09,
+    "risk_reward": "1:2 / 1:3",
+    "suggested_shares": 5,
+    "technicals": {
+      "price": 507.18,
+      "prev_close": 454.45,
+      "ema20": 452.39,
+      "ema50": 486.89,
+      "rsi14": 57.74,
+      "macd": -13.677,
+      "macd_signal": -21.602,
+      "atr14": 31.98,
+      "avg_vol20": 34427205,
+      "rel_vol": 0.91
+    },
+    "sentiment": "1 Positive / 1 Neutral / 3 Negative",
+    "headlines": [
+      "Could Nvidia be 'dead money' for a while?",
+      "Lutnick: Nvidia and AMD can't be let 'off the hook' over chip exports",
+      "Advanced Micro Devices (AMD) Gets 20% Faster AI Math On Existing GPUs"
+    ],
+    "reasons": [
+      "Sentiment (finbert (ProsusAI/finbert)): 1 Positive / 1 Neutral / 3 Negative (9.0/30)",
+      "Price above 20 EMA",
+      "MACD above Signal line",
+      "Constructive RSI (57.74)"
+    ],
+    "ai_research": "Catalyst & News: 1 Positive / 1 Neutral / 3 Negative across recent headlines (Could Nvidia be 'dead money' for a while?; Lutnick: Nvidia and AMD can't be let 'off the hook' over chip exports; Advanced Micro Devices (AMD) Gets 20% Faster AI Math On Existing GPUs). Technical Setup: Price is above 20-EMA but still below 50-EMA with RSI at 57.74, MACD above signal, and relative volume at 0.91x. Risk Plan: Stop at $459.21 (1.5x ATR $31.98), targeting $603.12 (T1) and $651.09 (T2)."
+  },
+  {
+    "ticker": "META",
+    "confidence_score": 57.0,
+    "bias": "WATCH",
+    "entry": NaN,
+    "stop_loss": NaN,
+    "target_1": NaN,
+    "target_2": NaN,
+    "risk_reward": "1:2 / 1:3",
+    "suggested_shares": 657,
+    "technicals": {
+      "price": NaN,
+      "prev_close": 677.91,
+      "ema20": 646.3,
+      "ema50": 649.22,
+      "rsi14": 60.61,
+      "macd": 8.674,
+      "macd_signal": 3.744,
+      "atr14": NaN,
+      "avg_vol20": 15349105,
+      "rel_vol": 1.1
+    },
+    "sentiment": "0 Positive / 5 Neutral / 0 Negative",
+    "headlines": [
+      "Meta's Alexandr Wang 'spices' things up with Dune-inspired Muse Video 2 launch",
+      "Hedge Fund Manager Mark Yusko Calls Bitcoin \u201cScreaming Buy Zone\u201d",
+      "\u2018The SaaS Apocalypse Was Real\u2019: Joseph Carlson Dumps Salesforce, Intuit, Buys $186,000 Worth Of Meta"
+    ],
+    "reasons": [
+      "Sentiment (finbert (ProsusAI/finbert)): 0 Positive / 5 Neutral / 0 Negative (15.0/30)",
+      "MACD above Signal line",
+      "Constructive RSI (60.61)"
+    ],
+    "ai_research": "Catalyst & News: 0 Positive / 5 Neutral / 0 Negative across recent headlines (Meta's Alexandr Wang 'spices' things up with Dune-inspired Muse Video 2 launch; Hedge Fund Manager Mark Yusko Calls Bitcoin \u201cScreaming Buy Zone\u201d; \u2018The SaaS Apocalypse Was Real\u2019: Joseph Carlson Dumps Salesforce, Intuit, Buys $186,000 Worth Of Meta). Technical Setup: Price is below key moving averages with RSI at 60.61, MACD above signal, and relative volume at 1.1x. Risk Plan: Stop at $nan (1.5x ATR $nan), targeting $nan (T1) and $nan (T2)."
+  },
+  {
+    "ticker": "AMZN",
+    "confidence_score": 55.0,
+    "bias": "WATCH",
+    "entry": 259.43,
+    "stop_loss": 248.48,
+    "target_1": 281.33,
+    "target_2": 292.28,
+    "risk_reward": "1:2 / 1:3",
+    "suggested_shares": 22,
+    "technicals": {
+      "price": 259.43,
+      "prev_close": 250.29,
+      "ema20": 255.4,
+      "ema50": 255.71,
+      "rsi14": 53.83,
+      "macd": -0.853,
+      "macd_signal": -0.652,
+      "atr14": 7.3,
+      "avg_vol20": 43230095,
+      "rel_vol": 1.1
+    },
+    "sentiment": "1 Positive / 2 Neutral / 2 Negative",
+    "headlines": [
+      "NYC passes Mamdani-backed bill that Amazon said will make it move delivery operations out of the city",
+      "NYC's Amazon bill could do more harm than good, fmr. Instacart president explains",
+      "Amazon-directed Delivery Act OK\u2019d in NYC; rocky implementation road"
+    ],
+    "reasons": [
+      "Sentiment (finbert (ProsusAI/finbert)): 1 Positive / 2 Neutral / 2 Negative (12.0/30)",
+      "Price above 20 EMA",
+      "Constructive RSI (53.83)"
+    ],
+    "ai_research": "Catalyst & News: 1 Positive / 2 Neutral / 2 Negative across recent headlines (NYC passes Mamdani-backed bill that Amazon said will make it move delivery operations out of the city; NYC's Amazon bill could do more harm than good, fmr. Instacart president explains; Amazon-directed Delivery Act OK\u2019d in NYC; rocky implementation road). Technical Setup: Price is above 20-EMA but still below 50-EMA with RSI at 53.83, MACD below signal, and relative volume at 1.1x. Risk Plan: Stop at $248.48 (1.5x ATR $7.3), targeting $281.33 (T1) and $292.28 (T2)."
+  }
+]
