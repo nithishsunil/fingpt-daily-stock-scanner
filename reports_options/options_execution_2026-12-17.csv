@@ -1,0 +1,6 @@
+rank,ticker,side,bias,confidence_score,stock_price,trigger,stop_loss,target_1,target_2,sentiment_model,research_model_used,option_status,strategy,expiry,qty,option_entry,max_loss,max_profit,iv_rv,exit_rule
+1,AAPL,BEAR,SHORT,90.6,328.73,327.13,338.33,309.53,299.93,ProsusAI/finbert,openai/gpt-oss-120b,READY,Bear Put Spread,2027-01-15,1,BTO 330P / STO 325P @ <=$2.10,210,290,1.16,spread >=$3.84 or <=$1.05; stock stop $338.33 or target $325.00
+2,JPM,BEAR,SHORT,90.2,300.9,299.14,311.46,279.78,269.22,ProsusAI/finbert,openai/gpt-oss-safeguard-20b,READY,Bear Put Spread,2027-01-15,1,BTO 300P / STO 295P @ <=$2.10,210,290,1.2,spread >=$3.84 or <=$1.05; stock stop $311.46 or target $295.00
+3,BAC,BEAR,SHORT,81.9,46.11,45.84,47.7,42.93,41.34,ProsusAI/finbert,openai/gpt-oss-120b,READY,Bear Put Spread,2027-01-15,3,BTO 46P / STO 44P @ <=$0.71,213,387,1.25,spread >=$1.48 or <=$0.35; stock stop $47.70 or target $44.00
+4,AVGO,BULL,LONG,79.7,389.05,393.72,361.06,445.03,473.02,ProsusAI/finbert,openai/gpt-oss-120b,DEBIT(5.07/10),,,,,,,,
+5,XOM,BEAR,SHORT,79.1,150.13,149.27,155.28,139.83,134.68,ProsusAI/finbert,openai/gpt-oss-120b,READY,Bear Put Spread,2027-01-15,1,BTO 150P / STO 145P @ <=$1.85,185,316,0.92,spread >=$3.74 or <=$0.92; stock stop $155.28 or target $145.00

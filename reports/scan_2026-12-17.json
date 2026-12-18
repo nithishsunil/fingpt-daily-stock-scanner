@@ -1,0 +1,182 @@
+[
+  {
+    "ticker": "AVGO",
+    "confidence_score": 82.7,
+    "bias": "LONG",
+    "entry": 389.05,
+    "stop_loss": 361.06,
+    "target_1": 445.03,
+    "target_2": 473.02,
+    "risk_reward": "1:2 / 1:3",
+    "suggested_shares": 8,
+    "technicals": {
+      "price": 389.05,
+      "prev_close": 360.68,
+      "ema20": 339.07,
+      "ema50": 337.61,
+      "rsi14": 67.31,
+      "macd": 7.827,
+      "macd_signal": 1.084,
+      "atr14": 18.66,
+      "avg_vol20": 33444480,
+      "rel_vol": 1.27
+    },
+    "sentiment": "0 Positive / 5 Neutral / 0 Negative",
+    "headlines": [
+      "Nvidia stock jumps nearly 12% on cloud business model report as AI trade rally reignites",
+      "Could Nvidia be 'dead money' for a while?",
+      "Musk disputes SpaceX chip report as Broadcom says 5 customers drive half its sales"
+    ],
+    "reasons": [
+      "Sentiment (fast-keyword): 0 Positive / 5 Neutral / 0 Negative (15.0/30)",
+      "Price above 20 EMA",
+      "20 EMA > 50 EMA (bullish trend)",
+      "MACD above Signal line",
+      "Constructive RSI (67.31)",
+      "Elevated relative volume (1.27x)"
+    ],
+    "ai_research": "[qwen/qwen3.8-27b] *   **Catalyst/News**: Broadcom faces concentration risk with 5 customers driving 50% of sales, while broader AI sector momentum is mixed; Nvidia\u2019s 12% jump on cloud model reports reignites AI trade interest, potentially lifting sentiment for AVGO despite neutral current news flow.\n*   **Technical Setup**: Strong bullish momentum with price ($389.05) well above EMA20 ($339.07) and EMA50 ($337.61), supported by 1.27x relative volume and RSI at 67.31 (approaching overbought); targets set at $445.03 (T1) and $473.02 (T2) with a tight stop at $361.06.\n*   **Key Risk**: High customer concentration (5 clients = 50% revenue) creates vulnerability to single-client demand shifts; RSI near 70 suggests potential short-term pullback, and ATR of $1"
+  },
+  {
+    "ticker": "AMD",
+    "confidence_score": 67.1,
+    "bias": "LONG",
+    "entry": 507.18,
+    "stop_loss": 459.21,
+    "target_1": 603.12,
+    "target_2": 651.09,
+    "risk_reward": "1:2 / 1:3",
+    "suggested_shares": 5,
+    "technicals": {
+      "price": 507.18,
+      "prev_close": 454.45,
+      "ema20": 452.39,
+      "ema50": 486.89,
+      "rsi14": 57.74,
+      "macd": -13.677,
+      "macd_signal": -21.602,
+      "atr14": 31.98,
+      "avg_vol20": 34427205,
+      "rel_vol": 0.91
+    },
+    "sentiment": "0 Positive / 5 Neutral / 0 Negative",
+    "headlines": [
+      "Could Nvidia be 'dead money' for a while?",
+      "Lutnick: Nvidia and AMD can't be let 'off the hook' over chip exports",
+      "Micron \u2018Needed A Much Bigger Number, Buyback\u2019, Jim Cramer Says As MU Stock Slides After Q1 Report And Drags NVDA, SNDK, DELL"
+    ],
+    "reasons": [
+      "Sentiment (fast-keyword): 0 Positive / 5 Neutral / 0 Negative (15.0/30)",
+      "Price above 20 EMA",
+      "MACD above Signal line",
+      "Constructive RSI (57.74)"
+    ],
+    "ai_research": "[qwen/qwen3.8-27b] *   **Catalyst/News:** Sector sentiment is mixed with neutral market tone (0 Pos/5 Neu); recent headlines focus on regulatory scrutiny of chip exports and broader AI hardware volatility, while Micron\u2019s earnings miss drags down peers like NVDA, creating a volatile backdrop for AMD.\n*   **Technical Setup:** Price ($507.18) is trading above both the 20-day ($452.39) and 50-day ($486.89) EMAs, indicating a bullish trend; RSI at 57.74 suggests moderate momentum without overbought conditions, though relative volume (0.91x) is below average, signaling potential consolidation before the next move.\n*   **Key Risk:** High volatility (ATR $31.98) and a wide stop-loss ($459.21, ~9.5% below entry) expose the position to significant drawdown if the broader semiconductor sector corrects due to regulatory headwinds or continued weakness in AI hardware peers"
+  },
+  {
+    "ticker": "NFLX",
+    "confidence_score": 65.6,
+    "bias": "LONG",
+    "entry": 60.48,
+    "stop_loss": 57.54,
+    "target_1": 66.36,
+    "target_2": 69.3,
+    "risk_reward": "1:2 / 1:3",
+    "suggested_shares": 85,
+    "technicals": {
+      "price": 60.48,
+      "prev_close": 59.6,
+      "ema20": 60.25,
+      "ema50": 62.67,
+      "rsi14": 49.66,
+      "macd": -0.796,
+      "macd_signal": -1.087,
+      "atr14": 1.96,
+      "avg_vol20": 40230095,
+      "rel_vol": 1.06
+    },
+    "sentiment": "0 Positive / 4 Neutral / 1 Negative",
+    "headlines": [
+      "Netflix confirms deal for World Cup US broadcasting rights",
+      "\u2018Does He Know You Pay for Cable TV?\u2019: Ross Gerber Slams Zohran Mamdani After NYC Mayor Pushes Back Against Netflix FIFA Deal",
+      "What Would A Netflix-NBCU Combination Look Like?"
+    ],
+    "reasons": [
+      "Sentiment (fast-keyword): 0 Positive / 4 Neutral / 1 Negative (12.0/30)",
+      "Price above 20 EMA",
+      "MACD above Signal line",
+      "Constructive RSI (49.66)"
+    ],
+    "ai_research": "[qwen/qwen3.8-27b] *   **Catalyst/News**: Netflix secured US broadcasting rights for the World Cup, a significant content win that counters recent political friction (e.g., NYC Mayor\u2019s pushback) and fuels speculation regarding potential consolidation with NBCU.\n*   **Technical Setup**: Price ($60.48) is trading just above the EMA20 ($60.25) but below the EMA50 ($62.67), indicating a neutral-to-bullish short-term trend with RSI at 49.66 (neutral) and volume slightly elevated (1.06x).\n*   **Key Risk**: The primary downside risk is the proximity to the stop-loss ($57.54) relative to the ATR ($1.96), suggesting limited room for error before invalidating the long thesis if the EMA50 resistance holds."
+  },
+  {
+    "ticker": "AMZN",
+    "confidence_score": 58.0,
+    "bias": "WATCH",
+    "entry": 259.43,
+    "stop_loss": 248.48,
+    "target_1": 281.33,
+    "target_2": 292.28,
+    "risk_reward": "1:2 / 1:3",
+    "suggested_shares": 22,
+    "technicals": {
+      "price": 259.43,
+      "prev_close": 250.29,
+      "ema20": 255.4,
+      "ema50": 255.71,
+      "rsi14": 53.83,
+      "macd": -0.853,
+      "macd_signal": -0.652,
+      "atr14": 7.3,
+      "avg_vol20": 43230095,
+      "rel_vol": 1.1
+    },
+    "sentiment": "0 Positive / 5 Neutral / 0 Negative",
+    "headlines": [
+      "NYC passes Mamdani-backed bill that Amazon said will make it move delivery operations out of the city",
+      "NYC's Amazon bill could do more harm than good, fmr. Instacart president explains",
+      "Amazon-directed Delivery Act OK\u2019d in NYC; rocky implementation road"
+    ],
+    "reasons": [
+      "Sentiment (fast-keyword): 0 Positive / 5 Neutral / 0 Negative (15.0/30)",
+      "Price above 20 EMA",
+      "Constructive RSI (53.83)"
+    ],
+    "ai_research": "[qwen/qwen3.8-27b] *   **Catalyst/News:** New York City passed the Amazon-Directed Delivery Act, a Mamdani-backed bill that Amazon claims will force it to relocate delivery operations out of the city, creating immediate regulatory friction and potential operational disruption in a key market.\n*   **Technical Setup:** Price ($259.43) is trading slightly above the converging EMA20 ($255.40) and EMA50 ($255.71), indicating a neutral-to-bullish short-term trend with RSI at 53.83; the setup offers a tight risk-reward ratio with a stop at $248.48 (approx. 1.5 ATR) targeting $281.33.\n*   **Key Risk:** The primary risk is negative sentiment and potential capital expenditure increases due to the NYC legislative action, which could weigh on margins and stock price momentum, particularly given the neutral sentiment profile (5 Neutral) and lack of positive catalysts to offset the regulatory headwind."
+  },
+  {
+    "ticker": "META",
+    "confidence_score": 57.0,
+    "bias": "WATCH",
+    "entry": NaN,
+    "stop_loss": NaN,
+    "target_1": NaN,
+    "target_2": NaN,
+    "risk_reward": "1:2 / 1:3",
+    "suggested_shares": 657,
+    "technicals": {
+      "price": NaN,
+      "prev_close": 677.91,
+      "ema20": 646.3,
+      "ema50": 649.22,
+      "rsi14": 60.61,
+      "macd": 8.674,
+      "macd_signal": 3.744,
+      "atr14": NaN,
+      "avg_vol20": 15349105,
+      "rel_vol": 1.1
+    },
+    "sentiment": "0 Positive / 5 Neutral / 0 Negative",
+    "headlines": [
+      "Meta's Alexandr Wang 'spices' things up with Dune-inspired Muse Video 2 launch",
+      "Hedge Fund Manager Mark Yusko Calls Bitcoin \u201cScreaming Buy Zone\u201d",
+      "\u2018The SaaS Apocalypse Was Real\u2019: Joseph Carlson Dumps Salesforce, Intuit, Buys $186,000 Worth Of Meta"
+    ],
+    "reasons": [
+      "Sentiment (fast-keyword): 0 Positive / 5 Neutral / 0 Negative (15.0/30)",
+      "MACD above Signal line",
+      "Constructive RSI (60.61)"
+    ],
+    "ai_research": "[qwen/qwen3.8-27b] *   **Catalyst/News:** Positive sentiment driven by the launch of the \"Muse Video 2\" AI tool and institutional accumulation, highlighted by a notable $186,000 position increase by investor Joseph Carlson.\n*   **Technical Setup:** Neutral-to-bullish momentum with RSI at 60.61 and volume at 1.1x average; price is currently trading just below the EMA20 ($646.3) and EMA50 ($649.22), suggesting a potential breakout or consolidation near these resistance levels.\n*   **Key Risk:** Lack of defined entry/stop parameters (NaN values) and neutral overall sentiment (5 Neutral) indicate high uncertainty; the stock is testing key moving averages without strong volume confirmation, risking a pullback if resistance holds."
+  }
+]
