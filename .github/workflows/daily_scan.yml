@@ -25,7 +25,7 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
-      - name: Run daily scanner
+      - name: Run scanners in parallel
         env:
           ENABLE_FINBERT: "1"
           SENTIMENT_MODEL_ID: "ProsusAI/finbert"
@@ -35,14 +35,22 @@ jobs:
           LLM_MODEL: ${{ secrets.LLM_MODEL }}
           ACCOUNT_SIZE: "25000"
           RISK_PER_TRADE_PCT: "0.01"
-        run: python daily_fingpt_scanner.py
+          ENABLE_OPTIONS: "1"
+          EQUITY_REPORT_DIR: "reports_equity"
+          OPTIONS_REPORT_DIR: "reports_options"
+        run: |
+          python daily_fingpt_scanner.py &
+          PID_BASE=$!
+          python daily_fingpt_multi_option_scanner.py &
+          PID_MULTI=$!
+          wait $PID_BASE $PID_MULTI
 
-      - name: Commit daily scan report
+      - name: Commit daily scan reports
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add reports/
+          git add reports/ reports_equity/ reports_options/
           if ! git diff --staged --quiet; then
-            git commit -m "Add daily stock scan report $(date -u +%F)"
+            git commit -m "Add daily scan reports $(date -u +%F)"
             git push
           fi
