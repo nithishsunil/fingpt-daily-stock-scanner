@@ -3,10 +3,11 @@ name: Daily Stock Scanner
 on:
   schedule:
     # 7:00 AM PST (winter, UTC-8) = 15:00 UTC
-    - cron: "15 16 * * 1-5"
+      cron: "37 08 * * 1-5"
+      timezoneAmerica/Los_Angeles
     # 7:00 AM PDT (summer, UTC-7) = 14:00 UTC — uncomment in March, comment out 15:00 UTC
     # - cron: "0 14 * * 1-5"
-  workflow_dispatch:
+  workflow_dispatch: null
 
 permissions:
   contents: write
