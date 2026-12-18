@@ -1,7 +1,7 @@
 [
   {
     "ticker": "AVGO",
-    "confidence_score": 82.7,
+    "confidence_score": 79.7,
     "bias": "LONG",
     "entry": 389.05,
     "stop_loss": 361.06,
@@ -21,21 +21,21 @@
       "avg_vol20": 33444480,
       "rel_vol": 1.27
     },
-    "sentiment": "1 Positive / 3 Neutral / 1 Negative",
+    "sentiment": "1 Positive / 2 Neutral / 2 Negative",
     "headlines": [
       "Nvidia stock jumps nearly 12% on cloud business model report as AI trade rally reignites",
       "Could Nvidia be 'dead money' for a while?",
       "Musk disputes SpaceX chip report as Broadcom says 5 customers drive half its sales"
     ],
     "reasons": [
-      "Sentiment (finbert (ProsusAI/finbert)): 1 Positive / 3 Neutral / 1 Negative (15.0/30)",
+      "Sentiment (finbert (ProsusAI/finbert)): 1 Positive / 2 Neutral / 2 Negative (12.0/30)",
       "Price above 20 EMA",
       "20 EMA > 50 EMA (bullish trend)",
       "MACD above Signal line",
       "Constructive RSI (67.31)",
       "Elevated relative volume (1.27x)"
     ],
-    "ai_research": "Catalyst & News: 1 Positive / 3 Neutral / 1 Negative across recent headlines (Nvidia stock jumps nearly 12% on cloud business model report as AI trade rally reignites; Could Nvidia be 'dead money' for a while?; Musk disputes SpaceX chip report as Broadcom says 5 customers drive half its sales). Technical Setup: Price is above both 20-EMA and 50-EMA with RSI at 67.31, MACD above signal, and relative volume at 1.27x. Risk Plan: Stop at $361.06 (1.5x ATR $18.66), targeting $445.03 (T1) and $473.02 (T2)."
+    "ai_research": "Catalyst & News: 1 Positive / 2 Neutral / 2 Negative across recent headlines (Nvidia stock jumps nearly 12% on cloud business model report as AI trade rally reignites; Could Nvidia be 'dead money' for a while?; Musk disputes SpaceX chip report as Broadcom says 5 customers drive half its sales). Technical Setup: Price is above both 20-EMA and 50-EMA with RSI at 67.31, MACD above signal, and relative volume at 1.27x. Risk Plan: Stop at $361.06 (1.5x ATR $18.66), targeting $445.03 (T1) and $473.02 (T2)."
   },
   {
     "ticker": "NFLX",
@@ -99,7 +99,7 @@
     "headlines": [
       "Could Nvidia be 'dead money' for a while?",
       "Lutnick: Nvidia and AMD can't be let 'off the hook' over chip exports",
-      "Tom Lee Says Wall Street\u2019s Buyer Strike Is \u2018Largely Over\u2019 As Chip Stocks Post Best 2-Day Rally In 24 Years \u2014 Warns Against Playing Defense"
+      "Micron \u2018Needed A Much Bigger Number, Buyback\u2019, Jim Cramer Says As MU Stock Slides After Q1 Report And Drags NVDA, SNDK, DELL"
     ],
     "reasons": [
       "Sentiment (finbert (ProsusAI/finbert)): 0 Positive / 2 Neutral / 3 Negative (6.0/30)",
@@ -107,7 +107,7 @@
       "MACD above Signal line",
       "Constructive RSI (57.74)"
     ],
-    "ai_research": "Catalyst & News: 0 Positive / 2 Neutral / 3 Negative across recent headlines (Could Nvidia be 'dead money' for a while?; Lutnick: Nvidia and AMD can't be let 'off the hook' over chip exports; Tom Lee Says Wall Street\u2019s Buyer Strike Is \u2018Largely Over\u2019 As Chip Stocks Post Best 2-Day Rally In 24 Years \u2014 Warns Against Playing Defense). Technical Setup: Price is above 20-EMA but still below 50-EMA with RSI at 57.74, MACD above signal, and relative volume at 0.91x. Risk Plan: Stop at $459.21 (1.5x ATR $31.98), targeting $603.12 (T1) and $651.09 (T2)."
+    "ai_research": "Catalyst & News: 0 Positive / 2 Neutral / 3 Negative across recent headlines (Could Nvidia be 'dead money' for a while?; Lutnick: Nvidia and AMD can't be let 'off the hook' over chip exports; Micron \u2018Needed A Much Bigger Number, Buyback\u2019, Jim Cramer Says As MU Stock Slides After Q1 Report And Drags NVDA, SNDK, DELL). Technical Setup: Price is above 20-EMA but still below 50-EMA with RSI at 57.74, MACD above signal, and relative volume at 0.91x. Risk Plan: Stop at $459.21 (1.5x ATR $31.98), targeting $603.12 (T1) and $651.09 (T2)."
   },
   {
     "ticker": "META",
@@ -134,49 +134,49 @@
     "sentiment": "0 Positive / 5 Neutral / 0 Negative",
     "headlines": [
       "Meta's Alexandr Wang 'spices' things up with Dune-inspired Muse Video 2 launch",
-      "Apollo's $44B SpaceX deal and the 'anti-AI trade': Reed Rayman",
-      "Hedge Fund Manager Mark Yusko Calls Bitcoin \u201cScreaming Buy Zone\u201d"
+      "Hedge Fund Manager Mark Yusko Calls Bitcoin \u201cScreaming Buy Zone\u201d",
+      "\u2018The SaaS Apocalypse Was Real\u2019: Joseph Carlson Dumps Salesforce, Intuit, Buys $186,000 Worth Of Meta"
     ],
     "reasons": [
       "Sentiment (finbert (ProsusAI/finbert)): 0 Positive / 5 Neutral / 0 Negative (15.0/30)",
       "MACD above Signal line",
       "Constructive RSI (60.61)"
     ],
-    "ai_research": "Catalyst & News: 0 Positive / 5 Neutral / 0 Negative across recent headlines (Meta's Alexandr Wang 'spices' things up with Dune-inspired Muse Video 2 launch; Apollo's $44B SpaceX deal and the 'anti-AI trade': Reed Rayman; Hedge Fund Manager Mark Yusko Calls Bitcoin \u201cScreaming Buy Zone\u201d). Technical Setup: Price is below key moving averages with RSI at 60.61, MACD above signal, and relative volume at 1.1x. Risk Plan: Stop at $nan (1.5x ATR $nan), targeting $nan (T1) and $nan (T2)."
+    "ai_research": "Catalyst & News: 0 Positive / 5 Neutral / 0 Negative across recent headlines (Meta's Alexandr Wang 'spices' things up with Dune-inspired Muse Video 2 launch; Hedge Fund Manager Mark Yusko Calls Bitcoin \u201cScreaming Buy Zone\u201d; \u2018The SaaS Apocalypse Was Real\u2019: Joseph Carlson Dumps Salesforce, Intuit, Buys $186,000 Worth Of Meta). Technical Setup: Price is below key moving averages with RSI at 60.61, MACD above signal, and relative volume at 1.1x. Risk Plan: Stop at $nan (1.5x ATR $nan), targeting $nan (T1) and $nan (T2)."
   },
   {
-    "ticker": "GOOGL",
-    "confidence_score": 53.7,
+    "ticker": "AMZN",
+    "confidence_score": 55.0,
     "bias": "WATCH",
-    "entry": 279.92,
-    "stop_loss": 265.67,
-    "target_1": 308.42,
-    "target_2": 322.67,
+    "entry": 259.43,
+    "stop_loss": 248.48,
+    "target_1": 281.33,
+    "target_2": 292.28,
     "risk_reward": "1:2 / 1:3",
-    "suggested_shares": 17,
+    "suggested_shares": 22,
     "technicals": {
-      "price": 279.92,
-      "prev_close": 266.0,
-      "ema20": 279.63,
-      "ema50": 295.59,
-      "rsi14": 48.19,
-      "macd": -7.074,
-      "macd_signal": -7.057,
-      "atr14": 9.5,
-      "avg_vol20": 37496915,
-      "rel_vol": 0.97
+      "price": 259.43,
+      "prev_close": 250.29,
+      "ema20": 255.4,
+      "ema50": 255.71,
+      "rsi14": 53.83,
+      "macd": -0.853,
+      "macd_signal": -0.652,
+      "atr14": 7.3,
+      "avg_vol20": 43230095,
+      "rel_vol": 1.1
     },
-    "sentiment": "0 Positive / 4 Neutral / 1 Negative",
+    "sentiment": "1 Positive / 2 Neutral / 2 Negative",
     "headlines": [
-      "Reddit\u2019s Google risk explained as data deal enters final 120-day stage",
-      "Reddit shares slip as Google deal enters final 120-day period, renewal unclear",
-      "Prediction: 2027 Will Be Tesla Robotaxi's Breakout Year -- Here's Why"
+      "NYC passes Mamdani-backed bill that Amazon said will make it move delivery operations out of the city",
+      "NYC's Amazon bill could do more harm than good, fmr. Instacart president explains",
+      "Amazon-directed Delivery Act OK\u2019d in NYC; rocky implementation road"
     ],
     "reasons": [
-      "Sentiment (finbert (ProsusAI/finbert)): 0 Positive / 4 Neutral / 1 Negative (12.0/30)",
+      "Sentiment (finbert (ProsusAI/finbert)): 1 Positive / 2 Neutral / 2 Negative (12.0/30)",
       "Price above 20 EMA",
-      "Constructive RSI (48.19)"
+      "Constructive RSI (53.83)"
     ],
-    "ai_research": "Catalyst & News: 0 Positive / 4 Neutral / 1 Negative across recent headlines (Reddit\u2019s Google risk explained as data deal enters final 120-day stage; Reddit shares slip as Google deal enters final 120-day period, renewal unclear; Prediction: 2027 Will Be Tesla Robotaxi's Breakout Year -- Here's Why). Technical Setup: Price is above 20-EMA but still below 50-EMA with RSI at 48.19, MACD below signal, and relative volume at 0.97x. Risk Plan: Stop at $265.67 (1.5x ATR $9.5), targeting $308.42 (T1) and $322.67 (T2)."
+    "ai_research": "Catalyst & News: 1 Positive / 2 Neutral / 2 Negative across recent headlines (NYC passes Mamdani-backed bill that Amazon said will make it move delivery operations out of the city; NYC's Amazon bill could do more harm than good, fmr. Instacart president explains; Amazon-directed Delivery Act OK\u2019d in NYC; rocky implementation road). Technical Setup: Price is above 20-EMA but still below 50-EMA with RSI at 53.83, MACD below signal, and relative volume at 1.1x. Risk Plan: Stop at $248.48 (1.5x ATR $7.3), targeting $281.33 (T1) and $292.28 (T2)."
   }
 ]
