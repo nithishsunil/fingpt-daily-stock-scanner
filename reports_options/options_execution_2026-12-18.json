@@ -1,5 +1,32 @@
 [
   {
+    "ticker": "AAPL",
+    "side": "BEAR",
+    "bias": "SHORT",
+    "confidence_score": 90.6,
+    "price": 328.73,
+    "trigger": 327.13,
+    "stop_loss": 338.33,
+    "target_1": 309.53,
+    "target_2": 299.93,
+    "sentiment_model": "ProsusAI/finbert",
+    "research_model_used": "deterministic-fallback",
+    "option_status": "READY",
+    "option_trade": {
+      "ticker": "AAPL",
+      "direction": "bear",
+      "bias": "SHORT",
+      "strategy": "Bear Put Spread",
+      "expiry": "2027-01-15",
+      "qty": 1,
+      "entry": "BTO 330P / STO 325P @ <=$2.10",
+      "max_loss": 210,
+      "max_profit": 290,
+      "iv_rv": 1.16,
+      "exit": "spread >=$3.84 or <=$1.05; stock stop $338.33 or target $325.00"
+    }
+  },
+  {
     "ticker": "JPM",
     "side": "BEAR",
     "bias": "SHORT",
@@ -27,37 +54,10 @@
     }
   },
   {
-    "ticker": "AAPL",
-    "side": "BEAR",
-    "bias": "SHORT",
-    "confidence_score": 87.6,
-    "price": 328.73,
-    "trigger": 327.13,
-    "stop_loss": 338.33,
-    "target_1": 309.53,
-    "target_2": 299.93,
-    "sentiment_model": "ProsusAI/finbert",
-    "research_model_used": "deterministic-fallback",
-    "option_status": "READY",
-    "option_trade": {
-      "ticker": "AAPL",
-      "direction": "bear",
-      "bias": "SHORT",
-      "strategy": "Bear Put Spread",
-      "expiry": "2027-01-15",
-      "qty": 1,
-      "entry": "BTO 330P / STO 325P @ <=$2.10",
-      "max_loss": 210,
-      "max_profit": 290,
-      "iv_rv": 1.16,
-      "exit": "spread >=$3.84 or <=$1.05; stock stop $338.33 or target $325.00"
-    }
-  },
-  {
     "ticker": "AVGO",
     "side": "BULL",
     "bias": "LONG",
-    "confidence_score": 82.7,
+    "confidence_score": 79.7,
     "price": 389.05,
     "trigger": 393.72,
     "stop_loss": 361.06,
