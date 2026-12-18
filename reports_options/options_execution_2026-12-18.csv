@@ -1,6 +1,6 @@
 rank,ticker,side,bias,confidence_score,stock_price,trigger,stop_loss,target_1,target_2,sentiment_model,research_model_used,option_status,strategy,expiry,qty,option_entry,max_loss,max_profit,iv_rv,exit_rule
-1,AAPL,BEAR,SHORT,76.8,332.05,330.47,341.56,313.03,303.52,ProsusAI/finbert,deterministic-fallback,READY,Bear Put Spread,2027-01-15,1,BTO 330P / STO 325P @ <=$2.05,205,295,1.16,spread >=$3.82 or <=$1.03; stock stop $341.56 or target $325.00
-2,AMZN,BULL,LONG,76.3,263.19,264.97,252.51,284.55,295.23,ProsusAI/finbert,deterministic-fallback,READY,Bull Call Spread,2027-01-15,1,BTO 265C / STO 270C @ <=$1.88,188,312,0.88,spread >=$3.75 or <=$0.94; stock stop $252.51 or target $270.00
-3,JPM,BEAR,SHORT,73.1,303.52,301.79,313.89,282.78,272.41,ProsusAI/finbert,deterministic-fallback,READY,Bear Put Spread,2027-01-15,1,BTO 305P / STO 300P @ <=$2.50,250,250,1.17,spread >=$4.00 or <=$1.25; stock stop $313.88 or target $300.00
-4,META,BULL,LONG,72.5,714.42,720.85,675.86,791.54,830.1,ProsusAI/finbert,deterministic-fallback,DEBIT(2.73/5),,,,,,,,
-5,MSFT,BEAR,SHORT,70.2,447.12,443.44,469.21,402.94,380.85,ProsusAI/finbert,deterministic-fallback,READY,Bear Put Spread,2027-01-15,1,BTO 445P / STO 440P @ <=$1.72,172,328,0.87,spread >=$3.69 or <=$0.86; stock stop $469.22 or target $440.00
+1,AMZN,BULL,LONG,77.3,264.8,266.61,253.94,286.52,297.38,ProsusAI/finbert,openai/gpt-oss-safeguard-20b,READY,Bull Call Spread,2027-01-15,1,BTO 265C / STO 270C @ <=$2.45,245,255,0.9,spread >=$3.98 or <=$1.23; stock stop $253.94 or target $270.00
+2,AAPL,BEAR,SHORT,75.0,335.41,333.76,345.31,315.61,305.71,ProsusAI/finbert,openai/gpt-oss-safeguard-20b,READY,Bear Put Spread,2027-01-15,1,BTO 335P / STO 330P @ <=$2.10,210,290,1.0,spread >=$3.84 or <=$1.05; stock stop $345.31 or target $330.00
+3,JPM,BEAR,SHORT,73.5,304.35,302.62,314.76,283.53,273.12,ProsusAI/finbert,qwen/qwen3.8-27b,READY,Bear Put Spread,2027-01-15,1,BTO 305P / STO 300P @ <=$2.32,232,268,1.15,spread >=$3.93 or <=$1.16; stock stop $314.76 or target $300.00
+4,META,BULL,LONG,73.0,713.78,720.21,675.2,790.94,829.52,ProsusAI/finbert,qwen/qwen3.8-27b,DEBIT(2.53/5),,,,,,,,
+5,MSFT,BEAR,SHORT,70.9,448.23,444.52,470.49,403.71,381.45,ProsusAI/finbert,qwen/qwen3.8-27b,READY,Bear Put Spread,2027-01-15,1,BTO 450P / STO 445P @ <=$2.35,235,265,0.81,spread >=$3.94 or <=$1.17; stock stop $470.49 or target $445.00
