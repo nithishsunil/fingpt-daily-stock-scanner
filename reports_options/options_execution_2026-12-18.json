@@ -9,6 +9,8 @@
     "stop_loss": 311.46,
     "target_1": 279.78,
     "target_2": 269.22,
+    "sentiment_model": "ProsusAI/finbert",
+    "research_model_used": "deterministic-fallback",
     "option_status": "READY",
     "option_trade": {
       "ticker": "JPM",
@@ -34,6 +36,8 @@
     "stop_loss": 338.33,
     "target_1": 309.53,
     "target_2": 299.93,
+    "sentiment_model": "ProsusAI/finbert",
+    "research_model_used": "deterministic-fallback",
     "option_status": "READY",
     "option_trade": {
       "ticker": "AAPL",
@@ -59,6 +63,8 @@
     "stop_loss": 361.06,
     "target_1": 445.03,
     "target_2": 473.02,
+    "sentiment_model": "ProsusAI/finbert",
+    "research_model_used": "deterministic-fallback",
     "option_status": "DEBIT(5.07/10)",
     "option_trade": null
   },
@@ -72,6 +78,8 @@
     "stop_loss": 155.28,
     "target_1": 139.83,
     "target_2": 134.68,
+    "sentiment_model": "ProsusAI/finbert",
+    "research_model_used": "deterministic-fallback",
     "option_status": "READY",
     "option_trade": {
       "ticker": "XOM",
@@ -97,6 +105,8 @@
     "stop_loss": 47.7,
     "target_1": 42.93,
     "target_2": 41.34,
+    "sentiment_model": "ProsusAI/finbert",
+    "research_model_used": "deterministic-fallback",
     "option_status": "READY",
     "option_trade": {
       "ticker": "BAC",

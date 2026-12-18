@@ -75,8 +75,8 @@
   },
   {
     "ticker": "AMD",
-    "confidence_score": 61.1,
-    "bias": "LONG",
+    "confidence_score": 58.1,
+    "bias": "WATCH",
     "entry": 507.18,
     "stop_loss": 459.21,
     "target_1": 603.12,
@@ -95,19 +95,19 @@
       "avg_vol20": 34427205,
       "rel_vol": 0.91
     },
-    "sentiment": "0 Positive / 3 Neutral / 2 Negative",
+    "sentiment": "0 Positive / 2 Neutral / 3 Negative",
     "headlines": [
       "Could Nvidia be 'dead money' for a while?",
       "Lutnick: Nvidia and AMD can't be let 'off the hook' over chip exports",
-      "Advanced Micro Devices (AMD) Owns No Fabs. That Is Why It Holds More Cash Than Debt"
+      "Tom Lee Says Wall Street\u2019s Buyer Strike Is \u2018Largely Over\u2019 As Chip Stocks Post Best 2-Day Rally In 24 Years \u2014 Warns Against Playing Defense"
     ],
     "reasons": [
-      "Sentiment (finbert (ProsusAI/finbert)): 0 Positive / 3 Neutral / 2 Negative (9.0/30)",
+      "Sentiment (finbert (ProsusAI/finbert)): 0 Positive / 2 Neutral / 3 Negative (6.0/30)",
       "Price above 20 EMA",
       "MACD above Signal line",
       "Constructive RSI (57.74)"
     ],
-    "ai_research": "Catalyst & News: 0 Positive / 3 Neutral / 2 Negative across recent headlines (Could Nvidia be 'dead money' for a while?; Lutnick: Nvidia and AMD can't be let 'off the hook' over chip exports; Advanced Micro Devices (AMD) Owns No Fabs. That Is Why It Holds More Cash Than Debt). Technical Setup: Price is above 20-EMA but still below 50-EMA with RSI at 57.74, MACD above signal, and relative volume at 0.91x. Risk Plan: Stop at $459.21 (1.5x ATR $31.98), targeting $603.12 (T1) and $651.09 (T2)."
+    "ai_research": "Catalyst & News: 0 Positive / 2 Neutral / 3 Negative across recent headlines (Could Nvidia be 'dead money' for a while?; Lutnick: Nvidia and AMD can't be let 'off the hook' over chip exports; Tom Lee Says Wall Street\u2019s Buyer Strike Is \u2018Largely Over\u2019 As Chip Stocks Post Best 2-Day Rally In 24 Years \u2014 Warns Against Playing Defense). Technical Setup: Price is above 20-EMA but still below 50-EMA with RSI at 57.74, MACD above signal, and relative volume at 0.91x. Risk Plan: Stop at $459.21 (1.5x ATR $31.98), targeting $603.12 (T1) and $651.09 (T2)."
   },
   {
     "ticker": "META",
@@ -135,14 +135,14 @@
     "headlines": [
       "Meta's Alexandr Wang 'spices' things up with Dune-inspired Muse Video 2 launch",
       "Apollo's $44B SpaceX deal and the 'anti-AI trade': Reed Rayman",
-      "\u2018The SaaS Apocalypse Was Real\u2019: Joseph Carlson Dumps Salesforce, Intuit, Buys $186,000 Worth Of Meta"
+      "Hedge Fund Manager Mark Yusko Calls Bitcoin \u201cScreaming Buy Zone\u201d"
     ],
     "reasons": [
       "Sentiment (finbert (ProsusAI/finbert)): 0 Positive / 5 Neutral / 0 Negative (15.0/30)",
       "MACD above Signal line",
       "Constructive RSI (60.61)"
     ],
-    "ai_research": "Catalyst & News: 0 Positive / 5 Neutral / 0 Negative across recent headlines (Meta's Alexandr Wang 'spices' things up with Dune-inspired Muse Video 2 launch; Apollo's $44B SpaceX deal and the 'anti-AI trade': Reed Rayman; \u2018The SaaS Apocalypse Was Real\u2019: Joseph Carlson Dumps Salesforce, Intuit, Buys $186,000 Worth Of Meta). Technical Setup: Price is below key moving averages with RSI at 60.61, MACD above signal, and relative volume at 1.1x. Risk Plan: Stop at $nan (1.5x ATR $nan), targeting $nan (T1) and $nan (T2)."
+    "ai_research": "Catalyst & News: 0 Positive / 5 Neutral / 0 Negative across recent headlines (Meta's Alexandr Wang 'spices' things up with Dune-inspired Muse Video 2 launch; Apollo's $44B SpaceX deal and the 'anti-AI trade': Reed Rayman; Hedge Fund Manager Mark Yusko Calls Bitcoin \u201cScreaming Buy Zone\u201d). Technical Setup: Price is below key moving averages with RSI at 60.61, MACD above signal, and relative volume at 1.1x. Risk Plan: Stop at $nan (1.5x ATR $nan), targeting $nan (T1) and $nan (T2)."
   },
   {
     "ticker": "GOOGL",
