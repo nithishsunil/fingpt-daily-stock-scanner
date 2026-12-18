@@ -1,6 +1,9 @@
 @echo off
 cd /d "%~dp0"
 
+git pull
+if errorlevel 1 goto :error
+
 git add .
 if errorlevel 1 goto :error
 
