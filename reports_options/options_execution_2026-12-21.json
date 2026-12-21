@@ -10,7 +10,7 @@
     "target_1": 446.11,
     "target_2": 473.64,
     "sentiment_model": "ProsusAI/finbert",
-    "research_model_used": "deterministic-fallback (canopylabs/orpheus-v1-english: HTTP 400)",
+    "research_model_used": "allam-2-7b",
     "option_status": "DEBIT(5.03/10)",
     "option_trade": null
   },
@@ -25,7 +25,7 @@
     "target_1": 282.93,
     "target_2": 272.28,
     "sentiment_model": "ProsusAI/finbert",
-    "research_model_used": "openai/gpt-oss-safeguard-20b",
+    "research_model_used": "allam-2-7b",
     "option_status": "READY",
     "option_trade": {
       "ticker": "JPM",
@@ -52,7 +52,7 @@
     "target_1": 143.81,
     "target_2": 138.56,
     "sentiment_model": "ProsusAI/finbert",
-    "research_model_used": "openai/gpt-oss-safeguard-20b",
+    "research_model_used": "allam-2-7b",
     "option_status": "READY",
     "option_trade": {
       "ticker": "XOM",
@@ -79,7 +79,7 @@
     "target_1": 317.46,
     "target_2": 307.31,
     "sentiment_model": "ProsusAI/finbert",
-    "research_model_used": "deterministic-fallback (canopylabs/orpheus-v1-english: HTTP 400)",
+    "research_model_used": "allam-2-7b",
     "option_status": "READY",
     "option_trade": {
       "ticker": "AAPL",
@@ -106,7 +106,7 @@
     "target_1": 406.67,
     "target_2": 383.93,
     "sentiment_model": "ProsusAI/finbert",
-    "research_model_used": "openai/gpt-oss-20b",
+    "research_model_used": "allam-2-7b",
     "option_status": "READY",
     "option_trade": {
       "ticker": "MSFT",

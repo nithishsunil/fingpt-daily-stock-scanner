@@ -45,13 +45,13 @@
       "Constructive bull RSI (67.63)",
       "Elevated relative volume (2.93x)"
     ],
-    "ai_research": "[LLM fallback (canopylabs/orpheus-v1-english: HTTP 400)] Bias LONG (94.0/100). Catalyst & News: 3 Positive / 2 Neutral / 0 Negative across recent headlines (Chip Stocks Are the Cheapest vs. the Market in 30 Years; 63% of Businesses Expect Anthropic to Take the Biggest Share of New AI Spend. That\u2019s Great News for Amazon; Bill Ackman Calls Stocks \u201cStupid Cheap\u201d Yet Passed on Nvidia. So Are Its Margins Safe?). Technicals: Price $391.05 vs EMA20 $344.03 / EMA50 $340.15, RSI 67.63, MACD 10.864/2.988, RelVol 2.93x. Risk Plan: Stop $363.52 (1.5x ATR $18.35), T1 $446.11, T2 $473.64. Option Plan: None (None, exp None, qty None, max loss $None).",
-    "research_model_used": "deterministic-fallback (canopylabs/orpheus-v1-english: HTTP 400)",
+    "ai_research": "[allam-2-7b] Research Note for AVGO:\n\n1. Catalyst/News: Chip stocks are cheap compared to the market, and 63% of businesses expect Anthropic to gain a significant portion of AI spending. This is positive news for Amazon, which is a major shareholder in AVGO. Additionally, Bill Ackman considers stocks \"stupid cheap\" but passed on Nvidia, raising questions about AVGO's margins.\n2. Technical Setup: AVGO's price is $391.05, with a Trigger price of $395.64 and a Stop price of $363.52. Targets are $446.11 (T1) and $473.64 (T2), while the 20-day EMA is $344.03 and the 50-day EMA is $340.15, with an RSI of 67.63 and a Relative Volatility of 2.93x. ATR is $18.35, and the sentiment is 3 Positive",
+    "research_model_used": "allam-2-7b",
     "research_models_attempted": [
+      "allam-2-7b",
       "meta-llama/llama-prompt-guard-2-22m",
-      "openai/gpt-oss-safeguard-20b",
-      "openai/gpt-oss-20b",
-      "canopylabs/orpheus-v1-english"
+      "canopylabs/orpheus-arabic-saudi",
+      "meta-llama/llama-prompt-guard-2-86m"
     ]
   },
   {
@@ -100,13 +100,13 @@
       "Constructive bear RSI (39.66)",
       "Elevated relative volume (1.71x)"
     ],
-    "ai_research": "[openai/gpt-oss-safeguard-20b] **Catalyst / News**  \n- Jamie\u202fDimon announces a July\u202f2027 quantum\u2011encryption security upgrade, signaling a potential capital\u2011intensity push that may strain margins.  \n- Market sentiment remains largely neutral/negative (1 positive, 3 neutral, 1 negative), with a 1.71\u00d7 relative volume and a modest RSI of 39.66, indicating limited upside momentum.  \n\n**Technical Setup**  \n- Current price $304.23 sits just below EMA20 ($310.33) and well below EMA50 ($322.42), confirming a short\u2011term downtrend.  \n- Target levels: 1\u2011st level $282.93, 2\u2011nd level $272.28; stop\u2011loss set at $314.88 (\u2248+3.5% above entry).  \n- ATR $7.1 suggests a 1\u2011week swing of ~\u00b1",
-    "research_model_used": "openai/gpt-oss-safeguard-20b",
+    "ai_research": "[allam-2-7b] Research Note:\n\nJPM (SHORT):\n\n1. Catalyst/News: JPMorgan's CEO Jamie Dimon discusses quantum encryption advancements and sets a target for JPMorgan's security revamp by July 2027.\n2. Technical Setup: EMA20 (310.33), EMA50 (322.42), and RSI (39.66) indicate bearish trends, while Trigger price (302.46) is near.\n3. Key Risk: High RelVol (1.71x) and ATR (7.1) suggest potential volatility and downside risk.\n\nNote: The provided news highlights focus on JPMorgan's security efforts and competitor analysis. The technical analysis indicates bearish trends, while the risk factors highlight potential volatility and downside risk. Consider adjusting your strategy based on your risk tolerance and investment goals.",
+    "research_model_used": "allam-2-7b",
     "research_models_attempted": [
+      "allam-2-7b",
       "meta-llama/llama-prompt-guard-2-22m",
-      "openai/gpt-oss-safeguard-20b",
-      "openai/gpt-oss-20b",
-      "canopylabs/orpheus-v1-english"
+      "canopylabs/orpheus-arabic-saudi",
+      "meta-llama/llama-prompt-guard-2-86m"
     ]
   },
   {
@@ -155,13 +155,13 @@
       "Constructive bear RSI (42.22)",
       "Elevated relative volume (2.61x)"
     ],
-    "ai_research": "[openai/gpt-oss-safeguard-20b] **XOM \u2013 Short Thesis (Score\u202f85/100)**  \n\n- **Catalyst / News** \u2013 Iraq\u2019s preliminary approval of Chevron\u2011Exxon oilfield deals tied to higher oil prices, coupled with a broader OPEC\u2011sour environment, suggests a short\u2011term upside in crude but a potential long\u2011term drag on earnings if production costs rise.  \n- **Technical Setup** \u2013 Current price ($",
-    "research_model_used": "openai/gpt-oss-safeguard-20b",
+    "ai_research": "[allam-2-7b] Research Note: XOM (SHORT)\n\n1. Catalyst/News: Positive headlines regarding Chevron and Exxon deals in Iraq, potentially boosting oil production and company performance.\n2. Technical Setup: EMA20 (157.35) and EMA50 (161.68) indicate a downward trend, while RSI (42.22) suggests oversold conditions, providing potential entry points.\n3. Key Risk: High RelVol (2.61x) indicates increased volatility, which may lead to higher risks for short positions. Monitor market sentiment and news closely.",
+    "research_model_used": "allam-2-7b",
     "research_models_attempted": [
+      "allam-2-7b",
       "meta-llama/llama-prompt-guard-2-22m",
-      "openai/gpt-oss-safeguard-20b",
-      "openai/gpt-oss-20b",
-      "canopylabs/orpheus-v1-english"
+      "canopylabs/orpheus-arabic-saudi",
+      "meta-llama/llama-prompt-guard-2-86m"
     ]
   },
   {
@@ -210,13 +210,13 @@
       "Constructive bear RSI (45.32)",
       "Elevated relative volume (3.31x)"
     ],
-    "ai_research": "[LLM fallback (canopylabs/orpheus-v1-english: HTTP 400)] Bias SHORT (82.0/100). Catalyst & News: 1 Positive / 4 Neutral / 0 Negative across recent headlines (Asian stocks start week on front foot to extend rebound; We Decoded Robert Kiyosaki\u2019s Cryptic Post After His Crypto Exit; Apple Has Given Micron an $8.5 Billion Opportunity. 3 Missing Details Matter for MU Stock.). Technicals: Price $337.76 vs EMA20 $341.55 / EMA50 $343.58, RSI 45.32, MACD -4.308/-2.149, RelVol 3.31x. Risk Plan: Stop $347.91 (1.5x ATR $6.77), T1 $317.46, T2 $307.31. Option Plan: Bear Put Spread (BTO 340P / STO 335P @ <=$2.17, exp 2027-02-19, qty 1, max loss $217).",
-    "research_model_used": "deterministic-fallback (canopylabs/orpheus-v1-english: HTTP 400)",
+    "ai_research": "[allam-2-7b] Research Note:\n\nAAPL (SHORT)\n\n1. Catalyst/News: Asian stocks rebound, We Decoded Kiyosaki's post, Apple's $8.5B opportunity with Micron (MU)\n2. Technical Setup: Trigger $336.07, Stop $347.91, T1 $317.46, T2 $307.31, EMA20 $341.55, EMA50 $343.58, RSI 45.32, RelVol 3.31x, ATR $6.77\n3. Key Risk: Sentiment (1 Positive / 4 Neutral / 0 Negative), Option Plan: Bear Put Spread BTO 340P / STO 335P @ <=$2.17 exp 2027-02-19 qty 1\n\nNote:\n- Positive news highlights Asian stocks' rebound and potential implications for AAPL.",
+    "research_model_used": "allam-2-7b",
     "research_models_attempted": [
+      "allam-2-7b",
       "meta-llama/llama-prompt-guard-2-22m",
-      "openai/gpt-oss-safeguard-20b",
-      "openai/gpt-oss-20b",
-      "canopylabs/orpheus-v1-english"
+      "canopylabs/orpheus-arabic-saudi",
+      "meta-llama/llama-prompt-guard-2-86m"
     ]
   },
   {
@@ -265,13 +265,13 @@
       "Constructive bear RSI (42.99)",
       "Elevated relative volume (2.2x)"
     ],
-    "ai_research": "[openai/gpt-oss-20b] - **Catalyst/News** \u2013 MSFT faces mounting pressure from AI\u2011driven competitors (CrowdStrike, Cloudflare) and a broader market shift toward post\u2011quantum infrastructure, dampening its valuation relative to peers.  \n- **Technical Setup** \u2013 Current price $452.15 sits below EMA20 ($460.59) and EMA50 ($485.28) with RSI 42.99, indicating a weak trend; the short trigger at $448.36 is just below the EMA20, while the stop at $474.89 lies near the 20\u2011day ATR ($15.16).  \n- **Key Risk** \u2013 A rebound above the EMA20/EMA50 or a sustained rally in AI/Cloud segments could push the price toward the stop at $474.89, eroding the short thesis.",
-    "research_model_used": "openai/gpt-oss-20b",
+    "ai_research": "[allam-2-7b] Research Note:\n\n1. Catalyst/News: Positive headlines highlighting CrowdStrike's potential impact, potential Power stock investments, and Cloudflare's post-quantum encryption advancements.\n2. Technical Setup: EMA20 at $460.59, EMA50 at $485.28, RSI at 42.99, and Trigger price at $448.36.\n3. Key Risk: High RelVol (2.2x) and ATR ($15.16) indicate potential volatility and higher risk compared to the market.",
+    "research_model_used": "allam-2-7b",
     "research_models_attempted": [
+      "allam-2-7b",
       "meta-llama/llama-prompt-guard-2-22m",
-      "openai/gpt-oss-safeguard-20b",
-      "openai/gpt-oss-20b",
-      "canopylabs/orpheus-v1-english"
+      "canopylabs/orpheus-arabic-saudi",
+      "meta-llama/llama-prompt-guard-2-86m"
     ]
   }
 ]
