@@ -1,0 +1,6 @@
+rank,ticker,side,bias,confidence_score,stock_price,trigger,stop_loss,target_1,target_2,sentiment_model,research_model_used,option_status,strategy,expiry,qty,option_entry,max_loss,max_profit,iv_rv,exit_rule
+1,AMZN,BULL,LONG,74.0,270.39,272.05,260.44,290.29,300.24,ProsusAI/finbert,allam-2-7b,DEBIT(2.50/5),,,,,,,,
+2,META,BULL,LONG,71.1,726.6,732.9,688.79,802.22,840.03,ProsusAI/finbert,allam-2-7b,READY,Bull Call Spread,2027-02-19,1,BTO 725C / STO 730C @ <=$2.43,243,257,1.11,spread >=$3.97 or <=$1.21; stock stop $688.79 or target $730.00
+3,NVDA,BEAR,SHORT,69.8,135.91,133.99,147.45,112.83,101.29,ProsusAI/finbert,allam-2-7b,READY,Bear Put Spread,2027-02-19,1,BTO 135P / STO 130P @ <=$2.30,230,270,0.67,spread >=$3.92 or <=$1.15; stock stop $147.44 or target $130.00
+4,MSFT,BEAR,SHORT,62.8,459.73,456.08,481.61,415.97,394.09,ProsusAI/finbert,allam-2-7b,READY,Bear Put Spread,2027-02-19,1,BTO 460P / STO 455P @ <=$2.25,225,275,0.92,spread >=$3.90 or <=$1.12; stock stop $481.62 or target $455.00
+5,JPM,BEAR,SHORT,62.5,305.11,303.41,315.31,284.71,274.51,ProsusAI/finbert,allam-2-7b,WIDE_BA(15%),,,,,,,,

@@ -1,0 +1,26 @@
+rank,ticker,side,bias,confidence_score,conviction,bull_score,bear_score,price,trigger,stop_loss,target_1,target_2,suggested_shares,news_code,sentiment,sentiment_model,research_model_used,rsi14,rel_vol,atr14,ema20,ema50,headline_1,ai_research
+1,AMZN,BULL,LONG,74.0,7,74.0,23.0,270.39,272.05,260.44,290.29,300.24,25,MIXED,1 Positive / 4 Neutral / 0 Negative,ProsusAI/finbert,allam-2-7b,60.58,0.1,6.63,258.76,257.2,Major US grid provider warns of power outages to come: What to know,"[allam-2-7b] Research Note for AMZN:
+
+1. Catalyst/News: Major US grid provider warns of power outages to come, highlighting potential demand for Amazon's e-commerce services and cloud infrastructure offerings.
+2. Technical Setup: EMA20 (20-day moving average) at $258.76, EMA50 (50-day moving average) at $257.2, and RSI (Relative Strength Index) at 60.58, indicating a positive trend but potential for consolidation or slight decline.
+3. Key Risk: Relative Volatility (RelVol) at 0.1x, suggesting low volatility, but potential for increased volatility if the power outage situation worsens or other significant news emerges."
+2,META,BULL,LONG,71.1,7,71.1,20.1,726.6,732.9,688.79,802.22,840.03,6,MIXED,1 Positive / 3 Neutral / 1 Negative,ProsusAI/finbert,allam-2-7b,67.42,0.11,25.21,669.82,664.28,Big Tech's AI spending kept growing this year: Chart,"[allam-2-7b] Research Note for META (LONG):
+
+1. Catalyst/News: Big Tech's AI spending growth, potential Santa Claus Rally in 2026, and ranking as a top ""Magnificent Seven"" stock for 2027.
+2. Technical Setup: Stable indicators, including EMA20 (669.82), EMA50 (664.28), and RSI (67.42), with a Trigger price of $732.9 and Stop loss of $688.79.
+3. Key Risk: Relatively high Volatility (0.11x) and ATR (25.21), as well as a Neutral sentiment among analysts (1 Positive, 3 Neutral, 1 Negative). Option Plan: Bull Call Spread (BTO 725C / STO 730C) with a cost of <= $2.43 per contract, expiring on 2027-02-19."
+3,NVDA,BEAR,SHORT,69.8,7,28.8,69.8,135.91,133.99,147.45,112.83,101.29,21,BEARISH,0 Positive / 2 Neutral / 3 Negative,ProsusAI/finbert,allam-2-7b,42.78,0.18,7.69,140.56,163.8,Could 2026 be the year for a Santa Claus Rally?,"[allam-2-7b] Research Note: NVDA (SHORT)
+
+1. Catalyst/News: Recent headlines highlight potential Santa Claus Rally in 2026, chip stock market pause, and Nvidia's stock decline due to export bill sent to Trump's desk.
+2. Technical Setup: NVDA price at $135.91, Trigger at $133.99, Stop at $147.45, Targets at $112.83 (T1) and $101.29 (T2), EMA20 at $140.56, EMA50 at $163.8, RSI at 42.78, RelVol at 0.18x, ATR at $7.69.
+3. Key Risk: Sentiment (0 Positive, 2 Neutral, 3 Negative), Option Plan: Bear Put Spread (BTO 135P / STO 130P @ <=$2.30 exp 2027-02"
+4,MSFT,BEAR,SHORT,62.8,6,43.8,62.8,459.73,456.08,481.61,415.97,394.09,11,MIXED,1 Positive / 2 Neutral / 2 Negative,ProsusAI/finbert,allam-2-7b,46.6,0.08,14.59,460.35,483.01,Big Tech's AI spending kept growing this year: Chart,"[allam-2-7b] Research Note for MSFT:
+
+1. Catalyst/News: Big Tech's AI spending growth and Cloudflare's impressive performance, signaling continued reliance on technology giants like Microsoft.
+2. Technical Setup: MSFT has a Trigger price of $456.08, with support at $415.97 (T1) and $394.09 (T2), while resistance lies at $460.35 (EMA20) and $483.01 (EMA50). RSI (46.6) indicates a neutral to slightly bearish sentiment.
+3. Key Risk: Lower-than-average volatility (0.08x) and potential for sentiment to shift positively, leading to price appreciation. Option Plan: Bear Put Spread (BTO 460P / STO 455P) with an expiration of 2027-02-19 and a recommended quantity of 1."
+5,JPM,BEAR,SHORT,62.5,6,33.5,62.5,305.11,303.41,315.31,284.71,274.51,24,MIXED,1 Positive / 2 Neutral / 2 Negative,ProsusAI/finbert,allam-2-7b,41.75,0.05,6.8,309.44,320.23,JPMorgan Chase (JPM) Stock Still Looks Reasonable Despite Its 119% Run,"[allam-2-7b] Research Note for JPM (SHORT):
+
+1. Catalyst/News: Headlines highlight JPMorgan Chase's reasonable valuation and potential impact on competitors like Capital One. Additionally, discussion on easy-access savings accounts and 10% card rate cap.
+2. Technical Setup: Price $305.11, Trigger $303.41, Stop $315.31, Targets T1 $284.71, T2 $274.51, EMA20 $309.44, EMA50 $320.23, RSI 41.75, RelVol 0.05x, ATR $6.8
+3. Key Risk: Sentiment is mixed with 1 Positive, 2 Neutral, and 2 Negative opinions. Option Plan: None, expiration None, quantity None."

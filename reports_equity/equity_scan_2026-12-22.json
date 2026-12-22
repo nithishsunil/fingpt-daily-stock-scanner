@@ -1,0 +1,269 @@
+[
+  {
+    "ticker": "AMZN",
+    "direction": "bull",
+    "side": "BULL",
+    "confidence_score": 74.0,
+    "conviction": 7,
+    "bull_score": 74.0,
+    "bear_score": 23.0,
+    "bias": "LONG",
+    "price": 270.39,
+    "trigger": 272.05,
+    "entry": 270.39,
+    "stop_loss": 260.44,
+    "target_1": 290.29,
+    "target_2": 300.24,
+    "risk_reward": "1:2 / 1:3",
+    "suggested_shares": 25,
+    "technicals": {
+      "price": 270.39,
+      "prev_close": 269.62,
+      "ema20": 258.76,
+      "ema50": 257.2,
+      "rsi14": 60.58,
+      "macd": 1.922,
+      "macd_signal": 0.206,
+      "atr14": 6.63,
+      "avg_vol20": 43730755,
+      "rel_vol": 0.1,
+      "rv20": 0.3054
+    },
+    "sentiment": "1 Positive / 4 Neutral / 0 Negative",
+    "sentiment_model": "ProsusAI/finbert",
+    "news_code": "MIXED",
+    "headlines": [
+      "Major US grid provider warns of power outages to come: What to know",
+      "Big Tech's AI spending kept growing this year: Chart",
+      "Amazon's nuclear deal lights up Vistra and X-Energy stocks"
+    ],
+    "reasons": [
+      "Sentiment (finbert (ProsusAI/finbert)): 1 Positive / 4 Neutral / 0 Negative (18.0/30)",
+      "Price above 20 EMA",
+      "20 EMA > 50 EMA (bullish trend)",
+      "MACD above Signal line",
+      "Constructive bull RSI (60.58)"
+    ],
+    "ai_research": "[allam-2-7b] Research Note for AMZN:\n\n1. Catalyst/News: Major US grid provider warns of power outages to come, highlighting potential demand for Amazon's e-commerce services and cloud infrastructure offerings.\n2. Technical Setup: EMA20 (20-day moving average) at $258.76, EMA50 (50-day moving average) at $257.2, and RSI (Relative Strength Index) at 60.58, indicating a positive trend but potential for consolidation or slight decline.\n3. Key Risk: Relative Volatility (RelVol) at 0.1x, suggesting low volatility, but potential for increased volatility if the power outage situation worsens or other significant news emerges.",
+    "research_model_used": "allam-2-7b",
+    "research_models_attempted": [
+      "allam-2-7b",
+      "meta-llama/llama-prompt-guard-2-22m",
+      "canopylabs/orpheus-v1-english",
+      "canopylabs/orpheus-arabic-saudi"
+    ]
+  },
+  {
+    "ticker": "META",
+    "direction": "bull",
+    "side": "BULL",
+    "confidence_score": 71.1,
+    "conviction": 7,
+    "bull_score": 71.1,
+    "bear_score": 20.1,
+    "bias": "LONG",
+    "price": 726.6,
+    "trigger": 732.9,
+    "entry": 726.6,
+    "stop_loss": 688.79,
+    "target_1": 802.22,
+    "target_2": 840.03,
+    "risk_reward": "1:2 / 1:3",
+    "suggested_shares": 6,
+    "technicals": {
+      "price": 726.6,
+      "prev_close": 722.49,
+      "ema20": 669.82,
+      "ema50": 664.28,
+      "rsi14": 67.42,
+      "macd": 20.5,
+      "macd_signal": 10.695,
+      "atr14": 25.21,
+      "avg_vol20": 15313945,
+      "rel_vol": 0.11,
+      "rv20": 0.3914
+    },
+    "sentiment": "1 Positive / 3 Neutral / 1 Negative",
+    "sentiment_model": "ProsusAI/finbert",
+    "news_code": "MIXED",
+    "headlines": [
+      "Big Tech's AI spending kept growing this year: Chart",
+      "Could 2026 be the year for a Santa Claus Rally?",
+      "Ranking the Best \"Magnificent Seven\" Stocks to Buy for 2027. Here's My No. 4."
+    ],
+    "reasons": [
+      "Sentiment (finbert (ProsusAI/finbert)): 1 Positive / 3 Neutral / 1 Negative (15.0/30)",
+      "Price above 20 EMA",
+      "20 EMA > 50 EMA (bullish trend)",
+      "MACD above Signal line",
+      "Constructive bull RSI (67.42)"
+    ],
+    "ai_research": "[allam-2-7b] Research Note for META (LONG):\n\n1. Catalyst/News: Big Tech's AI spending growth, potential Santa Claus Rally in 2026, and ranking as a top \"Magnificent Seven\" stock for 2027.\n2. Technical Setup: Stable indicators, including EMA20 (669.82), EMA50 (664.28), and RSI (67.42), with a Trigger price of $732.9 and Stop loss of $688.79.\n3. Key Risk: Relatively high Volatility (0.11x) and ATR (25.21), as well as a Neutral sentiment among analysts (1 Positive, 3 Neutral, 1 Negative). Option Plan: Bull Call Spread (BTO 725C / STO 730C) with a cost of <= $2.43 per contract, expiring on 2027-02-19.",
+    "research_model_used": "allam-2-7b",
+    "research_models_attempted": [
+      "allam-2-7b",
+      "meta-llama/llama-prompt-guard-2-22m",
+      "canopylabs/orpheus-v1-english",
+      "canopylabs/orpheus-arabic-saudi"
+    ]
+  },
+  {
+    "ticker": "NVDA",
+    "direction": "bear",
+    "side": "BEAR",
+    "confidence_score": 69.8,
+    "conviction": 7,
+    "bull_score": 28.8,
+    "bear_score": 69.8,
+    "bias": "SHORT",
+    "price": 135.91,
+    "trigger": 133.99,
+    "entry": 135.91,
+    "stop_loss": 147.45,
+    "target_1": 112.83,
+    "target_2": 101.29,
+    "risk_reward": "1:2 / 1:3",
+    "suggested_shares": 21,
+    "technicals": {
+      "price": 135.91,
+      "prev_close": 141.44,
+      "ema20": 140.56,
+      "ema50": 163.8,
+      "rsi14": 42.78,
+      "macd": -9.823,
+      "macd_signal": -12.837,
+      "atr14": 7.69,
+      "avg_vol20": 313567970,
+      "rel_vol": 0.18,
+      "rv20": 0.7092
+    },
+    "sentiment": "0 Positive / 2 Neutral / 3 Negative",
+    "sentiment_model": "ProsusAI/finbert",
+    "news_code": "BEARISH",
+    "headlines": [
+      "Could 2026 be the year for a Santa Claus Rally?",
+      "Stock market today: Dow, S&P 500, and Nasdaq slip as chip stock rally pauses",
+      "Nvidia stock sinks, leading the chip sector lower as export bill heads to Trump's desk"
+    ],
+    "reasons": [
+      "Sentiment (finbert (ProsusAI/finbert)): 0 Positive / 2 Neutral / 3 Negative (24.0/30)",
+      "Price below 20 EMA",
+      "20 EMA < 50 EMA (bearish trend)",
+      "Constructive bear RSI (42.78)"
+    ],
+    "ai_research": "[allam-2-7b] Research Note: NVDA (SHORT)\n\n1. Catalyst/News: Recent headlines highlight potential Santa Claus Rally in 2026, chip stock market pause, and Nvidia's stock decline due to export bill sent to Trump's desk.\n2. Technical Setup: NVDA price at $135.91, Trigger at $133.99, Stop at $147.45, Targets at $112.83 (T1) and $101.29 (T2), EMA20 at $140.56, EMA50 at $163.8, RSI at 42.78, RelVol at 0.18x, ATR at $7.69.\n3. Key Risk: Sentiment (0 Positive, 2 Neutral, 3 Negative), Option Plan: Bear Put Spread (BTO 135P / STO 130P @ <=$2.30 exp 2027-02",
+    "research_model_used": "allam-2-7b",
+    "research_models_attempted": [
+      "allam-2-7b",
+      "meta-llama/llama-prompt-guard-2-22m",
+      "canopylabs/orpheus-v1-english",
+      "canopylabs/orpheus-arabic-saudi"
+    ]
+  },
+  {
+    "ticker": "MSFT",
+    "direction": "bear",
+    "side": "BEAR",
+    "confidence_score": 62.8,
+    "conviction": 6,
+    "bull_score": 43.8,
+    "bear_score": 62.8,
+    "bias": "SHORT",
+    "price": 459.73,
+    "trigger": 456.08,
+    "entry": 459.73,
+    "stop_loss": 481.61,
+    "target_1": 415.97,
+    "target_2": 394.09,
+    "risk_reward": "1:2 / 1:3",
+    "suggested_shares": 11,
+    "technicals": {
+      "price": 459.73,
+      "prev_close": 458.76,
+      "ema20": 460.35,
+      "ema50": 483.01,
+      "rsi14": 46.6,
+      "macd": -15.251,
+      "macd_signal": -17.843,
+      "atr14": 14.59,
+      "avg_vol20": 29214245,
+      "rel_vol": 0.08,
+      "rv20": 0.3804
+    },
+    "sentiment": "1 Positive / 2 Neutral / 2 Negative",
+    "sentiment_model": "ProsusAI/finbert",
+    "news_code": "MIXED",
+    "headlines": [
+      "Big Tech's AI spending kept growing this year: Chart",
+      "Cloudflare Stock Has Doubled in 2026 and Is $2 From $400. Time to Take Profits?",
+      "Ranking the Best \"Magnificent Seven\" Stocks to Buy for 2027. Here's My No. 5."
+    ],
+    "reasons": [
+      "Sentiment (finbert (ProsusAI/finbert)): 1 Positive / 2 Neutral / 2 Negative (18.0/30)",
+      "Price below 20 EMA",
+      "20 EMA < 50 EMA (bearish trend)",
+      "Constructive bear RSI (46.6)"
+    ],
+    "ai_research": "[allam-2-7b] Research Note for MSFT:\n\n1. Catalyst/News: Big Tech's AI spending growth and Cloudflare's impressive performance, signaling continued reliance on technology giants like Microsoft.\n2. Technical Setup: MSFT has a Trigger price of $456.08, with support at $415.97 (T1) and $394.09 (T2), while resistance lies at $460.35 (EMA20) and $483.01 (EMA50). RSI (46.6) indicates a neutral to slightly bearish sentiment.\n3. Key Risk: Lower-than-average volatility (0.08x) and potential for sentiment to shift positively, leading to price appreciation. Option Plan: Bear Put Spread (BTO 460P / STO 455P) with an expiration of 2027-02-19 and a recommended quantity of 1.",
+    "research_model_used": "allam-2-7b",
+    "research_models_attempted": [
+      "allam-2-7b",
+      "meta-llama/llama-prompt-guard-2-22m",
+      "canopylabs/orpheus-v1-english",
+      "canopylabs/orpheus-arabic-saudi"
+    ]
+  },
+  {
+    "ticker": "JPM",
+    "direction": "bear",
+    "side": "BEAR",
+    "confidence_score": 62.5,
+    "conviction": 6,
+    "bull_score": 33.5,
+    "bear_score": 62.5,
+    "bias": "SHORT",
+    "price": 305.11,
+    "trigger": 303.41,
+    "entry": 305.11,
+    "stop_loss": 315.31,
+    "target_1": 284.71,
+    "target_2": 274.51,
+    "risk_reward": "1:2 / 1:3",
+    "suggested_shares": 24,
+    "technicals": {
+      "price": 305.11,
+      "prev_close": 305.93,
+      "ema20": 309.44,
+      "ema50": 320.23,
+      "rsi14": 41.75,
+      "macd": -7.4,
+      "macd_signal": -7.773,
+      "atr14": 6.8,
+      "avg_vol20": 8650175,
+      "rel_vol": 0.05,
+      "rv20": 0.2271
+    },
+    "sentiment": "1 Positive / 2 Neutral / 2 Negative",
+    "sentiment_model": "ProsusAI/finbert",
+    "news_code": "MIXED",
+    "headlines": [
+      "JPMorgan Chase (JPM) Stock Still Looks Reasonable Despite Its 119% Run",
+      "10% Card Rate Cap Would Hit Capital One Most",
+      "Best easy-access savings accounts \u2013 earn up to 4.75%"
+    ],
+    "reasons": [
+      "Sentiment (finbert (ProsusAI/finbert)): 1 Positive / 2 Neutral / 2 Negative (18.0/30)",
+      "Price below 20 EMA",
+      "20 EMA < 50 EMA (bearish trend)",
+      "Constructive bear RSI (41.75)"
+    ],
+    "ai_research": "[allam-2-7b] Research Note for JPM (SHORT):\n\n1. Catalyst/News: Headlines highlight JPMorgan Chase's reasonable valuation and potential impact on competitors like Capital One. Additionally, discussion on easy-access savings accounts and 10% card rate cap.\n2. Technical Setup: Price $305.11, Trigger $303.41, Stop $315.31, Targets T1 $284.71, T2 $274.51, EMA20 $309.44, EMA50 $320.23, RSI 41.75, RelVol 0.05x, ATR $6.8\n3. Key Risk: Sentiment is mixed with 1 Positive, 2 Neutral, and 2 Negative opinions. Option Plan: None, expiration None, quantity None.",
+    "research_model_used": "allam-2-7b",
+    "research_models_attempted": [
+      "allam-2-7b",
+      "meta-llama/llama-prompt-guard-2-22m",
+      "canopylabs/orpheus-v1-english",
+      "canopylabs/orpheus-arabic-saudi"
+    ]
+  }
+]
