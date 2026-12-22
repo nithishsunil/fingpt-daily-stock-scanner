@@ -1,26 +1,20 @@
 rank,ticker,side,bias,confidence_score,conviction,bull_score,bear_score,price,trigger,stop_loss,target_1,target_2,suggested_shares,news_code,sentiment,sentiment_model,research_model_used,rsi14,rel_vol,atr14,ema20,ema50,headline_1,ai_research
-1,AMZN,BULL,LONG,74.0,7,74.0,23.0,270.39,272.05,260.44,290.29,300.24,25,MIXED,1 Positive / 4 Neutral / 0 Negative,ProsusAI/finbert,allam-2-7b,60.58,0.1,6.63,258.76,257.2,Major US grid provider warns of power outages to come: What to know,"[allam-2-7b] Research Note for AMZN:
+1,AMZN,BULL,LONG,77.7,8,77.7,26.7,272.25,273.92,262.21,292.33,302.37,24,MIXED,2 Positive / 2 Neutral / 1 Negative,ProsusAI/finbert,openai/gpt-oss-safeguard-20b,61.79,0.47,6.69,258.93,257.28,"Majority of investors see an AI capex cliff by 2028, Barclays survey shows","[openai/gpt-oss-safeguard-20b] **AMZN – Long (Score 77.7/100)**  
 
-1. Catalyst/News: Major US grid provider warns of power outages to come, highlighting potential demand for Amazon's e-commerce services and cloud infrastructure offerings.
-2. Technical Setup: EMA20 (20-day moving average) at $258.76, EMA50 (50-day moving average) at $257.2, and RSI (Relative Strength Index) at 60.58, indicating a positive trend but potential for consolidation or slight decline.
-3. Key Risk: Relative Volatility (RelVol) at 0.1x, suggesting low volatility, but potential for increased volatility if the power outage situation worsens or other significant news emerges."
-2,META,BULL,LONG,71.1,7,71.1,20.1,726.6,732.9,688.79,802.22,840.03,6,MIXED,1 Positive / 3 Neutral / 1 Negative,ProsusAI/finbert,allam-2-7b,67.42,0.11,25.21,669.82,664.28,Big Tech's AI spending kept growing this year: Chart,"[allam-2-7b] Research Note for META (LONG):
+- **Catalyst/News** – AI‑related capital‑expenditure is projected to hit a “cliff” by 2028 (Barclays survey), yet Big Tech’s AI spend has continued to rise this year. A major U.S. grid"
+2,AVGO,BULL,LONG,71.1,7,71.1,32.1,389.02,393.66,361.16,444.74,472.6,8,MIXED,1 Positive / 2 Neutral / 2 Negative,ProsusAI/finbert,deterministic-fallback (canopylabs/orpheus-v1-english: HTTP 400),64.15,0.41,18.57,352.6,343.88,Nvidia stock sinks as S&P cuts chip giant's credit rating,"[LLM fallback (canopylabs/orpheus-v1-english: HTTP 400)] Bias LONG (71.1/100). Catalyst & News: 1 Positive / 2 Neutral / 2 Negative across recent headlines (Nvidia stock sinks as S&P cuts chip giant's credit rating; What You Really Own In The HACK Cybersecurity ETF; Broadcom Stock Gets Buy Upgrade on Custom AI Chip Potential). Technicals: Price $389.02 vs EMA20 $352.6 / EMA50 $343.88, RSI 64.15, MACD 15.239/7.163, RelVol 0.41x. Risk Plan: Stop $361.16 (1.5x ATR $18.57), T1 $444.74, T2 $472.6. Option Plan: None (None, exp None, qty None, max loss $None)."
+3,BAC,BEAR,SHORT,68.4,7,33.4,68.4,46.53,46.26,48.15,43.29,41.67,154,BEARISH,0 Positive / 3 Neutral / 2 Negative,ProsusAI/finbert,openai/gpt-oss-safeguard-20b,44.99,0.34,1.08,46.69,48.66,"Fed Gives JPMorgan, BofA Unexpected Capital Reprieve","[openai/gpt-oss-safeguard-20b] **BAC – Short Thesis (Score 68.4/100)**  
 
-1. Catalyst/News: Big Tech's AI spending growth, potential Santa Claus Rally in 2026, and ranking as a top ""Magnificent Seven"" stock for 2027.
-2. Technical Setup: Stable indicators, including EMA20 (669.82), EMA50 (664.28), and RSI (67.42), with a Trigger price of $732.9 and Stop loss of $688.79.
-3. Key Risk: Relatively high Volatility (0.11x) and ATR (25.21), as well as a Neutral sentiment among analysts (1 Positive, 3 Neutral, 1 Negative). Option Plan: Bull Call Spread (BTO 725C / STO 730C) with a cost of <= $2.43 per contract, expiring on 2027-02-19."
-3,NVDA,BEAR,SHORT,69.8,7,28.8,69.8,135.91,133.99,147.45,112.83,101.29,21,BEARISH,0 Positive / 2 Neutral / 3 Negative,ProsusAI/finbert,allam-2-7b,42.78,0.18,7.69,140.56,163.8,Could 2026 be the year for a Santa Claus Rally?,"[allam-2-7b] Research Note: NVDA (SHORT)
+- **Catalyst / News** – Fed’s unexpected capital reprieve for JPM & BofA, yet BofA still trails rivals with a $82 NYT target; Moynihan signals Congress may tighten bank oversight.  
+- **Technical Setup** – Current price ($46.53) sits just below EMA20 ($46.69) and EMA50 ($48.66), RSI near 45"
+4,GOOGL,BULL,LONG,67.8,7,67.8,44.8,289.61,291.76,276.7,315.43,328.34,19,BULLISH,2 Positive / 3 Neutral / 0 Negative,ProsusAI/finbert,openai/gpt-oss-20b,52.7,0.38,8.61,281.72,294.78,"Anthropic's internal controls weren't enough to catch rogue AI agents, report says","[openai/gpt-oss-20b] **GOOGL (LONG, score 67.8/100)**  
+- **Catalyst/News:**  
+  - Anthropic’s report on rogue AI agents highlights broader AI governance concerns, potentially boosting demand for Google’s AI infrastructure and security solutions.  
+  - JPMorgan’s 2027 top‑pick list includes Google, reinforcing long‑term upside expectations.  
+  - Ongoing debate over Google’s $200 B AI bill may create short‑term volatility but signals continued AI investment.  
 
-1. Catalyst/News: Recent headlines highlight potential Santa Claus Rally in 2026, chip stock market pause, and Nvidia's stock decline due to export bill sent to Trump's desk.
-2. Technical Setup: NVDA price at $135.91, Trigger at $133.99, Stop at $147.45, Targets at $112.83 (T1) and $101.29 (T2), EMA20 at $140.56, EMA50 at $163.8, RSI at 42.78, RelVol at 0.18x, ATR at $7.69.
-3. Key Risk: Sentiment (0 Positive, 2 Neutral, 3 Negative), Option Plan: Bear Put Spread (BTO 135P / STO 130P @ <=$2.30 exp 2027-02"
-4,MSFT,BEAR,SHORT,62.8,6,43.8,62.8,459.73,456.08,481.61,415.97,394.09,11,MIXED,1 Positive / 2 Neutral / 2 Negative,ProsusAI/finbert,allam-2-7b,46.6,0.08,14.59,460.35,483.01,Big Tech's AI spending kept growing this year: Chart,"[allam-2-7b] Research Note for MSFT:
-
-1. Catalyst/News: Big Tech's AI spending growth and Cloudflare's impressive performance, signaling continued reliance on technology giants like Microsoft.
-2. Technical Setup: MSFT has a Trigger price of $456.08, with support at $415.97 (T1) and $394.09 (T2), while resistance lies at $460.35 (EMA20) and $483.01 (EMA50). RSI (46.6) indicates a neutral to slightly bearish sentiment.
-3. Key Risk: Lower-than-average volatility (0.08x) and potential for sentiment to shift positively, leading to price appreciation. Option Plan: Bear Put Spread (BTO 460P / STO 455P) with an expiration of 2027-02-19 and a recommended quantity of 1."
-5,JPM,BEAR,SHORT,62.5,6,33.5,62.5,305.11,303.41,315.31,284.71,274.51,24,MIXED,1 Positive / 2 Neutral / 2 Negative,ProsusAI/finbert,allam-2-7b,41.75,0.05,6.8,309.44,320.23,JPMorgan Chase (JPM) Stock Still Looks Reasonable Despite Its 119% Run,"[allam-2-7b] Research Note for JPM (SHORT):
-
-1. Catalyst/News: Headlines highlight JPMorgan Chase's reasonable valuation and potential impact on competitors like Capital One. Additionally, discussion on easy-access savings accounts and 10% card rate cap.
-2. Technical Setup: Price $305.11, Trigger $303.41, Stop $315.31, Targets T1 $284.71, T2 $274.51, EMA20 $309.44, EMA50 $320.23, RSI 41.75, RelVol 0.05x, ATR $6.8
-3. Key Risk: Sentiment is mixed with 1 Positive, 2 Neutral, and 2 Negative opinions. Option Plan: None, expiration None, quantity None."
+- **Technical Setup:**  
+  - Current price $289.61 sits just below EMA20 ($281.72) and near EMA50 ($294.78), indicating a short‑term bullish bias.  
+  - RSI 52.7 (neutral) and low relative volume (0.38x) suggest no immediate over‑extension.  
+  - Bull call spread (BTO 290C / STO 295C"
+5,NVDA,BEAR,SHORT,67.2,7,38.2,67.2,134.9,132.98,146.44,111.82,100.28,21,MIXED,1 Positive / 2 Neutral / 2 Negative,ProsusAI/finbert,deterministic-fallback (canopylabs/orpheus-v1-english: HTTP 400),42.24,0.52,7.69,140.47,163.76,2026 laid bare the race between the US and China for AI dominance,"[LLM fallback (canopylabs/orpheus-v1-english: HTTP 400)] Bias SHORT (67.2/100). Catalyst & News: 1 Positive / 2 Neutral / 2 Negative across recent headlines (2026 laid bare the race between the US and China for AI dominance; Market sell-off, US Chip export controls spark backlash, AI build-out peaks and valleys; Mohamed El-Erian has a warning for Jensen Huang as the Nvidia CEO returns to the spotlight). Technicals: Price $134.9 vs EMA20 $140.47 / EMA50 $163.76, RSI 42.24, MACD -9.904/-12.853, RelVol 0.52x. Risk Plan: Stop $146.44 (1.5x ATR $7.69), T1 $111.82, T2 $100.28. Option Plan: Bear Put Spread (BTO 135P / STO 130P @ <=$2.23, exp 2027-02-19, qty 1, max loss $223)."

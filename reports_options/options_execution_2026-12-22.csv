@@ -1,6 +1,6 @@
 rank,ticker,side,bias,confidence_score,stock_price,trigger,stop_loss,target_1,target_2,sentiment_model,research_model_used,option_status,strategy,expiry,qty,option_entry,max_loss,max_profit,iv_rv,exit_rule
-1,AMZN,BULL,LONG,74.0,270.39,272.05,260.44,290.29,300.24,ProsusAI/finbert,allam-2-7b,DEBIT(2.50/5),,,,,,,,
-2,META,BULL,LONG,71.1,726.6,732.9,688.79,802.22,840.03,ProsusAI/finbert,allam-2-7b,READY,Bull Call Spread,2027-02-19,1,BTO 725C / STO 730C @ <=$2.43,243,257,1.11,spread >=$3.97 or <=$1.21; stock stop $688.79 or target $730.00
-3,NVDA,BEAR,SHORT,69.8,135.91,133.99,147.45,112.83,101.29,ProsusAI/finbert,allam-2-7b,READY,Bear Put Spread,2027-02-19,1,BTO 135P / STO 130P @ <=$2.30,230,270,0.67,spread >=$3.92 or <=$1.15; stock stop $147.44 or target $130.00
-4,MSFT,BEAR,SHORT,62.8,459.73,456.08,481.61,415.97,394.09,ProsusAI/finbert,allam-2-7b,READY,Bear Put Spread,2027-02-19,1,BTO 460P / STO 455P @ <=$2.25,225,275,0.92,spread >=$3.90 or <=$1.12; stock stop $481.62 or target $455.00
-5,JPM,BEAR,SHORT,62.5,305.11,303.41,315.31,284.71,274.51,ProsusAI/finbert,allam-2-7b,WIDE_BA(15%),,,,,,,,
+1,AMZN,BULL,LONG,77.7,272.25,273.92,262.21,292.33,302.37,ProsusAI/finbert,openai/gpt-oss-safeguard-20b,DEBIT(2.58/5),,,,,,,,
+2,AVGO,BULL,LONG,71.1,389.02,393.66,361.16,444.74,472.6,ProsusAI/finbert,deterministic-fallback (canopylabs/orpheus-v1-english: HTTP 400),OVER_BUDGET($493),,,,,,,,
+3,BAC,BEAR,SHORT,68.4,46.53,46.26,48.15,43.29,41.67,ProsusAI/finbert,openai/gpt-oss-safeguard-20b,READY,Bear Put Spread,2027-02-19,2,BTO 47.5P / STO 45P @ <=$1.11,222,278,1.25,spread >=$1.94 or <=$0.55; stock stop $48.15 or target $45.00
+4,GOOGL,BULL,LONG,67.8,289.61,291.76,276.7,315.43,328.34,ProsusAI/finbert,openai/gpt-oss-20b,READY,Bull Call Spread,2027-02-19,1,BTO 290C / STO 295C @ <=$2.38,238,262,0.98,spread >=$3.95 or <=$1.19; stock stop $276.69 or target $295.00
+5,NVDA,BEAR,SHORT,67.2,134.9,132.98,146.44,111.82,100.28,ProsusAI/finbert,deterministic-fallback (canopylabs/orpheus-v1-english: HTTP 400),READY,Bear Put Spread,2027-02-19,1,BTO 135P / STO 130P @ <=$2.23,223,277,0.66,spread >=$3.89 or <=$1.11; stock stop $146.44 or target $130.00
