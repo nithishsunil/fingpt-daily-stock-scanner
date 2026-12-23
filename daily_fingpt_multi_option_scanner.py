@@ -9,6 +9,7 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 from typing import Dict, List, Optional, Tuple
+from zoneinfo import ZoneInfo
 
 import numpy as np
 import pandas as pd
@@ -49,6 +50,14 @@ PREFERRED_LLM_CANDIDATES = [
     "gpt-4o-mini",
 ]
 OPTION_WIDTHS = [1.0, 2.0, 2.5, 5.0, 7.5, 10.0, 15.0, 20.0, 25.0]
+
+ET_TZ = ZoneInfo("America/New_York")
+PT_TZ = ZoneInfo("America/Los_Angeles")
+REPORT_TZ = PT_TZ
+
+
+def _report_date() -> datetime.date:
+    return datetime.datetime.now(REPORT_TZ).date()
 
 
 def _num(val, default: float = 0.0) -> float:
@@ -367,7 +376,7 @@ def build_trade_plan(
 
 # ---------------- OPTION EXECUTION PLANNER ----------------
 def _choose_expiry(expirations: Tuple[str, ...]) -> Optional[str]:
-    today = datetime.date.today()
+    today = _report_date()
     candidates = []
     for exp in expirations:
         try:
@@ -675,10 +684,8 @@ def generate_ai_research(
 # ---------------- REPORTING (JSON, CSV, COMBINED TABLE HTML) ----------------
 def _format_run_timestamp() -> str:
     now_utc = datetime.datetime.now(datetime.timezone.utc)
-    et_offset = datetime.timezone(datetime.timedelta(hours=-5))
-    pt_offset = datetime.timezone(datetime.timedelta(hours=-8))
-    now_et = now_utc.astimezone(et_offset)
-    now_pt = now_utc.astimezone(pt_offset)
+    now_et = now_utc.astimezone(ET_TZ)
+    now_pt = now_utc.astimezone(PT_TZ)
     return f"Run {now_et.strftime('%Y-%m-%d %H:%M:%S')} ET ({now_pt.strftime('%H:%M:%S')} PT)"
 
 
@@ -711,7 +718,7 @@ def save_combined_html_report(
 ) -> Path:
     target_dir = Path(out_dir).resolve()
     target_dir.mkdir(parents=True, exist_ok=True)
-    date_str = datetime.date.today().isoformat()
+    date_str = _report_date().isoformat()
     run_label = _format_run_timestamp()
 
     ready_options = [
@@ -878,7 +885,7 @@ __ROWS__
 def save_equity_report(picks: List[Dict[str, object]], out_dir: str = EQUITY_REPORT_DIR) -> Tuple[Path, Path]:
     target_dir = Path(out_dir).resolve()
     target_dir.mkdir(parents=True, exist_ok=True)
-    date_str = datetime.date.today().isoformat()
+    date_str = _report_date().isoformat()
     equity_records = [
         {k: v for k, v in p.items() if k not in ("option_trade", "option_status")}
         for p in picks
@@ -953,7 +960,7 @@ def save_equity_report(picks: List[Dict[str, object]], out_dir: str = EQUITY_REP
 def save_options_report(picks: List[Dict[str, object]], out_dir: str = OPTIONS_REPORT_DIR) -> Tuple[Path, Path]:
     target_dir = Path(out_dir).resolve()
     target_dir.mkdir(parents=True, exist_ok=True)
-    date_str = datetime.date.today().isoformat()
+    date_str = _report_date().isoformat()
     option_records = []
     for p in picks:
         opt = p.get("option_trade")
