@@ -1,6 +1,6 @@
 rank,ticker,side,bias,confidence_score,stock_price,trigger,stop_loss,target_1,target_2,sentiment_model,research_model_used,option_status,strategy,expiry,qty,option_entry,max_loss,max_profit,iv_rv,exit_rule
-1,AMZN,BULL,LONG,74.0,270.39,272.05,260.44,290.29,300.24,ProsusAI/finbert,allam-2-7b,DEBIT(2.50/5),,,,,,,,
-2,META,BULL,LONG,71.1,726.6,732.9,688.79,802.22,840.03,ProsusAI/finbert,allam-2-7b,READY,Bull Call Spread,2027-02-19,1,BTO 725C / STO 730C @ <=$2.43,243,257,1.11,spread >=$3.97 or <=$1.21; stock stop $688.79 or target $730.00
-3,NVDA,BEAR,SHORT,69.8,135.91,133.99,147.45,112.83,101.29,ProsusAI/finbert,allam-2-7b,READY,Bear Put Spread,2027-02-19,1,BTO 135P / STO 130P @ <=$2.30,230,270,0.67,spread >=$3.92 or <=$1.15; stock stop $147.44 or target $130.00
-4,MSFT,BEAR,SHORT,62.8,459.73,456.08,481.61,415.97,394.09,ProsusAI/finbert,allam-2-7b,READY,Bear Put Spread,2027-02-19,1,BTO 460P / STO 455P @ <=$2.25,225,275,0.92,spread >=$3.90 or <=$1.12; stock stop $481.62 or target $455.00
-5,JPM,BEAR,SHORT,62.5,305.11,303.41,315.31,284.71,274.51,ProsusAI/finbert,allam-2-7b,WIDE_BA(15%),,,,,,,,
+1,META,BULL,LONG,81.9,722.49,728.97,683.62,800.23,839.1,ProsusAI/finbert,deterministic-fallback,DEBIT(2.65/5),,,,,,,,
+2,AMZN,BULL,LONG,76.3,269.62,271.35,259.24,290.38,300.76,ProsusAI/finbert,deterministic-fallback,DEBIT(2.73/5),,,,,,,,
+3,XOM,BEAR,SHORT,75.8,155.9,155.06,160.93,145.84,140.81,ProsusAI/finbert,deterministic-fallback,READY,Bear Put Spread,2027-02-19,1,BTO 155P / STO 150P @ <=$1.60,160,340,0.95,spread >=$3.64 or <=$0.80; stock stop $160.93 or target $150.00
+4,JPM,BEAR,SHORT,71.3,305.93,304.17,316.52,284.75,274.16,ProsusAI/finbert,deterministic-fallback,READY,Bear Put Spread,2027-02-19,1,BTO 305P / STO 300P @ <=$2.00,200,300,1.08,spread >=$3.80 or <=$1.00; stock stop $316.52 or target $300.00
+5,NFLX,BULL,LONG,68.6,63.07,63.58,60.04,69.13,72.16,ProsusAI/finbert,deterministic-fallback,READY,Bull Call Spread,2027-02-19,2,BTO 62.5C / STO 65C @ <=$1.20,240,260,1.55,spread >=$1.98 or <=$0.60; stock stop $60.04 or target $65.00
