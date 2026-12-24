@@ -68,8 +68,8 @@ jobs:
           TS_REFRESH_TOKEN: ${{ secrets.TS_REFRESH_TOKEN }}
           TS_SIM_ACCOUNT_ID: ${{ secrets.TS_SIM_ACCOUNT_ID }}
           TS_LIVE_ACCOUNT_ID: ${{ secrets.TS_LIVE_ACCOUNT_ID }}
-          TS_TRADE_TYPE: ${{ github.event.inputs.trade_type || vars.TS_TRADE_TYPE || secrets.TS_TRADE_TYPE }}
-          CONFIRM_LIVE: ${{ (github.event.inputs.trade_type || vars.TS_TRADE_TYPE || secrets.TS_TRADE_TYPE) == 'live' && 'YES' || 'NO' }}
+          TS_TRADE_TYPE: ${{ github.event.inputs.trade_type || vars.TS_TRADE_TYPE || secrets.TS_TRADE_TYPE || 'sim' }}
+          CONFIRM_LIVE: ${{ (github.event.inputs.trade_type || vars.TS_TRADE_TYPE || secrets.TS_TRADE_TYPE || 'sim') == 'live' && 'YES' || 'NO' }}
         run: |
           python auto_orders.py
 
@@ -102,7 +102,7 @@ jobs:
           TS_REFRESH_TOKEN: ${{ secrets.TS_REFRESH_TOKEN }}
           TS_SIM_ACCOUNT_ID: ${{ secrets.TS_SIM_ACCOUNT_ID }}
           TS_LIVE_ACCOUNT_ID: ${{ secrets.TS_LIVE_ACCOUNT_ID }}
-          CONFIRM_LIVE: ${{ (github.event.inputs.trade_type || vars.TS_TRADE_TYPE || secrets.TS_TRADE_TYPE) == 'live' && 'YES' || 'NO' }}
+          CONFIRM_LIVE: ${{ (github.event.inputs.trade_type || vars.TS_TRADE_TYPE || secrets.TS_TRADE_TYPE || 'sim') == 'live' && 'YES' || 'NO' }}
         run: python auto_orders.py --manage
       - name: Save state
         if: always()

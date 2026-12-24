@@ -35,7 +35,7 @@ MIN_AVG_VOL = int(os.getenv("MIN_AVG_VOL", "500000"))
 TOP_N = int(os.getenv("TOP_N", "5"))
 MARKET_FILTER = os.getenv("MARKET_FILTER", "1") == "1"  # trade only with the SPY trend
 BENCHMARK = "SPY"
-SCORE_VERSION = "2"  # bump when the scoring changes, so outcomes stay comparable
+SCORE_VERSION = "3"  # bump when the scoring changes, so outcomes stay comparable
 ACCOUNT_SIZE = float(os.getenv("ACCOUNT_SIZE", "25000"))
 RISK_PER_TRADE_PCT = float(os.getenv("RISK_PER_TRADE_PCT", "0.01"))
 
@@ -67,6 +67,8 @@ PREFERRED_LLM_CANDIDATES = [
 ]
 MAX_POSITION_PCT = float(os.getenv("MAX_POSITION_PCT", "0.20"))
 EARNINGS_BLOCK_DAYS = int(os.getenv("EARNINGS_BLOCK_DAYS", "7"))
+BLOCK_UNKNOWN_EARNINGS = os.getenv("BLOCK_UNKNOWN_EARNINGS", "1") == "1"
+HEADLINE_MAX_AGE_DAYS = float(os.getenv("HEADLINE_MAX_AGE_DAYS", "3"))
 OPTION_WIDTHS = [1.0, 2.0, 2.5, 5.0, 7.5, 10.0, 15.0, 20.0, 25.0]
 
 ET_TZ = ZoneInfo("America/New_York")
@@ -212,7 +214,7 @@ def download_history(tickers: List[str]) -> Dict[str, pd.DataFrame]:
         chunk = tickers[i:i + CHUNK_SIZE]
         try:
             data = yf.download(
-                chunk, period="3mo", interval="1d", progress=False,
+                chunk, period="1y", interval="1d", progress=False,
                 auto_adjust=True, group_by="ticker",
             )
         except Exception as exc:
@@ -295,16 +297,32 @@ def compute_technicals(df: pd.DataFrame) -> Dict[str, float]:
     }
 
 
+def _headline_time(item) -> Optional[float]:
+    if item.get("providerPublishTime"):
+        return _num(item["providerPublishTime"]) or None
+    content = item.get("content") or {}
+    text = content.get("pubDate") or content.get("displayTime")
+    try:
+        return datetime.datetime.fromisoformat(str(text).replace("Z", "+00:00")).timestamp()
+    except ValueError:
+        return None
+
+
 def fetch_headlines(ticker: str, max_items: int = 5) -> List[str]:
+    """Up to max_items headlines no older than HEADLINE_MAX_AGE_DAYS; undated ones are skipped."""
     try:
         items = yf.Ticker(ticker).news or []
     except Exception:
         return []
+    cutoff = time.time() - HEADLINE_MAX_AGE_DAYS * 86400
     headlines = []
-    for item in items[:max_items]:
-        title = item.get("title") or item.get("content", {}).get("title")
-        if title:
+    for item in items:
+        title = item.get("title") or (item.get("content") or {}).get("title")
+        published = _headline_time(item)
+        if title and published and published >= cutoff:
             headlines.append(str(title))
+        if len(headlines) >= max_items:
+            break
     return headlines
 
 
@@ -507,13 +525,13 @@ def build_trade_plan(
     atr_val = tech["atr14"] if tech["atr14"] > 0 else max(0.25, round(entry * 0.02, 2))
     risk_per_share = max(0.01, round(1.5 * atr_val, 2))
     trigger = round(entry + sign * (0.25 * atr_val), 2)
-    stop = round(trigger - sign * risk_per_share, 2)
-    target1 = round(trigger + sign * (2.0 * risk_per_share), 2)
-    target2 = round(trigger + sign * (3.0 * risk_per_share), 2)
+    stop = round(entry - sign * risk_per_share, 2)
+    target1 = round(entry + sign * (2.0 * risk_per_share), 2)
+    target2 = round(entry + sign * (3.0 * risk_per_share), 2)
     max_risk_dollars = ACCOUNT_SIZE * RISK_PER_TRADE_PCT
     shares = min(
         int(max_risk_dollars // risk_per_share),
-        int((ACCOUNT_SIZE * MAX_POSITION_PCT) // trigger),
+        int((ACCOUNT_SIZE * MAX_POSITION_PCT) // entry),
     )
     if bias == "WATCH":
         shares = 0
@@ -613,6 +631,9 @@ def build_option_plan(pick: Dict[str, object], budget: float) -> Tuple[Optional[
         if not expiry:
             return None, "NO_EXPIRY_28_80_DTE"
         earnings = _next_earnings(tk)
+        pick["earnings"] = earnings.isoformat() if earnings else "UNKNOWN"
+        if not earnings and BLOCK_UNKNOWN_EARNINGS:
+            return None, "EARNINGS_UNKNOWN"
         if earnings and (earnings - _report_date()).days <= EARNINGS_BLOCK_DAYS:
             return None, f"EARNINGS_SOON({earnings.isoformat()})"
         if not earnings:
@@ -641,8 +662,8 @@ def build_option_plan(pick: Dict[str, object], budget: float) -> Tuple[Optional[
     if iv_rv is None:
         return None, "IV_UNKNOWN"
 
-    stock_sl = round(price - sign * 1.5 * atr, 2)
-    stock_tp = round(price + sign * 3.0 * atr, 2)
+    stock_sl = float(pick["stop_loss"])
+    stock_tp = float(pick["target_1"])
 
     single_cost = long_mid * 100.0
     if price < 75.0 and iv_rv <= 1.2 and single_cost <= budget:
@@ -888,7 +909,7 @@ def generate_ai_research(
 # ---------------- REPORTING (same files and layout as scangoo_ai-v15.py) ----------------
 PICK_COLS = ["run", "ticker", "bias", "reason", "score", "news", "ai_conviction",
              "ai_reason", "strategy", "expiry", "qty", "entry", "exit", "max_loss",
-             "max_profit", "price", "iv_rv", "sector", "stop", "target"]
+             "max_profit", "price", "iv_rv", "sector", "stop", "target", "earnings"]
 REJ_COLS = PICK_COLS[:8]
 
 
@@ -1027,8 +1048,9 @@ def save_reports(
             "price": price,
             "level": p["trigger"],
             "sector": "",
-            "stop": round(price - sign * 1.5 * atr, 2),
-            "target": round(price + sign * 3.0 * atr, 2),
+            "earnings": p.get("earnings", ""),
+            "stop": p["stop_loss"],
+            "target": p["target_1"],
             "option_trade": "see below" if opt else p.get("option_status"),
         }
         rows.append(row)
@@ -1045,9 +1067,11 @@ def save_reports(
         ("picks", PICK_COLS, rows),
         ("rejected", REJ_COLS, [{**r, "run": stamp} for r in rejected]),
     ):
-        if not data:
-            continue
         csv_path = dated_path(f"{CSV_STEM}_{kind}.csv", day, OUTPUT_DIR)
+        if not data:
+            if kind != "picks" or not os.path.exists(csv_path):
+                continue
+            data = [{"run": stamp, "reason": "NO_PICKS"}]
         new = pd.DataFrame(data).reindex(columns=cols)
         if os.path.exists(csv_path):
             new = pd.concat([pd.read_csv(csv_path), new], ignore_index=True)
@@ -1107,8 +1131,8 @@ def update_outcomes(plans, picks, market: str, spy_price: Optional[float]) -> No
             "direction": p["direction"], "bias": p["bias"], "score": p["confidence_score"],
             "picked": int(p["ticker"] in picked), "strategy": opt.get("strategy", ""),
             "market": market, "price": p["price"],
-            "stop": round(p["price"] - sign * 1.5 * atr, 2),
-            "target": round(p["price"] + sign * 3.0 * atr, 2),
+            "stop": p["stop_loss"],
+            "target": p["target_1"],
             "spy_price": spy_price or "",
         })
 
@@ -1163,6 +1187,28 @@ def update_outcomes(plans, picks, market: str, spy_price: Optional[float]) -> No
     print(f"Outcome log: {path} ({len(rows)} rows)")
 
 
+def session_technicals(df: pd.DataFrame, now: datetime.datetime) -> Dict[str, float]:
+    """During market hours: indicators from completed days, live price, volume pro-rated.
+
+    The pro-rating is linear over 6.5 hours, so it is only approximate (volume is
+    heavier at the open and close). Early closes are not handled.
+    """
+    partial = _market_open(now) and df.index[-1].date() == now.date()
+    if not partial:
+        return compute_technicals(df)
+    tech = compute_technicals(df.iloc[:-1])
+    close = _series_1d(df, "Close").dropna()
+    volume = _series_1d(df, "Volume").dropna()
+    elapsed = (now.hour * 60 + now.minute - 570) / 390.0
+    expected = tech_avg = float(volume.iloc[-21:-1].mean())
+    expected *= min(1.0, max(0.1, elapsed))
+    tech["prev_close"] = tech["price"]
+    tech["price"] = round(float(close.iloc[-1]), 2)
+    tech["avg_vol20"] = int(tech_avg)
+    tech["rel_vol"] = round(float(volume.iloc[-1]) / expected, 2) if expected > 0 else 0.0
+    return tech
+
+
 def run_daily_scan(selection: str = UNIVERSE_SELECTION) -> None:
     universe = load_universe(selection)
     if not universe:
@@ -1186,7 +1232,7 @@ def run_daily_scan(selection: str = UNIVERSE_SELECTION) -> None:
     screened = []
     for ticker, df in frames.items():
         try:
-            tech = compute_technicals(df)
+            tech = session_technicals(df, datetime.datetime.now(ET_TZ))
             if tech["price"] < MIN_PRICE or tech["avg_vol20"] < MIN_AVG_VOL:
                 rejected.append({"ticker": ticker, "bias": "", "reason": "PRICE_OR_VOLUME"})
                 continue
@@ -1215,10 +1261,15 @@ def run_daily_scan(selection: str = UNIVERSE_SELECTION) -> None:
         for t, tech, hl in candidates
     ]
     plans.sort(key=lambda x: (x["bias"] != "WATCH", x["confidence_score"], x["technicals"]["rel_vol"]), reverse=True)
-    top_picks = plans[:TOP_N]
+    top_picks = [p for p in plans if p["bias"] != "WATCH"][:TOP_N]
+    chosen = {p["ticker"] for p in top_picks}
     rejected += [
-        {"ticker": p["ticker"], "bias": p["direction"], "reason": "MAX_PICKS", "score": p["confidence_score"]}
-        for p in plans[TOP_N:]
+        {
+            "ticker": p["ticker"], "bias": p["direction"], "score": p["confidence_score"],
+            "reason": "MARKET_FILTER" if p.get("market_filtered")
+            else "WATCH" if p["bias"] == "WATCH" else "MAX_PICKS",
+        }
+        for p in plans if p["ticker"] not in chosen
     ]
     rejected += [{"ticker": t, "bias": "", "reason": "BELOW_SHORTLIST"} for t, _ in screened[HEADLINE_SHORTLIST:]]
 
