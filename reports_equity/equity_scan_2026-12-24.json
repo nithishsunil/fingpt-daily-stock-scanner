@@ -1,0 +1,271 @@
+[
+  {
+    "ticker": "AVGO",
+    "direction": "bull",
+    "side": "BULL",
+    "confidence_score": 76.7,
+    "conviction": 8,
+    "bull_score": 76.7,
+    "bear_score": 13.7,
+    "bias": "LONG",
+    "price": 399.56,
+    "trigger": 403.88,
+    "entry": 399.56,
+    "stop_loss": 373.67,
+    "target_1": 451.34,
+    "target_2": 477.23,
+    "risk_reward": "1:2 / 1:3",
+    "suggested_shares": 9,
+    "technicals": {
+      "price": 399.56,
+      "prev_close": 399.65,
+      "ema20": 361.1,
+      "ema50": 347.13,
+      "rsi14": 67.2,
+      "macd": 18.237,
+      "macd_signal": 11.061,
+      "atr14": 17.26,
+      "avg_vol20": 35007770,
+      "rel_vol": 0.07,
+      "rv20": 0.583
+    },
+    "sentiment": "2 Positive / 3 Neutral / 0 Negative",
+    "sentiment_model": "ProsusAI/finbert",
+    "news_code": "BULLISH",
+    "headlines": [
+      "What Is Broadcom No Longer Telling You?",
+      "Broadcom CEO Hock Tan Sells $17 Million of AVGO Stock Near $400",
+      "\u2018Broadcom Is a Natural Winner as NVIDIA\u2019s Reign Fades,\u2019 Says Michael Burry. The Stock Is Up 28% in a Month. Here\u2019s What It Means for a 65-Year-Old With $150,000 in AVGO"
+    ],
+    "reasons": [
+      "Sentiment (finbert (ProsusAI/finbert)): 2 Positive / 3 Neutral / 0 Negative (21.0/30)",
+      "Price above 20 EMA",
+      "20 EMA > 50 EMA (bullish trend)",
+      "MACD above Signal line",
+      "Constructive bull RSI (67.2)"
+    ],
+    "ai_research": "[qwen/qwen3.8-27b] *   **Catalyst/News:** Mixed sentiment driven by CEO Hock Tan\u2019s $17M stock sale near the $400 mark, contrasted by bullish commentary from Michael Burry positioning Broadcom as a beneficiary of NVIDIA\u2019s potential market share shift; overall sentiment remains neutral-to-positive (2 Pos/3 Neu).\n*   **Technical Setup:** Strong uptrend with price ($399.56) well above EMA20 ($361.10) and EMA50 ($347.13); RSI at 67.2 indicates momentum without extreme overbought conditions, while low relative volume (0.07x) suggests consolidation ahead of a potential breakout toward the $403.88 trigger.\n*   **Key Risk:** Elevated insider selling activity near resistance levels may cap short-term upside, and the wide stop-loss ($373.67) exposes the position to significant drawdown if the trend reverses, given the high ATR ($17.26).",
+    "research_model_used": "qwen/qwen3.8-27b",
+    "research_models_attempted": [
+      "qwen/qwen3.8-27b",
+      "meta-llama/llama-prompt-guard-2-22m",
+      "openai/gpt-oss-120b",
+      "canopylabs/orpheus-arabic-saudi"
+    ]
+  },
+  {
+    "ticker": "AMZN",
+    "direction": "bull",
+    "side": "BULL",
+    "confidence_score": 70.8,
+    "conviction": 7,
+    "bull_score": 70.8,
+    "bear_score": 25.8,
+    "bias": "LONG",
+    "price": 273.89,
+    "trigger": 275.42,
+    "entry": 273.89,
+    "stop_loss": 264.71,
+    "target_1": 292.25,
+    "target_2": 301.43,
+    "risk_reward": "1:2 / 1:3",
+    "suggested_shares": 27,
+    "technicals": {
+      "price": 273.89,
+      "prev_close": 273.24,
+      "ema20": 261.63,
+      "ema50": 258.15,
+      "rsi14": 63.66,
+      "macd": 3.694,
+      "macd_signal": 1.415,
+      "atr14": 6.12,
+      "avg_vol20": 42546430,
+      "rel_vol": 0.08,
+      "rv20": 0.2715
+    },
+    "sentiment": "1 Positive / 3 Neutral / 1 Negative",
+    "sentiment_model": "ProsusAI/finbert",
+    "news_code": "MIXED",
+    "headlines": [
+      "Amazon Is Up Nearly 18% This Year and Jim Cramer Still Thinks It\u2019s One of the Cheapest Stocks in the Market",
+      "Nvidia's Jensen Huang lost the crown as Apple's boring business keeps printing money",
+      "Why Amazon ultimately had to drop 'Artificial,' the Sam Altman biopic"
+    ],
+    "reasons": [
+      "Sentiment (finbert (ProsusAI/finbert)): 1 Positive / 3 Neutral / 1 Negative (15.0/30)",
+      "Price above 20 EMA",
+      "20 EMA > 50 EMA (bullish trend)",
+      "MACD above Signal line",
+      "Constructive bull RSI (63.66)"
+    ],
+    "ai_research": "[qwen/qwen3.8-27b] *   **Catalyst/News:** Positive sentiment persists with Jim Cramer highlighting AMZN as one of the market's cheapest stocks despite an 18% YTD gain; recent headlines regarding the \"Artificial\" biopic and Nvidia/Apple comparisons provide no immediate negative catalysts, supporting a steady accumulation phase.\n*   **Technical Setup:** Strong bullish momentum with price ($273.89) trading well above EMA20 ($261.63) and EMA50 ($258.15); RSI at 63.66 indicates upward pressure without being overbought, and the long entry is triggered at $275.42 with a tight stop at $264.71 (approx. 1.5x ATR) targeting $292.25.\n*   **Key Risk:** Low relative volume (0.08x) suggests limited immediate liquidity or breakout conviction, increasing the risk of choppy price action around the trigger level; the absence of a defined options plan leaves the position fully exposed to directional volatility without hedging.",
+    "research_model_used": "qwen/qwen3.8-27b",
+    "research_models_attempted": [
+      "qwen/qwen3.8-27b",
+      "meta-llama/llama-prompt-guard-2-22m",
+      "openai/gpt-oss-120b",
+      "canopylabs/orpheus-arabic-saudi"
+    ]
+  },
+  {
+    "ticker": "META",
+    "direction": "bull",
+    "side": "BULL",
+    "confidence_score": 68.3,
+    "conviction": 7,
+    "bull_score": 68.3,
+    "bear_score": 23.3,
+    "bias": "LONG",
+    "price": 739.42,
+    "trigger": 745.44,
+    "entry": 739.42,
+    "stop_loss": 703.27,
+    "target_1": 811.72,
+    "target_2": 847.87,
+    "risk_reward": "1:2 / 1:3",
+    "suggested_shares": 6,
+    "technicals": {
+      "price": 739.42,
+      "prev_close": 730.22,
+      "ema20": 682.14,
+      "ema50": 672.93,
+      "rsi14": 67.89,
+      "macd": 24.699,
+      "macd_signal": 15.167,
+      "atr14": 24.1,
+      "avg_vol20": 14755640,
+      "rel_vol": 0.13,
+      "rv20": 0.3749
+    },
+    "sentiment": "1 Positive / 2 Neutral / 2 Negative",
+    "sentiment_model": "ProsusAI/finbert",
+    "news_code": "MIXED",
+    "headlines": [
+      "Magnificent 7 stocks need this to go right in 2027 to get their magic back",
+      "Nvidia's Jensen Huang lost the crown as Apple's boring business keeps printing money",
+      "Rapid Consumer Adoption of Muse AI Assistant Eases Meta Platforms\u2019 (META) Profitability Concerns"
+    ],
+    "reasons": [
+      "Sentiment (finbert (ProsusAI/finbert)): 1 Positive / 2 Neutral / 2 Negative (12.0/30)",
+      "Price above 20 EMA",
+      "20 EMA > 50 EMA (bullish trend)",
+      "MACD above Signal line",
+      "Constructive bull RSI (67.89)"
+    ],
+    "ai_research": "[qwen/qwen3.8-27b] *   **Catalyst/News:** Positive sentiment driven by rapid consumer adoption of the Muse AI assistant, which directly addresses profitability concerns; however, broader market sentiment remains mixed (1 Pos/2 Neg) with headlines suggesting \"Magnificent 7\" stocks face hurdles in 2027.\n*   **Technical Setup:** Strong bullish momentum with price ($739.42) well above EMA20 ($682.14) and EMA50 ($672.93); RSI at 67.89 indicates strength without extreme overbought conditions, though low relative volume (0.13x) suggests the move is not yet heavily confirmed by institutional flow.\n*   **Key Risk:** The long-dated (2027) Bull Call Spread (740C/745C) carries significant time decay (theta) risk if the stock consolidates near the $745 trigger; a pullback toward the $703 stop-loss would invalidate the setup, and negative sentiment could cap upside toward T1 ($811.72).",
+    "research_model_used": "qwen/qwen3.8-27b",
+    "research_models_attempted": [
+      "qwen/qwen3.8-27b",
+      "meta-llama/llama-prompt-guard-2-22m",
+      "openai/gpt-oss-120b",
+      "canopylabs/orpheus-arabic-saudi"
+    ]
+  },
+  {
+    "ticker": "TSLA",
+    "direction": "bull",
+    "side": "BULL",
+    "confidence_score": 68.3,
+    "conviction": 7,
+    "bull_score": 68.3,
+    "bear_score": 29.3,
+    "bias": "LONG",
+    "price": 395.45,
+    "trigger": 399.73,
+    "entry": 395.45,
+    "stop_loss": 369.75,
+    "target_1": 446.85,
+    "target_2": 472.55,
+    "risk_reward": "1:2 / 1:3",
+    "suggested_shares": 9,
+    "technicals": {
+      "price": 395.45,
+      "prev_close": 394.02,
+      "ema20": 382.85,
+      "ema50": 381.87,
+      "rsi14": 55.7,
+      "macd": 1.456,
+      "macd_signal": -1.372,
+      "atr14": 17.13,
+      "avg_vol20": 34821290,
+      "rel_vol": 0.13,
+      "rv20": 0.5549
+    },
+    "sentiment": "0 Positive / 4 Neutral / 1 Negative",
+    "sentiment_model": "ProsusAI/finbert",
+    "news_code": "MIXED",
+    "headlines": [
+      "Elon Musk's $29,990 Tesla cybercab could be a wake-up call for investors",
+      "Magnificent 7 stocks need this to go right in 2027 to get their magic back",
+      "Who is responsible when a car with no steering wheel crashes?"
+    ],
+    "reasons": [
+      "Sentiment (finbert (ProsusAI/finbert)): 0 Positive / 4 Neutral / 1 Negative (12.0/30)",
+      "Price above 20 EMA",
+      "20 EMA > 50 EMA (bullish trend)",
+      "MACD above Signal line",
+      "Constructive bull RSI (55.7)"
+    ],
+    "ai_research": "[qwen/qwen3.8-27b] *   **Catalyst/News:** Speculation around the $29,990 Cybercab price point is driving renewed investor interest, while broader \"Magnificent 7\" narrative shifts and regulatory questions regarding autonomous liability create a mixed but active news flow.\n*   **Technical Setup:** Price ($395.45) is trading above the converging EMA20 ($382.85) and EMA50 ($381.87), indicating short-term bullish momentum with RSI at 55.7; the long entry requires a breakout above the $399.73 trigger, targeting $446.85 (T1) with a stop at $369.75.\n*   **Key Risk:** Low relative volume (0.13x) suggests limited immediate participation, increasing the risk of a false breakout if the $399.73 trigger is not confirmed by volume; the wide ATR ($17.13) implies high volatility that could quickly test the $369.75 stop.",
+    "research_model_used": "qwen/qwen3.8-27b",
+    "research_models_attempted": [
+      "qwen/qwen3.8-27b",
+      "meta-llama/llama-prompt-guard-2-22m",
+      "openai/gpt-oss-120b",
+      "canopylabs/orpheus-arabic-saudi"
+    ]
+  },
+  {
+    "ticker": "UNH",
+    "direction": "bear",
+    "side": "BEAR",
+    "confidence_score": 65.5,
+    "conviction": 7,
+    "bull_score": 40.5,
+    "bear_score": 65.5,
+    "bias": "SHORT",
+    "price": 349.42,
+    "trigger": 347.19,
+    "entry": 349.42,
+    "stop_loss": 362.79,
+    "target_1": 322.68,
+    "target_2": 309.31,
+    "risk_reward": "1:2 / 1:3",
+    "suggested_shares": 18,
+    "technicals": {
+      "price": 349.42,
+      "prev_close": 346.31,
+      "ema20": 351.21,
+      "ema50": 363.12,
+      "rsi14": 45.84,
+      "macd": -6.504,
+      "macd_signal": -8.051,
+      "atr14": 8.91,
+      "avg_vol20": 6148585,
+      "rel_vol": 0.05,
+      "rv20": 0.2376
+    },
+    "sentiment": "0 Positive / 3 Neutral / 2 Negative",
+    "sentiment_model": "ProsusAI/finbert",
+    "news_code": "BEARISH",
+    "headlines": [
+      "UnitedHealth (UNH) Lost 17 Hedge Fund Holders. One Fund Grew Its Stake Sixfold",
+      "3 Health Care Dividend Stocks That Could Pay Investors to Wait for a Recovery",
+      "Mark Cuban Says Hospitals are Being Turned Into \u2018Subprime Lenders\u2019 by America\u2019s Health Insurance System: \u2018If Someone Can\u2019t Afford Their Deductible\u2019"
+    ],
+    "reasons": [
+      "Sentiment (finbert (ProsusAI/finbert)): 0 Positive / 3 Neutral / 2 Negative (21.0/30)",
+      "Price below 20 EMA",
+      "20 EMA < 50 EMA (bearish trend)",
+      "Constructive bear RSI (45.84)"
+    ],
+    "ai_research": "[openai/gpt-oss-120b] - **Catalyst/News:** UnitedHealth lost 17 hedge\u2011fund holders, signaling waning institutional confidence; a remaining fund boosted its stake six\u2011fold, but overall ownership turnover may pressure the stock. Recent commentary (e.g., Mark\u202fCuban) on \u201csub\u2011prime\u201d hospital financing adds negative sentiment, while dividend\u2011focused articles highlight a potential \u201cwait\u2011for\u2011recovery\u201d play that could keep investors on the sidelines.\n\n- **Technical Setup:** Price at $349.42 sits below EMA20 ($351.21) and well under EMA50 ($363.12), indicating a bearish bias. RSI at 45.8 shows modest downside momentum. Trigger set at $347.19, with a tight stop at $362.79 (just above EMA50) and profit targets at $322.68 (T1) and $309.31 (T2). Low relative volume",
+    "research_model_used": "openai/gpt-oss-120b",
+    "research_models_attempted": [
+      "qwen/qwen3.8-27b",
+      "meta-llama/llama-prompt-guard-2-22m",
+      "openai/gpt-oss-120b",
+      "canopylabs/orpheus-arabic-saudi"
+    ]
+  }
+]
