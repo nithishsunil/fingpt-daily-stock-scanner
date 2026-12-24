@@ -1,6 +1,6 @@
 rank,ticker,side,bias,confidence_score,stock_price,trigger,stop_loss,target_1,target_2,sentiment_model,research_model_used,option_status,strategy,expiry,qty,option_entry,max_loss,max_profit,iv_rv,exit_rule
-1,AVGO,BULL,LONG,76.7,399.56,403.88,373.67,451.34,477.23,ProsusAI/finbert,qwen/qwen3.8-27b,OVER_BUDGET($455),,,,,,,,
-2,AMZN,BULL,LONG,70.8,273.89,275.42,264.71,292.25,301.43,ProsusAI/finbert,qwen/qwen3.8-27b,DEBIT(2.57/5),,,,,,,,
-3,META,BULL,LONG,68.3,739.42,745.44,703.27,811.72,847.87,ProsusAI/finbert,qwen/qwen3.8-27b,READY,Bull Call Spread,2027-02-19,1,BTO 740C / STO 745C @ <=$1.83,183,317,1.15,spread >=$3.73 or <=$0.91; stock stop $703.27 or target $745.00
-4,TSLA,BULL,LONG,68.3,395.45,399.73,369.75,446.85,472.55,ProsusAI/finbert,qwen/qwen3.8-27b,DEBIT(2.55/5),,,,,,,,
-5,UNH,BEAR,SHORT,65.5,349.42,347.19,362.79,322.68,309.31,ProsusAI/finbert,openai/gpt-oss-120b,OVER_BUDGET($460),,,,,,,,
+1,META,BULL,LONG,82.6,736.89,742.91,700.74,809.19,845.34,ProsusAI/finbert,qwen/qwen3.8-27b,READY,Bull Call Spread,2027-02-19,1,BTO 735C / STO 740C @ <=$1.83,183,317,1.1,spread >=$3.73 or <=$0.91; stock stop $700.74 or target $740.00
+2,AMZN,BULL,LONG,82.3,274.21,275.74,265.01,292.61,301.81,ProsusAI/finbert,qwen/qwen3.8-27b,DEBIT(2.58/5),,,,,,,,
+3,AVGO,BULL,LONG,81.8,398.38,402.71,372.4,450.34,476.32,ProsusAI/finbert,qwen/qwen3.8-27b,OVER_BUDGET($427),,,,,,,,
+4,TSLA,BULL,LONG,70.9,393.52,397.82,367.72,445.12,470.92,ProsusAI/finbert,qwen/qwen3.8-27b,READY,Bull Call Spread,2027-02-19,1,BTO 395C / STO 400C @ <=$2.40,240,260,0.78,spread >=$3.96 or <=$1.20; stock stop $367.72 or target $400.00
+5,UNH,BEAR,SHORT,68.3,350.35,348.05,364.15,322.75,308.95,ProsusAI/finbert,openai/gpt-oss-120b,OVER_BUDGET($438),,,,,,,,
