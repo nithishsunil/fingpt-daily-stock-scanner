@@ -1,5 +1,8 @@
 yfinance
 pandas
 numpy
-torch
+lxml
+html5lib
+beautifulsoup4
+requests
 transformers

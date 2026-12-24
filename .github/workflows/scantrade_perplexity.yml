@@ -1,0 +1,115 @@
+name: scantrade-perplexity
+
+on:
+  schedule:
+    # 10:00-10:59 ET: both UTC hours are listed, the guard step lets only the right one through
+    - cron: "5 14,15 * * 1-5"
+  workflow_dispatch:
+    inputs:
+      trade_type:
+        description: "Overrides TS_TRADE_TYPE for this run (blank = use the repository variable, else sim)"
+        type: choice
+        options: ["", dry-run, sim, manage, live]
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: scan-and-trade
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - name: Only run at 10 AM New York time
+        id: gate
+        run: |
+          H=$(TZ=America/New_York date +%H)
+          if [ "${{ github.event_name }}" = "schedule" ] && [ "$H" != "10" ]; then echo "go=no" >> "$GITHUB_OUTPUT"; else echo "go=yes" >> "$GITHUB_OUTPUT"; fi
+
+      - uses: actions/checkout@v5
+        if: steps.gate.outputs.go == 'yes'
+
+      - uses: actions/setup-python@v6
+        if: steps.gate.outputs.go == 'yes'
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Cache FinBERT weights
+        if: steps.gate.outputs.go == 'yes'
+        uses: actions/cache@v5
+        with:
+          path: ~/.cache/huggingface
+          key: hf-finbert-v1
+
+      - name: Install
+        if: steps.gate.outputs.go == 'yes'
+        run: |
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -r requirements.txt
+
+      - name: Scan
+        if: steps.gate.outputs.go == 'yes'
+        env:
+          LLM_API_URL: ${{ secrets.LLM_API_URL }}
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+          LLM_MODEL: ${{ secrets.LLM_MODEL || 'auto' }}
+        run: python fin_perplexity_options_scanner.py
+
+      - name: Place orders
+        if: steps.gate.outputs.go == 'yes'
+        env:
+          TS_CLIENT_ID: ${{ secrets.TS_CLIENT_ID }}
+          TS_CLIENT_SECRET: ${{ secrets.TS_CLIENT_SECRET }}
+          TS_REFRESH_TOKEN: ${{ secrets.TS_REFRESH_TOKEN }}
+          TS_SIM_ACCOUNT_ID: ${{ secrets.TS_SIM_ACCOUNT_ID }}
+          TS_LIVE_ACCOUNT_ID: ${{ secrets.TS_LIVE_ACCOUNT_ID }}
+          TS_TRADE_TYPE: ${{ github.event.inputs.trade_type || vars.TS_TRADE_TYPE || secrets.TS_TRADE_TYPE }}
+          CONFIRM_LIVE: ${{ (github.event.inputs.trade_type || vars.TS_TRADE_TYPE || secrets.TS_TRADE_TYPE) == 'live' && 'YES' || 'NO' }}
+        run: |
+          python auto_orders.py
+
+      - name: Save logs and state
+        if: always() && steps.gate.outputs.go == 'yes'
+        run: |
+          git config user.name "scanner-bot"
+          git config user.email "scanner-bot@users.noreply.github.com"
+          git add output/*.csv output/*.json || true
+          git commit -m "scan and orders $(date -u +%F) [skip ci]" || exit 0
+          git pull --rebase
+          git push
+
+  manage:
+    # second pass after the entry step: exits for entries that filled late, cancel stale ones
+    needs: run
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - name: Manage pending orders
+        env:
+          TS_CLIENT_ID: ${{ secrets.TS_CLIENT_ID }}
+          TS_CLIENT_SECRET: ${{ secrets.TS_CLIENT_SECRET }}
+          TS_REFRESH_TOKEN: ${{ secrets.TS_REFRESH_TOKEN }}
+          TS_SIM_ACCOUNT_ID: ${{ secrets.TS_SIM_ACCOUNT_ID }}
+          TS_LIVE_ACCOUNT_ID: ${{ secrets.TS_LIVE_ACCOUNT_ID }}
+          CONFIRM_LIVE: ${{ (github.event.inputs.trade_type || vars.TS_TRADE_TYPE || secrets.TS_TRADE_TYPE) == 'live' && 'YES' || 'NO' }}
+        run: python auto_orders.py --manage
+      - name: Save state
+        if: always()
+        run: |
+          git config user.name "scanner-bot"
+          git config user.email "scanner-bot@users.noreply.github.com"
+          git add output/*.json output/*.csv || true
+          git commit -m "order state [skip ci]" || exit 0
+          git pull --rebase
+          git push
