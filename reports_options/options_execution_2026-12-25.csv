@@ -1,0 +1,6 @@
+rank,ticker,side,bias,confidence_score,stock_price,trigger,stop_loss,target_1,target_2,sentiment_model,research_model_used,option_status,strategy,expiry,qty,option_entry,max_loss,max_profit,iv_rv,exit_rule
+1,TSLA,BULL,LONG,80.0,393.52,397.82,367.7,445.16,470.98,fast-keyword (fallback),qwen/qwen3.8-27b,READY,Bull Call Spread,2027-02-19,1,BTO 395C / STO 400C @ <=$2.40,240,260,0.79,spread >=$3.96 or <=$1.20; stock stop $367.70 or target $400.00
+2,META,BULL,LONG,73.6,736.89,742.91,700.74,809.19,845.34,fast-keyword (fallback),qwen/qwen3.8-27b,READY,Bull Call Spread,2027-02-19,1,BTO 735C / STO 740C @ <=$1.83,183,317,1.11,spread >=$3.73 or <=$0.91; stock stop $700.74 or target $740.00
+3,AMZN,BULL,LONG,73.3,274.21,275.74,265.01,292.61,301.81,fast-keyword (fallback),qwen/qwen3.8-27b,DEBIT(2.58/5),,,,,,,,
+4,AVGO,BULL,LONG,72.8,398.38,402.71,372.4,450.34,476.32,fast-keyword (fallback),qwen/qwen3.8-27b,OVER_BUDGET($427),,,,,,,,
+5,AAPL,BULL,LONG,63.9,345.67,347.28,336.01,364.99,374.65,fast-keyword (fallback),deterministic-fallback (meta-llama/llama-prompt-guard-2-86m: HTTP 400),DEBIT(2.80/5),,,,,,,,
