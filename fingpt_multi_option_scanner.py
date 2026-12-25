@@ -25,7 +25,7 @@ MEGA_CAP = [
     "AAPL", "MSFT", "NVDA", "AMZN", "GOOGL", "META", "TSLA",
     "AMD", "AVGO", "JPM", "BAC", "XOM", "UNH", "COST", "NFLX",
 ]
-UNIVERSE_SELECTION = os.getenv("UNIVERSE", "sp500,nasdaq100,russell2000")  # comma-separated group names
+UNIVERSE_SELECTION = os.getenv("UNIVERSE", "sp500,nasdaq100")  # comma-separated; add russell2000 to include it
 UNIVERSE_DIR = Path(os.getenv("UNIVERSE_DIR", "universes"))
 UNIVERSE_CACHE_DAYS = int(os.getenv("UNIVERSE_CACHE_DAYS", "7"))
 HEADLINE_SHORTLIST = int(os.getenv("HEADLINE_SHORTLIST", "50"))
